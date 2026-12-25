@@ -1,34 +1,39 @@
+<div align="center">
+
 # OpenMotion
 
-**面向足式控制器构建与评测的开放基础设施**  
-Fortune AI · [English](README.md) · [系统架构](docs/ARCHITECTURE.md) · [快速上手](docs/quickstart.zh.md) · [贡献指南](CONTRIBUTING.md)
+**面向足式控制器构建与评测的开放基础设施**
 
-行走策略即使全程保持直立，也可能偏离预定路线。OpenMotion 将机器人本体模型、指令接口、控制时钟、复位规则与任务判据写成显式契约，并与仿真结果一同记录。研究者可以固定策略权重与初始状态，仅替换单一环节（例如在偏航角速度上增加走廊引导）来定位性能差异来源。
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-167A80.svg)](#1-快速上手纯-cpu零外部下载)
+[![MuJoCo](https://img.shields.io/badge/Physics-MuJoCo%203.3%2B-2F6CA3.svg)](#1-快速上手纯-cpu零外部下载)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-4A8B57.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-0.4.11-4E5F6B.svg)](pyproject.toml)
+
+**Fortune AI** &nbsp;·&nbsp; [English](README.md) &nbsp;·&nbsp; [快速上手](docs/quickstart.zh.md) &nbsp;·&nbsp; [系统架构](docs/ARCHITECTURE.md) &nbsp;·&nbsp; [基准数据](benchmarks/six_tasks/README.md) &nbsp;·&nbsp; [工具索引](tools/README.md) &nbsp;·&nbsp; [贡献指南](CONTRIBUTING.md)
+
+<br>
+
+<img src="docs/assets/figures/overview_zh.png" alt="OpenMotion 总览：OpenMotion-Zoo、OpenMotion-Infra 与 OpenMotion-Study" width="100%">
+
+</div>
+
+行走策略即使全程保持直立，也可能偏离预定路线。**OpenMotion** 将机器人本体描述、控制器接口、控制时钟、复位规则与任务判据写成显式契约，并与仿真结果一同记录。研究者可以固定策略权重、物理模型与初始状态，每次只替换单一因素（例如在偏航角速度上增加走廊引导），从而精准定位性能差异的物理根因。
+
+---
 
 ## 三大核心模块
 
 | 模块 | 本仓库提供的内容 | 核心入口命令 |
 | --- | --- | --- |
-| **OpenMotion-Zoo** | 34 种足式平台、55 项控制方法与组件及 226 篇核验文献的结构化目录，将目录覆盖与本地资产可用性分开校验。 | `python -m openmotion list bodies`<br>`python -m openmotion controllers`<br>`python -m openmotion methods --scope execution --id supermimic --json` |
-| **OpenMotion-Infra** | 统一的本体、控制器与任务契约，确定性 MuJoCo 执行层，以及可移植实验包的导出、校验、回放与离线对比工具。 | `python -m openmotion doctor`<br>`python examples/run_and_replay.py` |
-| **OpenMotion-Study** | 零外部依赖复算 8 款双足机器人、15 组配置、6 项任务（共 4,500 次试验）的基准表，并提供经验证的速度控制与动作跟踪参考训练配方。 | `python benchmarks/six_tasks/reproduce.py`<br>`python -m openmotion recipes` |
+| **OpenMotion-Zoo** | **34 种足式平台**、**55 项控制方法与组件**及 **226 篇核验文献**的结构化目录，将目录覆盖与本地资产可用性分开校验。 | `python -m openmotion list bodies`<br>`python -m openmotion controllers`<br>`python -m openmotion methods --scope execution --id supermimic --json` |
+| **OpenMotion-Infra** | 统一的本体、控制器与任务契约，确定性 MuJoCo 仿真执行层，以及可移植实验包的导出、前置校验、比特级回放与离线对比。 | `python -m openmotion doctor`<br>`python examples/run_and_replay.py` |
+| **OpenMotion-Study** | 零外部依赖复算 **8 款双足机器人、15 组配置、6 项任务（共 4,500 次留出试验）**的基准表，并提供经验证的速度控制与动作跟踪参考训练配方。 | `python benchmarks/six_tasks/reproduce.py`<br>`python -m openmotion recipes` |
 
-## 仓库目录速查
+---
 
-| 目录 | 说明 |
-| --- | --- |
-| `openmotion/` | 核心 Python 库、统一命令行（`python -m openmotion`）、契约校验器、仿真封装与目录 JSON 数据。 |
-| `benchmarks/six_tasks/` | 90 组汇总数据与仅依赖 Python 标准库的表 6 复算脚本（含 Wilson 95% 置信区间）。 |
-| `configs/recipes/` | 经验证的参考训练配置（`openmotion_locomotion_ref.json`、`openmotion_supermimic_ref.json`、`multigen_4layer_protocol.json`）。 |
-| `examples/` | 最小 CPU 运行与回放示例（`run_and_replay.py`）、自定义本体/控制器/任务插件模板及评测协议。 |
-| `integrations/` | 外部控制器适配层示例（`baseline_walking_controller/ordered_adapter.py`）。 |
-| `tools/` | 训练、评测、资产转换与审计工具脚本（详见[工具索引](tools/README.md)）。 |
-| `docs/` | 中英快速上手、架构说明、插件契约与接入教程。 |
-| `tests/` | 核心 CPU 单元与契约测试集（`pytest -m core`）。 |
+## 1. 快速上手（纯 CPU，零外部下载）
 
-## 1. 安装并运行最小仿真闭环
-
-建议在全新虚拟环境中使用 Python 3.12。内置示例在两个初态种子下控制一个带电机的关节，自带 XML 模型、控制器与任务，无需 GPU 或额外下载文件。
+建议在全新虚拟环境中使用 Python 3.12。仓库内置示例在两个初态种子下驱动一个带电机的关节，自带 XML 模型、控制器与任务定义，无需 GPU 或额外下载文件。
 
 ```bash
 python -m pip install -e .
@@ -36,43 +41,134 @@ python -m openmotion doctor
 python examples/run_and_replay.py
 ```
 
-脚本会打印运行输出目录，并逐字段校验回放轨迹与原始仿真是否完全一致。若要接入外部行走机器人模型与策略权重，请参阅[中文快速上手指南](docs/quickstart.zh.md)。
+`examples/run_and_replay.py` 会完整跑通 **`run` → `bundle-export` → `bundle-check` → `bundle-run` → `compare`** 闭环，并逐字段核验回放轨迹与原始仿真是否完全一致。接入外部行走机器人模型与策略权重的操作请参阅[中文快速上手指南](docs/quickstart.zh.md)。
 
-## 2. 复算六任务基准表
+---
+
+## 2. 系统架构（`OpenMotion-Infra`）
+
+<p align="center">
+  <img src="docs/assets/figures/architecture_zh.png" alt="OpenMotion-Infra 系统架构与极简适配器契约" width="96%">
+</p>
+
+OpenMotion 通过极简四方法适配器契约（`reset`、`observe`、`act`、`step^k`）解耦控制语义与物理执行，将跨 $N$ 个控制器、$B$ 个本体与 $M$ 项任务的适配复杂度由 $O(NBM)$ 降至 $O(N + B + M)$：
+
+- **执行前契约校验**：在步进物理之前核验具名关节双射、坐标系与四元数约定、强类型动作语义（位置、速度、力矩）及控制与物理步长的整数分频比。
+- **可移植实验包**：将配置、模型摘要、插件声明、初始种子与状态轨迹打包归档，支持第三方离线校验（`bundle-check`）、确定性回放（`bundle-run`）与差异对比（`compare`）。
+- **相关文档**：[系统架构](docs/ARCHITECTURE.md) · [插件契约](docs/community/plugin-contracts.md) · [异步指令语义](docs/asynchronous_commands.md) · [种子策略](docs/community/seed-policy.md)。
+
+---
+
+## 3. 基准复现与核心发现（`OpenMotion-Study`）
+
+### 3.1 六任务跨本体基准（4,500 次留出测试）
+
+<p align="center">
+  <img src="docs/assets/figures/benchmark_six_tasks_zh.png" alt="六任务留出测试环形总览与 OL 到 CG 引导增益" width="100%">
+</p>
+
+仅依赖 Python 标准库即可从归档的 90 组汇总数据一键复算表 6，或生成可离线浏览的本地 HTML 结果表：
 
 ```bash
 python benchmarks/six_tasks/reproduce.py
 python -m openmotion site --execute --output openmotion.html
 ```
 
-第一条命令仅依赖 Python 标准库，第二条命令生成可离线浏览的本地 HTML 表格。每组配置在 6 项任务上各评估 50 个留出初态。**OL** 使用预设速度指令，**CG** 根据航向与横向偏移闭环修正偏航角速度，两种模式均保留关节反馈。
+每组配置在 6 项任务（平地跟踪、`8°` 坡道、台阶通行、粗糙地形、启停响应、抗扰恢复）上各评测 50 个留出初态。**OL** 发送预设速度指令，**CG** 根据航向与横向偏移闭环修正偏航角速度，两种模式均保留关节反馈。
 
-| 本体与控制器 | OL 通过 | CG 通过 | OL 直立 |
-| --- | ---: | ---: | ---: |
-| Booster T1 · Playground | 0/300 | 245/300 | 196/300 |
-| Apollo · Playground | 147/300 | 225/300 | 288/300 |
-| Unitree G1 · AGILE | 212/300 | 216/300 | 233/300 |
+| 本体与控制器 | OL 通过率 | CG 通过率 | 引导增益 | OL 20 s 直立 | 平地 CoT |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Booster T1 · Playground | 0/300 (0.0%) | **245/300 (81.7%)** | +81.7 pp | 65.3% | 0.66 |
+| Apollo · Playground | 147/300 (49.0%) | **225/300 (75.0%)** | +26.0 pp | 96.0% | 0.57 |
+| Unitree G1 · AGILE | 212/300 (70.7%) | **216/300 (72.0%)** | +1.3 pp | 77.7% | 0.30 |
+| Berkeley · Playground | 26/300 (8.7%) | **190/300 (63.3%)** | +54.7 pp | 86.3% | 1.44 |
+| Unitree H1-2 · Unitree RL | 0/300 (0.0%) | **168/300 (56.0%)** | +56.0 pp | 80.7% | 0.18 |
 
-上述脚本用于核验并汇总已归档的单元结果。重新执行全部 4,500 次底层仿真还需按各自许可另行获取第三方机器人模型、策略权重及原生运行环境，详见[协议与数据来源](benchmarks/six_tasks/README.md)。
+> 完整 15 组配置、Wilson 95% 区间与 SHA-256 溯源详见 [benchmarks/six_tasks/README.md](benchmarks/six_tasks/README.md)。重跑全部 4,500 次底层仿真需按各自许可另行获取第三方机器人模型、策略权重及原生运行环境。
 
-## 3. 浏览目录、配方与扩展插件
+### 3.2 四类控制范式的物理前沿
+
+<p align="center">
+  <img src="docs/assets/figures/paradigm_tradeoffs_zh.png" alt="四类控制范式的计算延迟、机械能耗前沿与阶梯推力鲁棒性" width="100%">
+</p>
+
+在统一物理测量口径下，**模板与经典反馈**（BWC）、**模型预测控制**（OCS2 / QP）、**奖励驱动强化学习**与**模仿及世界模型**（TWIST2 / SuperMimic）在单线程 CPU 延迟、机械运输代价（CoT）与阶梯侧向推力存活率（`0 → 50 N·s`）上呈现清晰的物理分工。
+
+### 3.3 受控训练消融与参考配置
+
+<p align="center">
+  <img src="docs/assets/figures/supermimic_study_zh.png" alt="SuperMimic 五轴受控消融、侧向推力存活率、帕累托前沿与第二动作零调参迁移" width="100%">
+</p>
+
+查看 `configs/recipes/` 中附带的两套经验证参考配方：
+
+```bash
+python -m openmotion recipes
+```
+
+- **`OpenMotion-Locomotion-Ref`**（[配置文件](configs/recipes/openmotion_locomotion_ref.json)）：基于 `mjlab` 训练的 Unitree G1 盲态速度控制策略，在平地与混合地形上取得 **92.5%（37/40）** 存活率，平面速度误差 **0.208 m/s**。
+- **`OpenMotion-SuperMimic-Ref`**（[配置文件](configs/recipes/openmotion_supermimic_ref.json)）：五轴受控消融确立的世界模型参考配置（`H = 32`、`WM = 4`、4 步历史、均匀采样），较 `H = 8` 将关节误差降低 **74.5%**，零超参调整迁移至第二段行走时误差降低 **71.1%**（完成率 **100%**），并在 6 类动作上全部达成 **5/5** 测试通过。
+
+### 3.4 多本体物理推演对照
+
+<p align="center">
+  <img src="docs/assets/figures/rollout_filmstrip_zh.png" alt="十本体 MuJoCo 真实身高比例展示、闭环地形推演与 128 秒自由基座全身跟踪" width="100%">
+</p>
+
+可回放实验包将定量指标与直观物理画面一一对应：覆盖 **0.36 m**（MicroDuck）至 **1.80 m**（Unitree H1）的真实尺度本体队列、闭环地形通行与未剪辑跌倒定位，以及 Unitree G1 上连续 **128 s** 自由基座全身动作跟踪。
+
+---
+
+## 4. 仓库目录与扩展入口（`OpenMotion-Zoo`）
+
+| 目录 | 说明 |
+| --- | --- |
+| [`openmotion/`](openmotion/) | 核心 Python 库、统一命令行（`python -m openmotion`）、契约校验器、仿真封装与 Zoo 目录 JSON。 |
+| [`benchmarks/six_tasks/`](benchmarks/six_tasks/) | 归档的 90 组汇总数据与仅依赖 Python 标准库的表 6 复算脚本（`reproduce.py`）。 |
+| [`configs/recipes/`](configs/recipes/) | 经验证的参考训练配方（`openmotion_locomotion_ref.json`、`openmotion_supermimic_ref.json`、`multigen_4layer_protocol.json`）。 |
+| [`examples/`](examples/) | 最小 CPU 运行与回放示例（`run_and_replay.py`）、自定义本体/控制器/任务插件模板及评测协议。 |
+| [`integrations/`](integrations/) | 外部控制器适配层示例（`baseline_walking_controller/ordered_adapter.py`）。 |
+| [`tools/`](tools/README.md) | 训练、评测、资产转换与离线审计脚本（详见[工具索引](tools/README.md)）。 |
+| [`docs/`](docs/) | 中英快速上手、架构说明、插件契约与接入教程。 |
+| [`tests/`](tests/) | 核心 CPU 单元与契约测试集（`pytest -m core`）。 |
+
+浏览目录并接入自定义机器人、控制器或评测任务：
 
 ```bash
 python -m openmotion list bodies
 python -m openmotion controllers
-python -m openmotion recipes
 python -m openmotion methods --scope execution --id supermimic --json
 ```
 
-- 按[本体](docs/integrate_a_body.md)、[控制器](docs/integrate_a_controller.md)或[任务](docs/integrate_a_benchmark.md)教程扩展新模块，并参考[插件示例](examples/general/contributor_roundtrip/plugin.py)。
-- 查阅经验证的[速度控制配置](configs/recipes/openmotion_locomotion_ref.json)与[动作跟踪配置](configs/recipes/openmotion_supermimic_ref.json)。
-- [外部资源说明](docs/community/network-and-assets.md)明确区分了仓库内置代码与需本地提供的第三方资源。
+- **扩展开发教程**：[接入本体](docs/integrate_a_body.md) · [接入控制器](docs/integrate_a_controller.md) · [接入基准任务](docs/integrate_a_benchmark.md) · [最小插件示例](examples/general/contributor_roundtrip/plugin.py)。
+- **外部资源边界**：[docs/community/network-and-assets.md](docs/community/network-and-assets.md) 说明仓库内置代码与需本地获取的第三方资源边界。
 
-## 4. 测试、许可与引用
+---
+
+## 5. 测试、许可与引用
+
+在 CPU 上运行自包含核心测试集（实测：**618 passed, 0 failed**；跳过项为可选 `torch`/`onnx`、外部机器人资产或系统符号链接权限）：
 
 ```bash
 python -m pip install pytest
 python -m pytest -m core -q
 ```
 
-核心代码采用 [Apache-2.0](LICENSE) 许可（见 [NOTICE](NOTICE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)），引用元数据见 [CITATION.cff](CITATION.cff)。
+### 开源许可与第三方说明
+
+- OpenMotion 核心代码采用 [Apache-2.0](LICENSE) 许可（见 [NOTICE](NOTICE)）。
+- 本仓库不随包分发第三方策略权重、商业机器人网格模型或外部编译仿真器，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+### 引用
+
+如使用 OpenMotion 或其评测协议，请参考 [CITATION.cff](CITATION.cff) 引用：
+
+```bibtex
+@software{openmotion2026,
+  title   = {OpenMotion: Open Infrastructure for Building and Benchmarking Legged Controllers},
+  author  = {{Fortune AI Research Group}},
+  year    = {2026},
+  version = {0.4.11},
+  license = {Apache-2.0}
+}
+```
