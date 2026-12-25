@@ -1,0 +1,90 @@
+{
+  "schema": "openmotion.controlled_studies.v1",
+  "generated": "2026-11-25",
+  "rule": "A study is listed as executed only when a frozen protocol, raw records and an analysis file exist. Training-seed replication is a separate axis and is not inferred from reset seeds.",
+  "studies": [
+    {
+      "id": "native_benchmark_v1_heldout",
+      "status": "executed_frozen",
+      "design": "8 fixed published deployments x 4 terrains x 20 held-out reset seeds",
+      "unit": "reset and terrain draws for a fixed checkpoint; not training seeds",
+      "n": 640,
+      "valid": 640,
+      "horizon": 532,
+      "successes": 92,
+      "statistics": "completion with Wilson 95% interval; progress and survival means with 10,000 seed bootstrap; gates counted separately",
+      "paired_comparison": "microduck_velocity_v1 minus microduck_velstand within seed blocks: +0.10, bootstrap 95% CI [0.05, 0.15]",
+      "evidence": ["experiments/native_benchmark_v1_heldout", "experiments/native_benchmark_v1_analysis/analysis.json", "experiments/native_benchmark_v1_analysis/checks.json"],
+      "limits": "Fixed checkpoints, CPU MuJoCo, single host; no new training; ramp cells 0/160."
+    },
+    {
+      "id": "command_response_v2_heldout",
+      "status": "executed_frozen",
+      "design": "3 deployments x 20 held-out reset seeds x 2 conditions (varying command, zero input)",
+      "unit": "paired reset seeds; weights and command schedules fixed",
+      "n": 120,
+      "conditions": 2,
+      "metrics": {
+        "forward_rmse_m_s_varying": {"g1": 0.166161, "t1": 0.037037, "microduck": 0.058167},
+        "forward_rmse_m_s_zero_input": {"g1": 0.146849, "t1": 0.204294, "microduck": 0.085047},
+        "first_responding_level": {"g1": 0.03, "t1": 0.03, "microduck": 0.12},
+        "stop_windows": {"g1": "0/60", "t1": "60/60", "microduck": "60/60"}
+      },
+      "statistics": "per-deployment means and paired seed comparisons; windows are not independent trials",
+      "evidence": ["experiments/command_response_v2_heldout/analysis.json", "experiments/command_response_v2_heldout/manifest.json"],
+      "limits": "Measurement points differ by body (G1 pelvis IMU, T1 torso IMU, MicroDuck root origin); stopping is a three-bin averaged criterion, not per-sample."
+    },
+    {
+      "id": "native_cost_v1",
+      "status": "executed_instrumentation",
+      "design": "1 s fixed horizon; one warmup pair then 10 alternating AB/BA pairs per deployment",
+      "unit": "paired timing samples",
+      "n": 20,
+      "metrics": {
+        "pg_unitree_g1_ms_per_step": {"A": 0.0362, "B": 0.2333, "overhead_ratio": 6.44},
+        "microduck_velocity_v1_ms_per_step": {"A": 0.1854, "B": 0.4326, "overhead_ratio": 2.31},
+        "peak_rss_kib": 1672264
+      },
+      "statistics": "paired medians and means; initial/final state arrays identical between modes",
+      "evidence": ["experiments/native_cost_v1/native_cost.json", "Source/docs/cost_record.md"],
+      "limits": "Measurement overhead, not fidelity; does not include training."
+    },
+    {
+      "id": "portability_replication",
+      "status": "executed_checks",
+      "design": "Same-host replays, Windows reconstruction, clean Ubuntu host replay",
+      "unit": "replayed trials / hosts",
+      "n": "38 same-host pairs; 4 clean-host runs",
+      "statistics": "numeric array equality; no success-rate aggregation",
+      "evidence": ["Paper/source/clean_host_replay.json", "Paper/source/windows_native_replay.json", "experiments/native_benchmark_v1_setup"],
+      "limits": "Cross-version Windows reconstruction did not pass compiled-model identity; clean host passed at MuJoCo 3.13.0 with max array difference 0."
+    },
+    {
+      "id": "recipe_study_g1_v1",
+      "status": "prepared_not_trained",
+      "design": "2x2 availability ablation, 12 runs, 3 independent training seeds per cell",
+      "unit": "independently trained policies",
+      "n": 0,
+      "statistics": "pending throughput pilot and frozen budget",
+      "evidence": ["experiments/recipe_study_g1_v1_preparation", "Source/docs/recipe_study_g1_v1.md"],
+      "limits": "Blocked on a GPU window; no training was launched and no result is claimed."
+    },
+    {
+      "id": "twist2_tracking_v1",
+      "status": "proposed",
+      "design": "Motion tracking on one body with a declared clip, fps, retargeting and control rate",
+      "unit": "tracked frames and trials",
+      "n": 0,
+      "statistics": "not frozen",
+      "evidence": ["experiments/twist2_native_smoke_v1"],
+      "limits": "Only a 15 s deployment smoke exists; no protocol, no held-out seeds, no benchmark claim."
+    }
+  ],
+  "p3_status": {
+    "frozen_protocols_executed": 2,
+    "instrumentation_studies_executed": 1,
+    "replication_checks_executed": 1,
+    "training_seed_matrix": "not executed; blocked on GPU availability and a frozen budget",
+    "acceptance_gap": "P3 requires an independent training-seed matrix for the recipe study; that remains unexecuted and must not be replaced by reset-seed replication."
+  }
+}

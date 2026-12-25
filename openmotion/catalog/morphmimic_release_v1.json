@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "method_id": "morphmimic",
+  "verified_date": "2026-11-25",
+  "status": "blocked_assets_not_runtime_verified",
+  "repository": "https://github.com/lzyang2000/morphmimic",
+  "release_url": "https://github.com/lzyang2000/morphmimic/releases/tag/v0.1",
+  "tag": "v0.1",
+  "tag_object": "70511b3da574403edbc2c89cc84d793a6182898b",
+  "commit": "41c8382f127a6f5109bfe047445a9180f71f1fc0",
+  "tag_signed": false,
+  "published_at": "2026-10-30T02:13:25Z",
+  "policy": {
+    "url": "https://github.com/lzyang2000/morphmimic/releases/download/v0.1/morphmimic_policy.zip",
+    "bytes": 63372873,
+    "github_reported_sha256": "be874424beeda23cbccda08ed65b3fa146e926d2f338b8f898d28baa21d1b99f",
+    "local_full_hash_verified": false,
+    "zip_inventory_verified": false,
+    "download": "single_bounded_attempt_incomplete",
+    "remote_path": "<external>/03_ecosystem/morphmimic/v0.1/morphmimic_policy.zip.partial",
+    "robots": [
+      "g1_amber",
+      "x2",
+      "t2"
+    ],
+    "iteration": 60000,
+    "interfaces": [
+      "motion",
+      "human"
+    ],
+    "provenance": "official release API and pinned source; archive contents unverified",
+    "downloaded_partial_bytes": 1165983
+  },
+  "contract": {
+    "robot": "g1_amber",
+    "physics_dt_seconds": 0.005,
+    "decimation": 4,
+    "policy_hz": 50,
+    "canonical_action_dim": 29,
+    "proprio_frame_dim": 93,
+    "history_length": "read from packaged ONNX; unverified",
+    "motion_goal_frames": 10,
+    "motion_goal_dim": 670,
+    "input_dynamic": [
+      "obs_history",
+      "goal_motion"
+    ],
+    "input_constants": "robot JSON normalizers and morphology",
+    "output": "action_motion",
+    "simulation_asset_export": "official export_assets requires mjlab and GPU; subsequent replay CPU",
+    "scene_available": false,
+    "clip_available": false
+  },
+  "data": {
+    "dataset": "https://huggingface.co/datasets/bones-studio/seed",
+    "license": "custom bones-seed-license; access gated",
+    "license_url": "https://bones.studio/info/seed-license",
+    "g1_archive_bytes": 23499973647,
+    "candidate_clip": "walk_ff_loop_315_R_001__A257",
+    "candidate_verified": false,
+    "bulk_downloaded": false
+  },
+  "licenses": {
+    "repository_code": "Apache-2.0",
+    "weights": "archive-specific notices unverified",
+    "robot_assets": "separate upstream notices must be retained",
+    "motion": "BONES-SEED custom license and access eligibility unresolved"
+  },
+  "gates": [
+    "complete official archive and verify SHA256SUMS/license/signatures",
+    "obtain exact exported g1_amber scene and meshes with model equivalence and pinned versions",
+    "obtain one licensed converted 50 Hz G1 clip",
+    "complete actual CPU ONNX+MuJoCo trained-policy replay"
+  ],
+  "evidence_urls": [
+    "https://api.github.com/repos/lzyang2000/morphmimic/releases/tags/v0.1",
+    "https://api.github.com/repos/lzyang2000/morphmimic/git/tags/70511b3da574403edbc2c89cc84d793a6182898b",
+    "https://github.com/lzyang2000/morphmimic/blob/41c8382f127a6f5109bfe047445a9180f71f1fc0/deploy/sim2sim/export_assets.py",
+    "https://github.com/lzyang2000/morphmimic/blob/41c8382f127a6f5109bfe047445a9180f71f1fc0/deploy/sim2sim/obs.py",
+    "https://github.com/lzyang2000/morphmimic/blob/41c8382f127a6f5109bfe047445a9180f71f1fc0/deploy/sim2sim/policy_node.py",
+    "https://huggingface.co/api/datasets/bones-studio/seed/tree/main"
+  ],
+  "readiness_doc": "docs/morphmimic_release_readiness.md"
+}

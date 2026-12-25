@@ -1,0 +1,2881 @@
+{
+  "schema": "openmotion.references.v1",
+  "generated": "2026-11-25",
+  "method": "arXiv API metadata; HTTP HEAD/GET reachability; Crossref DOI metadata; corrected 404 links",
+  "counts": {
+    "total": 131,
+    "verified": 130,
+    "unverified": 1,
+    "papers": 62,
+    "software": 35
+  },
+  "unverified_entries": [
+    {
+      "url": "https://mitpress.mit.edu/9780262181174/legged-robots-that-balance/",
+      "note": "publisher blocked (HTTP 403); not counted as verified"
+    }
+  ],
+  "entries": [
+    {
+      "key": "doi:10.1080/00207176608921369",
+      "title": "A Second-order Gradient Method for Determining Optimal Trajectories of Nonlinear Discrete-time Systems",
+      "first_author": null,
+      "year": "1966",
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1080/00207176608921369",
+      "doi": "10.1080/00207176608921369",
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "crossref_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 1
+    },
+    {
+      "key": "doi:10.1201/9781315137667",
+      "title": "Applied Optimal Control",
+      "first_author": null,
+      "year": "1969",
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1201/9781315137667",
+      "doi": "10.1201/9781315137667",
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "crossref_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 2
+    },
+    {
+      "key": "doi:10.1145/2185520.2185539",
+      "title": "Discovery of complex behaviors through contact-invariant optimization",
+      "first_author": null,
+      "year": "2012",
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1145/2185520.2185539",
+      "doi": "10.1145/2185520.2185539",
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "crossref_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 3
+    },
+    {
+      "key": "arxiv:1509.01149",
+      "title": "Model Predictive Path Integral Control using Covariance Variable Importance Sampling",
+      "first_author": "Grady Williams",
+      "year": "2015",
+      "type": "paper",
+      "arxiv_id": "1509.01149",
+      "url": "https://arxiv.org/abs/1509.01149",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 4
+    },
+    {
+      "key": "arxiv:1606.01540",
+      "title": "OpenAI Gym",
+      "first_author": "Greg Brockman",
+      "year": "2016",
+      "type": "paper",
+      "arxiv_id": "1606.01540",
+      "url": "https://arxiv.org/abs/1606.01540",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "reference_standard"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 5
+    },
+    {
+      "key": "arxiv:1609.02198",
+      "title": "Sequential Linear Quadratic Optimal Control for Nonlinear Switched Systems",
+      "first_author": "Farbod Farshidian",
+      "year": "2016",
+      "type": "paper",
+      "arxiv_id": "1609.02198",
+      "url": "https://arxiv.org/abs/1609.02198",
+      "doi": "10.1016/j.ifacol.2017.08.291",
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 6
+    },
+    {
+      "key": "arxiv:1707.06347",
+      "title": "Proximal Policy Optimization Algorithms",
+      "first_author": "John Schulman",
+      "year": "2017",
+      "type": "paper",
+      "arxiv_id": "1707.06347",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 7
+    },
+    {
+      "key": "arxiv:1709.06560",
+      "title": "Deep Reinforcement Learning that Matters",
+      "first_author": "Peter Henderson",
+      "year": "2018",
+      "type": "paper",
+      "arxiv_id": "1709.06560",
+      "url": "https://arxiv.org/abs/1709.06560",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 8
+    },
+    {
+      "key": "arxiv:1804.02717",
+      "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+      "first_author": "Xue Bin Peng",
+      "year": "2018",
+      "type": "paper",
+      "arxiv_id": "1804.02717",
+      "url": "https://arxiv.org/abs/1804.02717",
+      "doi": "10.1145/3197517.3201311",
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 9
+    },
+    {
+      "key": "arxiv:1801.01290",
+      "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+      "first_author": "Tuomas Haarnoja",
+      "year": "2018",
+      "type": "paper",
+      "arxiv_id": "1801.01290",
+      "url": "https://arxiv.org/abs/1801.01290",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 10
+    },
+    {
+      "key": "arxiv:1909.04947",
+      "title": "Crocoddyl: An Efficient and Versatile Framework for Multi-Contact Optimal Control",
+      "first_author": "Carlos Mastalli",
+      "year": "2019",
+      "type": "paper",
+      "arxiv_id": "1909.04947",
+      "url": "https://arxiv.org/abs/1909.04947",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 11
+    },
+    {
+      "key": "arxiv:1909.06586",
+      "title": "Highly Dynamic Quadruped Locomotion via Whole-Body Impulse Control and Model Predictive Control",
+      "first_author": "Donghyun Kim",
+      "year": "2019",
+      "type": "paper",
+      "arxiv_id": "1909.06586",
+      "url": "https://arxiv.org/abs/1909.06586",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 12
+    },
+    {
+      "key": "arxiv:1909.05197",
+      "title": "MPC-Net: A First Principles Guided Policy Search",
+      "first_author": "Jan Carius",
+      "year": "2019",
+      "type": "paper",
+      "arxiv_id": "1909.05197",
+      "url": "https://arxiv.org/abs/1909.05197",
+      "doi": "10.1109/LRA.2020.2974653",
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 13
+    },
+    {
+      "key": "arxiv:1910.10897",
+      "title": "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning",
+      "first_author": "Tianhe Yu",
+      "year": "2019",
+      "type": "paper",
+      "arxiv_id": "1910.10897",
+      "url": "https://arxiv.org/abs/1910.10897",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "reference_standard"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 14
+    },
+    {
+      "key": "arxiv:2004.07219",
+      "title": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning",
+      "first_author": "Justin Fu",
+      "year": "2020",
+      "type": "paper",
+      "arxiv_id": "2004.07219",
+      "url": "https://arxiv.org/abs/2004.07219",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "reference_standard"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 15
+    },
+    {
+      "key": "arxiv:2010.12070",
+      "title": "Dynamics and Domain Randomized Gait Modulation with Bezier Curves for Sim-to-Real Legged Locomotion",
+      "first_author": "Maurice Rahme",
+      "year": "2020",
+      "type": "paper",
+      "arxiv_id": "2010.12070",
+      "url": "https://arxiv.org/abs/2010.12070",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 16
+    },
+    {
+      "key": "arxiv:2009.12293",
+      "title": "robosuite: A Modular Simulation Framework and Benchmark for Robot Learning",
+      "first_author": "Yuke Zhu",
+      "year": "2020",
+      "type": "paper",
+      "arxiv_id": "2009.12293",
+      "url": "https://arxiv.org/abs/2009.12293",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "reference_standard"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 17
+    },
+    {
+      "key": "arxiv:2104.02180",
+      "title": "AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control",
+      "first_author": "Xue Bin Peng",
+      "year": "2021",
+      "type": "paper",
+      "arxiv_id": "2104.02180",
+      "url": "https://arxiv.org/abs/2104.02180",
+      "doi": "10.1145/3450626.3459670",
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 18
+    },
+    {
+      "key": "arxiv:2106.13281",
+      "title": "Brax -- A Differentiable Physics Engine for Large Scale Rigid Body Simulation",
+      "first_author": "C. Daniel Freeman",
+      "year": "2021",
+      "type": "paper",
+      "arxiv_id": "2106.13281",
+      "url": "https://arxiv.org/abs/2106.13281",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 19
+    },
+    {
+      "key": "arxiv:2106.01345",
+      "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+      "first_author": "Lili Chen",
+      "year": "2021",
+      "type": "paper",
+      "arxiv_id": "2106.01345",
+      "url": "https://arxiv.org/abs/2106.01345",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "reference_standard"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 20
+    },
+    {
+      "key": "arxiv:2108.10470",
+      "title": "Isaac Gym: High Performance GPU-Based Physics Simulation For Robot Learning",
+      "first_author": "Viktor Makoviychuk",
+      "year": "2021",
+      "type": "paper",
+      "arxiv_id": "2108.10470",
+      "url": "https://arxiv.org/abs/2108.10470",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 21
+    },
+    {
+      "key": "arxiv:2109.11978",
+      "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+      "first_author": "Nikita Rudin",
+      "year": "2021",
+      "type": "paper",
+      "arxiv_id": "2109.11978",
+      "url": "https://arxiv.org/abs/2109.11978",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 22
+    },
+    {
+      "key": "arxiv:2107.04034",
+      "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+      "first_author": "Ashish Kumar",
+      "year": "2021",
+      "type": "paper",
+      "arxiv_id": "2107.04034",
+      "url": "https://arxiv.org/abs/2107.04034",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 23
+    },
+    {
+      "key": "arxiv:2205.01906",
+      "title": "ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters",
+      "first_author": "Xue Bin Peng",
+      "year": "2022",
+      "type": "paper",
+      "arxiv_id": "2205.01906",
+      "url": "https://arxiv.org/abs/2205.01906",
+      "doi": "10.1145/3528223.3530110",
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 24
+    },
+    {
+      "key": "arxiv:2208.08373",
+      "title": "Perceptive Locomotion through Nonlinear Model Predictive Control",
+      "first_author": "Ruben Grandia",
+      "year": "2022",
+      "type": "paper",
+      "arxiv_id": "2208.08373",
+      "url": "https://arxiv.org/abs/2208.08373",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 25
+    },
+    {
+      "key": "arxiv:2212.03238",
+      "title": "Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior",
+      "first_author": "Gabriel B Margolis",
+      "year": "2022",
+      "type": "paper",
+      "arxiv_id": "2212.03238",
+      "url": "https://arxiv.org/abs/2212.03238",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 26
+    },
+    {
+      "key": "arxiv:2306.14874",
+      "title": "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots",
+      "first_author": "David Hoeller",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2306.14874",
+      "url": "https://arxiv.org/abs/2306.14874",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 27
+    },
+    {
+      "key": "arxiv:2303.04137",
+      "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "first_author": "Cheng Chi",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2303.04137",
+      "url": "https://arxiv.org/abs/2303.04137",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "reference_standard"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 28
+    },
+    {
+      "key": "arxiv:2301.10602",
+      "title": "DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning",
+      "first_author": "I Made Aswin Nahrendra",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2301.10602",
+      "url": "https://arxiv.org/abs/2301.10602",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 29
+    },
+    {
+      "key": "arxiv:2309.14341",
+      "title": "Extreme Parkour with Legged Robots",
+      "first_author": "Xuxin Cheng",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2309.14341",
+      "url": "https://arxiv.org/abs/2309.14341",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 30
+    },
+    {
+      "key": "arxiv:2311.02496",
+      "title": "LocoMuJoCo: A Comprehensive Imitation Learning Benchmark for Locomotion",
+      "first_author": "Firas Al-Hafez",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2311.02496",
+      "url": "https://arxiv.org/abs/2311.02496",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 31
+    },
+    {
+      "key": "arxiv:2301.04104",
+      "title": "Mastering Diverse Domains through World Models",
+      "first_author": "Danijar Hafner",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2301.04104",
+      "url": "https://arxiv.org/abs/2301.04104",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 32
+    },
+    {
+      "key": "arxiv:2305.06456",
+      "title": "Perpetual Humanoid Control for Real-time Simulated Avatars",
+      "first_author": "Zhengyi Luo",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2305.06456",
+      "url": "https://arxiv.org/abs/2305.06456",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 33
+    },
+    {
+      "key": "arxiv:2310.16828",
+      "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+      "first_author": "Nicklas Hansen",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2310.16828",
+      "url": "https://arxiv.org/abs/2310.16828",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 34
+    },
+    {
+      "key": "arxiv:2310.04582",
+      "title": "Universal Humanoid Motion Representations for Physics-Based Control",
+      "first_author": "Zhengyi Luo",
+      "year": "2023",
+      "type": "paper",
+      "arxiv_id": "2310.04582",
+      "url": "https://arxiv.org/abs/2310.04582",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 35
+    },
+    {
+      "key": "arxiv:2410.21229",
+      "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+      "first_author": "Tairan He",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2410.21229",
+      "url": "https://arxiv.org/abs/2410.21229",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 36
+    },
+    {
+      "key": "arxiv:2404.05695",
+      "title": "Humanoid-Gym: Reinforcement Learning for Humanoid Robot with Zero-Shot Sim2Real Transfer",
+      "first_author": "Xinyang Gu",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2404.05695",
+      "url": "https://arxiv.org/abs/2404.05695",
+      "doi": null,
+      "journal_ref": "ICRA 2024 Workshop on Agile Robotics",
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 37
+    },
+    {
+      "key": "arxiv:2403.10506",
+      "title": "HumanoidBench: Simulated Humanoid Benchmark for Whole-Body Locomotion and Manipulation",
+      "first_author": "Carmelo Sferrazza",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2403.10506",
+      "url": "https://arxiv.org/abs/2403.10506",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 38
+    },
+    {
+      "key": "arxiv:2403.04436",
+      "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
+      "first_author": "Tairan He",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2403.04436",
+      "url": "https://arxiv.org/abs/2403.04436",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 39
+    },
+    {
+      "key": "arxiv:2410.11825",
+      "title": "Learning Smooth Humanoid Locomotion through Lipschitz-Constrained Policies",
+      "first_author": "Zixuan Chen",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2410.11825",
+      "url": "https://arxiv.org/abs/2410.11825",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 40
+    },
+    {
+      "key": "arxiv:2409.14393",
+      "title": "MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting",
+      "first_author": "Chen Tessler",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2409.14393",
+      "url": "https://arxiv.org/abs/2409.14393",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 41
+    },
+    {
+      "key": "arxiv:2406.08858",
+      "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
+      "first_author": "Tairan He",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2406.08858",
+      "url": "https://arxiv.org/abs/2406.08858",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 42
+    },
+    {
+      "key": "arxiv:2409.10469",
+      "title": "Real-Time Whole-Body Control of Legged Robots with Model-Predictive Path Integral Control",
+      "first_author": "Juan Alvarez-Padilla",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2409.10469",
+      "url": "https://arxiv.org/abs/2409.10469",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 43
+    },
+    {
+      "key": "arxiv:2410.03076",
+      "title": "Residual Policy Learning for Perceptive Quadruped Control Using Differentiable Simulation",
+      "first_author": "Jing Yuan Luo",
+      "year": "2024",
+      "type": "paper",
+      "arxiv_id": "2410.03076",
+      "url": "https://arxiv.org/abs/2410.03076",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 44
+    },
+    {
+      "key": "arxiv:2502.01143",
+      "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+      "first_author": "Tairan He",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2502.01143",
+      "url": "https://arxiv.org/abs/2502.01143",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 45
+    },
+    {
+      "key": "arxiv:2504.14305",
+      "title": "Adversarial Locomotion and Motion Imitation for Humanoid Policy Learning",
+      "first_author": "Jiyuan Shi",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2504.14305",
+      "url": "https://arxiv.org/abs/2504.14305",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 46
+    },
+    {
+      "key": "arxiv:2508.08241",
+      "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+      "first_author": "Qiayuan Liao",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2508.08241",
+      "url": "https://arxiv.org/abs/2508.08241",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 47
+    },
+    {
+      "key": "arxiv:2505.06776",
+      "title": "FALCON: Learning Force-Adaptive Humanoid Loco-Manipulation",
+      "first_author": "Yuanhang Zhang",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2505.06776",
+      "url": "https://arxiv.org/abs/2505.06776",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 48
+    },
+    {
+      "key": "arxiv:2502.08844",
+      "title": "MuJoCo Playground",
+      "first_author": "Kevin Zakka",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2502.08844",
+      "url": "https://arxiv.org/abs/2502.08844",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "manuscript_reference_with_checked_url",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "manuscript_id": "3",
+      "citation_text": "K. Zakka et al. MuJoCo Playground. 2025.",
+      "ref_number": 49
+    },
+    {
+      "key": "arxiv:2510.02252",
+      "title": "Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking",
+      "first_author": "Joao Pedro Araujo",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2510.02252",
+      "url": "https://arxiv.org/abs/2510.02252",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 50
+    },
+    {
+      "key": "arxiv:2511.07820",
+      "title": "SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
+      "first_author": "Zhengyi Luo",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2511.07820",
+      "url": "https://arxiv.org/abs/2511.07820",
+      "doi": "10.1126/scirobotics.aed4592",
+      "journal_ref": "Science Robotics 11 (117), eaed4592 (2026)",
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 51
+    },
+    {
+      "key": "arxiv:2511.02832",
+      "title": "TWIST2: Scalable, Portable, and Holistic Humanoid Data Collection System",
+      "first_author": "Yanjie Ze",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2511.02832",
+      "url": "https://arxiv.org/abs/2511.02832",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 52
+    },
+    {
+      "key": "arxiv:2503.04613",
+      "title": "Whole-Body Model-Predictive Control of Legged Robots with MuJoCo",
+      "first_author": "John Z. Zhang",
+      "year": "2025",
+      "type": "paper",
+      "arxiv_id": "2503.04613",
+      "url": "https://arxiv.org/abs/2503.04613",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 53
+    },
+    {
+      "key": "arxiv:2611.26293",
+      "title": "LocoMuJoCo: A Comprehensive Imitation Learning Benchmark for Whole-Body Control",
+      "first_author": "Firas Al-Hafez",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2611.26293",
+      "url": "https://arxiv.org/abs/2611.26293",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 54
+    },
+    {
+      "key": "arxiv:2610.38027",
+      "title": "METATRON: A Promptable Whole-Body Execution Layer for Humanoids",
+      "first_author": "Chen Tessler",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2610.38027",
+      "url": "https://arxiv.org/abs/2610.38027",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 55
+    },
+    {
+      "key": "arxiv:2610.33508",
+      "title": "MimicAll: Structured Embodiment Conditioning for Cross-Humanoid Whole-Body Motion Tracking",
+      "first_author": "Jia Li",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2610.33508",
+      "url": "https://arxiv.org/abs/2610.33508",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 56
+    },
+    {
+      "key": "arxiv:2610.07922",
+      "title": "OpenWAM: An Open Framework for Composable World-Action Models",
+      "first_author": "Heng Yu",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2610.07922",
+      "url": "https://arxiv.org/abs/2610.07922",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 57
+    },
+    {
+      "key": "arxiv:2609.07398",
+      "title": "OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining",
+      "first_author": "Yuran Wang",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2609.07398",
+      "url": "https://arxiv.org/abs/2609.07398",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 58
+    },
+    {
+      "key": "arxiv:2604.05014",
+      "title": "StarVLA: A Lego-like Codebase for Vision-Language-Action Model Developing",
+      "first_author": "StarVLA Community",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2604.05014",
+      "url": "https://arxiv.org/abs/2604.05014",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 59
+    },
+    {
+      "key": "arxiv:2610.28480",
+      "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+      "first_author": "Qiayuan Liao",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2610.28480",
+      "url": "https://arxiv.org/abs/2610.28480",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 60
+    },
+    {
+      "key": "arxiv:2608.09892",
+      "title": "XPolicyLab: A Unified Standard and Open Ecosystem for Robot Policy Evaluation and Deployment",
+      "first_author": "XPolicyLab Community",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2608.09892",
+      "url": "https://arxiv.org/abs/2608.09892",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 61
+    },
+    {
+      "key": "arxiv:2601.22074",
+      "title": "mjlab: A Lightweight Framework for GPU-Accelerated Robot Learning",
+      "first_author": "Kevin Zakka",
+      "year": "2026",
+      "type": "paper",
+      "arxiv_id": "2601.22074",
+      "url": "https://arxiv.org/abs/2601.22074",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "verification": {
+        "method": "arxiv_api",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 62
+    },
+    {
+      "key": "url:1804.02717",
+      "title": "ACM Transactions on Graphics, 2018.",
+      "first_author": null,
+      "year": null,
+      "type": "paper",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1145/3197517.3201311",
+      "doi": "10.1145/3197517.3201311",
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "manuscript_reference_with_checked_url",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "manuscript_id": "12",
+      "citation_text": "X. B. Peng, P. Abbeel, S. Levine, and M. van de Panne. DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills. ACM Transactions on Graphics, 2018.",
+      "ref_number": 63
+    },
+    {
+      "key": "url:2109.11978",
+      "title": "Conference on Robot Learning, 2022.",
+      "first_author": null,
+      "year": null,
+      "type": "paper",
+      "arxiv_id": null,
+      "url": "https://proceedings.mlr.press/v164/rudin22a.html",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "manuscript_reference_with_checked_url",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "manuscript_id": "8",
+      "citation_text": "N. Rudin, D. Hoeller, P. Reist, and M. Hutter. Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning. Conference on Robot Learning, 2022.",
+      "ref_number": 64
+    },
+    {
+      "key": "url:https://github.com/xbpeng/DeepMimic",
+      "title": "DeepMimic / ASE official repository",
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/xbpeng/DeepMimic",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "deepmimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 65
+    },
+    {
+      "key": "doi:10.1109/iros.2012.6386109",
+      "title": "IEEE/RSJ International Conference on Intelligent Robots and Systems, 2012.",
+      "first_author": null,
+      "year": null,
+      "type": "paper",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/IROS.2012.6386109",
+      "doi": "10.1109/IROS.2012.6386109",
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "manuscript_reference_with_checked_url",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "manuscript_id": "1",
+      "citation_text": "E. Todorov, T. Erez, and Y. Tassa. MuJoCo: A physics engine for model-based control. IEEE/RSJ International Conference on Intelligent Robots and Systems, 2012.",
+      "ref_number": 66
+    },
+    {
+      "key": "url:https://github.com/leggedrobotics/ocs2",
+      "title": "OCS2 official repository",
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/leggedrobotics/ocs2",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "ocs2_sqp",
+        "perceptive_nmpc_anymal",
+        "slq"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 67
+    },
+    {
+      "key": "url:https://github.com/LeCAR-Lab/human2humanoid",
+      "title": "OmniH2O / human2humanoid official repository",
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/LeCAR-Lab/human2humanoid",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "h2o"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 68
+    },
+    {
+      "key": "url:https://github.com/google-deepmind/mujoco_mpc",
+      "title": "Software repository, accessed 2026-11-25.",
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/google-deepmind/mujoco_mpc",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "manuscript_reference_with_checked_url",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "manuscript_id": "15",
+      "citation_text": "Google DeepMind. MuJoCo MPC: Real-time behaviour synthesis with MuJoCo, using Predictive Control. Software repository, accessed 2026-11-25.",
+      "ref_number": 69
+    },
+    {
+      "key": "url:https://github.com/jrapudg/RTWholeBodyMPPI-controller",
+      "title": "Software repository, accessed 2026-11-25.",
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/jrapudg/RTWholeBodyMPPI-controller",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "manuscript"
+      ],
+      "verification": {
+        "method": "manuscript_reference_with_checked_url",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "manuscript_id": "85",
+      "citation_text": "RTWholeBodyMPPI contributors. Real-time whole-body MPPI release. Software repository, accessed 2026-11-25.",
+      "ref_number": 70
+    },
+    {
+      "key": "url:https://ashish-kmr.github.io/rma-legged-robots",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://ashish-kmr.github.io/rma-legged-robots/",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 71
+    },
+    {
+      "key": "url:https://beyondmimic.github.io",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://beyondmimic.github.io/",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "beyondmimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 72
+    },
+    {
+      "key": "doi:10.1007/978-1-4757-4321-0",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1007/978-1-4757-4321-0",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 73
+    },
+    {
+      "key": "doi:10.1007/s10514-013-9341-4",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1007/s10514-013-9341-4",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 74
+    },
+    {
+      "key": "doi:10.1007/s10514-015-9476-6",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1007/s10514-015-9476-6",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 75
+    },
+    {
+      "key": "doi:10.1016/0021-9290(89)90224-8",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1016/0021-9290(89)90224-8",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 76
+    },
+    {
+      "key": "doi:10.1016/j.neunet.2008.03.014",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1016/j.neunet.2008.03.014",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 77
+    },
+    {
+      "key": "doi:10.1109/acc.2005.1469949",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/ACC.2005.1469949",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 78
+    },
+    {
+      "key": "doi:10.1109/ichr.2006.321385",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/ICHR.2006.321385",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 79
+    },
+    {
+      "key": "doi:10.1109/iros.2011.6094435",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/IROS.2011.6094435",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 80
+    },
+    {
+      "key": "doi:10.1109/iros.2018.8594448",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/IROS.2018.8594448",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 81
+    },
+    {
+      "key": "doi:10.1109/jra.1987.1087068",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/JRA.1987.1087068",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 82
+    },
+    {
+      "key": "doi:10.1109/robot.1991.131811",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/ROBOT.1991.131811",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 83
+    },
+    {
+      "key": "doi:10.1109/robot.2003.1241826",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/ROBOT.2003.1241826",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 84
+    },
+    {
+      "key": "doi:10.1109/tac.2002.806653",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/TAC.2002.806653",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 85
+    },
+    {
+      "key": "doi:10.1109/tac.2014.2299335",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/TAC.2014.2299335",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 86
+    },
+    {
+      "key": "doi:10.1109/tbme.1970.4502681",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1109/TBME.1970.4502681",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 87
+    },
+    {
+      "key": "doi:10.1177/02783640122067309",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1177/02783640122067309",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 88
+    },
+    {
+      "key": "doi:10.1177/0278364913506757",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1177/0278364913506757",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 89
+    },
+    {
+      "key": "doi:10.1177/027836499000900206",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://doi.org/10.1177/027836499000900206",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 90
+    },
+    {
+      "key": "url:https://github.com/HybridRobotics/mjlab_research",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/HybridRobotics/mjlab_research",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "mjlab_research"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 91
+    },
+    {
+      "key": "url:https://github.com/HybridRobotics/supermimic",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/HybridRobotics/supermimic",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "supermimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 92
+    },
+    {
+      "key": "url:https://github.com/HybridRobotics/whole_body_tracking",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/HybridRobotics/whole_body_tracking",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "beyondmimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 93
+    },
+    {
+      "key": "url:https://github.com/Improbable-AI/walk-these-ways",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/Improbable-AI/walk-these-ways",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "walk_these_ways"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 94
+    },
+    {
+      "key": "url:https://github.com/LeCAR-Lab/ASAP",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/LeCAR-Lab/ASAP",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "asap"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 95
+    },
+    {
+      "key": "url:https://github.com/LeCAR-Lab/FALCON",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/LeCAR-Lab/FALCON",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "falcon"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 96
+    },
+    {
+      "key": "url:https://github.com/NVlabs/GR00T-WholeBodyControl",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "bones_seed",
+        "sonic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 97
+    },
+    {
+      "key": "url:https://github.com/NVlabs/HOVER",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/NVlabs/HOVER",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "hover"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 98
+    },
+    {
+      "key": "url:https://github.com/NVlabs/HOVER#generalist-vs-specialist-policy",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/NVlabs/HOVER#generalist-vs-specialist-policy",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "hover"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 99
+    },
+    {
+      "key": "url:https://github.com/NVlabs/ProtoMotions",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/NVlabs/ProtoMotions",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "maskedmimic",
+        "metatron",
+        "protomotions"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 100
+    },
+    {
+      "key": "url:https://github.com/TeleHuman/ALMI-Open",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/TeleHuman/ALMI-Open",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "almi"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 101
+    },
+    {
+      "key": "url:https://github.com/YanjieZe/GMR",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/YanjieZe/GMR",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "gmr"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 102
+    },
+    {
+      "key": "url:https://github.com/ZhengyiLuo/PHC",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/ZhengyiLuo/PHC",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "phc"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 103
+    },
+    {
+      "key": "url:https://github.com/ZhengyiLuo/PULSE",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/ZhengyiLuo/PULSE",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "pulse"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 104
+    },
+    {
+      "key": "url:https://github.com/amazon-far/TWIST2",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/amazon-far/TWIST2",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "twist2"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 105
+    },
+    {
+      "key": "url:https://github.com/chengxuxin/extreme-parkour",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/chengxuxin/extreme-parkour",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "extreme_parkour"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 106
+    },
+    {
+      "key": "url:https://github.com/isaac-sim/IsaacLab",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/isaac-sim/IsaacLab",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "isaaclab"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 107
+    },
+    {
+      "key": "url:https://github.com/johnzhang3/mujoco_mpc",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/johnzhang3/mujoco_mpc",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "mujoco_ilqr_mpc"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 108
+    },
+    {
+      "key": "url:https://github.com/jrapudg/RTWholeBodyMPPI",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/jrapudg/RTWholeBodyMPPI",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "whole_body_mppi"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 109
+    },
+    {
+      "key": "url:https://github.com/leggedrobotics/MPC-Net",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/leggedrobotics/MPC-Net",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "mpc_net"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 110
+    },
+    {
+      "key": "url:https://github.com/leggedrobotics/legged_gym",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/leggedrobotics/legged_gym",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "legged_gym",
+        "legged_gym_ppo"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 111
+    },
+    {
+      "key": "url:https://github.com/loco-3d/crocoddyl",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/loco-3d/crocoddyl",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "crocoddyl_fddp"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 112
+    },
+    {
+      "key": "url:https://github.com/lzyang2000/morphmimic",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/lzyang2000/morphmimic",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "morphmimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 113
+    },
+    {
+      "key": "url:https://github.com/mit-biomimetics/Cheetah-Software",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/mit-biomimetics/Cheetah-Software",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "convex_mpc_mini_cheetah",
+        "wbc_impulse_mpc"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 114
+    },
+    {
+      "key": "url:https://github.com/mujocolab/mjlab",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/mujocolab/mjlab",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "mjlab"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 115
+    },
+    {
+      "key": "url:https://github.com/robfiras/loco-mujoco",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/robfiras/loco-mujoco",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "locomujoco"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 116
+    },
+    {
+      "key": "url:https://github.com/roboterax/humanoid-gym",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/roboterax/humanoid-gym",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "humanoid_gym"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 117
+    },
+    {
+      "key": "url:https://github.com/stack-of-tasks/tsid",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/stack-of-tasks/tsid",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "tsid",
+        "whole_body_qp"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 118
+    },
+    {
+      "key": "url:https://github.com/xbpeng/MimicKit",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/xbpeng/MimicKit",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "mimickit"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 119
+    },
+    {
+      "key": "url:https://github.com/zixuan417/smooth-humanoid-locomotion",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "software",
+      "arxiv_id": null,
+      "url": "https://github.com/zixuan417/smooth-humanoid-locomotion",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog",
+        "manuscript"
+      ],
+      "labels": [
+        "lipschitz_humanoid"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 120
+    },
+    {
+      "key": "url:https://hdl.handle.net/1721.1/138000",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://hdl.handle.net/1721.1/138000",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 121
+    },
+    {
+      "key": "url:https://johnzhang3.github.io/mujoco_ilqr",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://johnzhang3.github.io/mujoco_ilqr/",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 122
+    },
+    {
+      "key": "url:https://lzyang2000.github.io/morphmimic/static/morphmimic.pdf",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://lzyang2000.github.io/morphmimic/static/morphmimic.pdf",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "morphmimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 123
+    },
+    {
+      "key": "url:https://mitpress.mit.edu/9780262181174/legged-robots-that-balance",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://mitpress.mit.edu/9780262181174/legged-robots-that-balance/",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "unverified",
+        "note": "publisher blocked (HTTP 403); not counted as verified"
+      },
+      "ref_number": 124
+    },
+    {
+      "key": "url:https://raw.githubusercontent.com/HybridRobotics/mjlab_research/main/pyproject.toml",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://raw.githubusercontent.com/HybridRobotics/mjlab_research/main/pyproject.toml",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "supermimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 125
+    },
+    {
+      "key": "url:https://raw.githubusercontent.com/HybridRobotics/supermimic/main/pyproject.toml",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://raw.githubusercontent.com/HybridRobotics/supermimic/main/pyproject.toml",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "supermimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 126
+    },
+    {
+      "key": "url:https://research.nvidia.com/labs/par/projects/maskedmimic",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://research.nvidia.com/labs/par/projects/maskedmimic/",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "maskedmimic"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 127
+    },
+    {
+      "key": "url:https://research.nvidia.com/labs/par/projects/metatron",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://research.nvidia.com/labs/par/projects/metatron/",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "metatron"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 128
+    },
+    {
+      "key": "url:https://whole-body-mppi.github.io",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://whole-body-mppi.github.io/",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 129
+    },
+    {
+      "key": "url:https://www.roboticsproceedings.org/rss17/p011.html",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://www.roboticsproceedings.org/rss17/p011.html",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [
+        "rma"
+      ],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 130
+    },
+    {
+      "key": "url:https://xbpeng.github.io/projects/AMP",
+      "title": null,
+      "first_author": null,
+      "year": null,
+      "type": "other",
+      "arxiv_id": null,
+      "url": "https://xbpeng.github.io/projects/AMP/",
+      "doi": null,
+      "journal_ref": null,
+      "sources": [
+        "catalog"
+      ],
+      "labels": [],
+      "verification": {
+        "method": "http_head",
+        "checked": "2026-11-25",
+        "status": "verified"
+      },
+      "ref_number": 131
+    }
+  ]
+}

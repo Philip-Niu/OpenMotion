@@ -1,0 +1,287 @@
+{
+  "schema": "openmotion.figure1_protocol.v2",
+  "protocol_id": "figure1_final_v2",
+  "status": "development",
+  "created_utc": "2026-11-26T11:30:00Z",
+  "purpose": "Final Figure-1 six-task benchmark over ten biped platforms and three families; development version before S2 freeze.",
+  "difficulty_normalization": {
+    "length_scale": "H = standing hip height of the body (m), recorded per body",
+    "command": "v = 0.12 * sqrt(g * H), identical command for every method on the same body",
+    "gravity_m_s2": 9.81,
+    "horizon_s": 20.0,
+    "note": "Terrain geometry is scaled by H; per-method native control contracts remain described in the deployment record."
+  },
+  "tasks": {
+    "flat_tracking": {
+      "terrain": "flat",
+      "goal_H": 2.0,
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "flat_min_speed_fraction": 0.5,
+        "flat_relative_rmse": 0.35,
+        "horizon_required": true,
+        "flat_rmse_normalized": 0.042
+      },
+      "description": "Walk forward at the frozen command for the full horizon; stationary survival fails."
+    },
+    "slope_traversal": {
+      "terrain": "ramp",
+      "goal_H": 5.0,
+      "ramp_degrees": 8.0,
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "horizon_required": true
+      },
+      "description": "Traverse the 8-degree ramp beyond 5 body heights without falling or leaving the corridor."
+    },
+    "step_traversal": {
+      "terrain": "steps",
+      "goal_H": 3.3,
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "horizon_required": true
+      },
+      "description": "Cross the four-step profile and finish beyond 3.3 body heights."
+    },
+    "rough_traversal": {
+      "terrain": "rough",
+      "goal_H": 4.7,
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "horizon_required": true
+      },
+      "description": "Traverse seeded rough tiles and finish beyond 4.7 body heights."
+    },
+    "stop_go": {
+      "terrain": "flat",
+      "goal_H": 2.0,
+      "schedule_s": [
+        [
+          0.0,
+          5.0,
+          1.0
+        ],
+        [
+          5.0,
+          9.0,
+          0.0
+        ],
+        [
+          9.0,
+          20.0,
+          1.0
+        ]
+      ],
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "stop_speed_fraction": 0.15,
+        "restart_forward_H": 1.5,
+        "stop_go_final_speed_fraction": 0.5,
+        "command_delivery_verified": true,
+        "horizon_required": true
+      },
+      "description": "Command 1.0/0.0/1.0 schedule; pass requires verified command delivery, stopping, restarting and finishing."
+    },
+    "push_recovery": {
+      "terrain": "flat",
+      "goal_H": 2.0,
+      "pushes_s": [
+        [
+          4.0,
+          0.12,
+          1,
+          0.15
+        ],
+        [
+          8.0,
+          0.12,
+          1,
+          -0.15
+        ],
+        [
+          12.0,
+          0.12,
+          1,
+          0.15
+        ]
+      ],
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "push_max_tilt_rad": 0.8,
+        "push_lateral_H": 1.0,
+        "push_final_speed_fraction": 0.5,
+        "command_delivery_verified": true,
+        "horizon_required": true
+      },
+      "description": "Three lateral impulses at 4/8/12 s with alternating sign; pass requires recovery and resumed tracking."
+    }
+  },
+  "initial_states": {
+    "development_seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "validation_seeds": [
+      72001,
+      72002,
+      72003,
+      72004,
+      72005,
+      72006,
+      72007,
+      72008,
+      72009,
+      72010,
+      72011,
+      72012,
+      72013,
+      72014,
+      72015,
+      72016,
+      72017,
+      72018,
+      72019,
+      72020
+    ],
+    "test_seeds": [
+      73001,
+      73002,
+      73003,
+      73004,
+      73005,
+      73006,
+      73007,
+      73008,
+      73009,
+      73010,
+      73011,
+      73012,
+      73013,
+      73014,
+      73015,
+      73016,
+      73017,
+      73018,
+      73019,
+      73020,
+      73021,
+      73022,
+      73023,
+      73024,
+      73025,
+      73026,
+      73027,
+      73028,
+      73029,
+      73030,
+      73031,
+      73032,
+      73033,
+      73034,
+      73035,
+      73036,
+      73037,
+      73038,
+      73039,
+      73040,
+      73041,
+      73042,
+      73043,
+      73044,
+      73045,
+      73046,
+      73047,
+      73048,
+      73049,
+      73050
+    ],
+    "rules": {
+      "selection": "validation only; test seeds are never used for selection or tuning",
+      "validation_blocks_per_candidate_task": 20,
+      "test_blocks_per_selected_deployment_task": 50,
+      "paired_physical_state": "same seed alone is not evidence; full physical state, terrain and model identity must match"
+    }
+  },
+  "candidate_matrix": {
+    "family_common_bodies": [
+      "unitree_g1",
+      "booster_t1"
+    ],
+    "family_requirements": {
+      "template_feedback": {
+        "min_algorithms": 2,
+        "min_common_bodies": 2
+      },
+      "model_optimization": {
+        "min_algorithms": 2,
+        "min_common_bodies": 2
+      },
+      "reward_driven_rl": {
+        "min_algorithms": 2,
+        "min_common_bodies": 2
+      }
+    },
+    "body_requirements": {
+      "min_qualified_candidates_per_body": 2
+    },
+    "body_ids": [
+      "microduck",
+      "toddlerbot_2xc",
+      "berkeley_humanoid",
+      "unitree_g1",
+      "booster_t1",
+      "unitree_h1",
+      "fourier_n1",
+      "pnd_adam_lite",
+      "apptronik_apollo",
+      "agility_cassie"
+    ],
+    "morphology_groups": {
+      "compact_biped": [
+        "microduck",
+        "toddlerbot_2xc",
+        "berkeley_humanoid"
+      ],
+      "humanoid": [
+        "unitree_g1",
+        "booster_t1",
+        "unitree_h1",
+        "fourier_n1",
+        "pnd_adam_lite",
+        "apptronik_apollo"
+      ],
+      "closed_chain_biped": [
+        "agility_cassie"
+      ]
+    }
+  },
+  "episode_budget": {
+    "family_validation_min": 720,
+    "body_validation_min": 1200,
+    "combined_validation_min": 1680,
+    "family_test": 1800,
+    "body_test": 3000,
+    "combined_test_range": [
+      4200,
+      4800
+    ],
+    "note": "Budget values are minimum planned episodes; the actual count is frozen with the protocol and reported with the test k/n."
+  },
+  "freeze_procedure": {
+    "steps": [
+      "freeze candidate and deployment identities with source/checkpoint/config/model hashes",
+      "freeze validation and test seed pools and full physical-state ledger",
+      "freeze gates and budget before any test batch",
+      "run validation only, write selection.json with hash and timestamp",
+      "run test with new seeds, report all k/n and intervals, keep zeros/failures"
+    ],
+    "requires": "S2 development pilot evidence; this development protocol must not be used for final test results"
+  }
+}

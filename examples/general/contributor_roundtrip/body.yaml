@@ -1,0 +1,22 @@
+schema: openmotion-body-v1
+id: single_joint_contributor
+model:
+  path: body.xml
+units:
+  length: m
+  angle: rad
+  angular_velocity: rad/s
+  time: s
+action:
+  type: joint-position-offset
+  transmission: motor-pd
+  base: floating
+  joints: [hinge]
+  gains:
+    kp: [8.0]
+    kd: [0.5]
+reset:
+  keyframe: home
+expected:
+  root_body: base
+  timestep: 0.002

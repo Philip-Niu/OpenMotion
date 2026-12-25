@@ -1,0 +1,132 @@
+{
+  "schema": "openmotion.program_contract.v1",
+  "status": "preview",
+  "purpose": "Machine-readable contract for the complete OpenMotion programme; showcase pages are projections of this object.",
+  "coordinate_system": [
+    "algorithm",
+    "body",
+    "task",
+    "information_privilege",
+    "evidence"
+  ],
+  "showcase_projection": {
+    "id": "biped_10x10",
+    "role": "curated_presentation",
+    "is_project_boundary": false,
+    "source_of_truth": "catalog_and_evidence_graph"
+  },
+  "surfaces": [
+    {
+      "id": "catalog",
+      "question": "What bodies, algorithms, tasks and domains are defined?",
+      "inputs": ["robots", "algorithms", "task_registry", "motion_domains"],
+      "output": "versioned_cards"
+    },
+    {
+      "id": "runtime",
+      "question": "Which catalog records have a typed executable adapter?",
+      "inputs": ["body_contract", "controller_contract", "plugin_registry"],
+      "output": "adapter_registry"
+    },
+    {
+      "id": "protocol",
+      "question": "Which capability question is frozen and comparable?",
+      "inputs": ["task_protocol", "seed_policy", "budget", "privilege_profile"],
+      "output": "protocol_digest"
+    },
+    {
+      "id": "evidence",
+      "question": "What exactly ran and how did it terminate?",
+      "inputs": ["cohort_manifest", "runs", "traces", "metrics", "video"],
+      "output": "evidence_index"
+    },
+    {
+      "id": "coverage",
+      "question": "Where is the measured frontier and where are the gaps?",
+      "inputs": ["catalog", "runtime", "protocol", "evidence"],
+      "output": "coverage_graph"
+    },
+    {
+      "id": "release",
+      "question": "Can a third party install and regenerate the published views?",
+      "inputs": ["source_snapshot", "coverage_graph", "evidence_index", "reports"],
+      "output": "release_manifest"
+    }
+  ],
+  "promotion_states": [
+    "planned",
+    "catalog_only",
+    "registered",
+    "smoke",
+    "training_telemetry",
+    "curated_only",
+    "pending_verification",
+    "benchmark",
+    "blocked"
+  ],
+  "domains": [
+    {"id": "biped_terrain", "state": "active_diagnostic_surface"},
+    {"id": "whole_body_contact", "state": "planned"},
+    {"id": "quadruped_multilegged", "state": "planned"},
+    {"id": "mobile_manipulation", "state": "planned"},
+    {"id": "wheeled_hybrid", "state": "planned"},
+    {"id": "hardware_domain_transfer", "state": "planned"},
+    {"id": "multimodal_generative", "state": "planned"}
+  ],
+  "current_snapshot": {
+    "robot_profiles": 34,
+    "algorithm_records": 55,
+    "task_specifications": 14,
+    "registered_controller_factories": 8,
+    "trainable_body_profiles": 7,
+    "motion_domains": 7,
+    "seed_policies": 2,
+    "evidence_cohorts": 9,
+    "benchmark_eligible_cohorts": 0,
+    "benchmark_claim": false
+  },
+  "required_evidence_fields": [
+    "source_snapshot",
+    "body_profile",
+    "controller_revision",
+    "task_version",
+    "seed_policy",
+    "seed_set",
+    "budget",
+    "information_privilege",
+    "model_hash",
+    "scene_hash",
+    "terminal_reason",
+    "trace"
+  ],
+  "release_gates": [
+    "seed_policy_binding_audit",
+    "stochastic_seed_policy_decision",
+    "multi_seed_preregistered_cohort",
+    "second_body_matched_cohort",
+    "single_installable_tree",
+    "generated_current_matrix",
+    "independent_release_audit",
+    "public_release_candidate"
+  ],
+  "gate_status": {
+    "seed_policy_binding_audit": "passed",
+    "stochastic_seed_policy_decision": "pending",
+    "multi_seed_preregistered_cohort": "planning_only",
+    "second_body_matched_cohort": "planning_only",
+    "single_installable_tree": "passed_package_smoke",
+    "generated_current_matrix": "passed_structural",
+    "independent_release_audit": "passed_preview_bundle",
+    "public_release_candidate": "pending"
+  },
+  "source_of_truth": [
+    "openmotion/catalog/robots.json",
+    "openmotion/catalog/algorithms.json",
+    "openmotion/catalog/task_registry_v1.json",
+    "openmotion/catalog/runtime_support.json",
+    "openmotion/catalog/motion_domains_v1.json",
+    "openmotion/catalog/seed_policy_v1.json",
+    "evidence/index_v05.json",
+    "evidence/coverage_graph_v1.json"
+  ]
+}

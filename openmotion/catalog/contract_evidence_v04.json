@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "report_id": "openmotion_contract_evidence_v04",
+  "status": "passed",
+  "environment": "<evaluation-host>:<python-env>",
+  "command": "python -m pytest -q",
+  "suite_result": "258 passed",
+  "categories": [
+    {
+      "id": "runtime_discovery",
+      "tests": ["tests/test_plugin_registry.py", "tests/test_general_runtime.py"],
+      "scope": "registered controller factories, lazy imports, and explicit optional dependencies",
+      "status": "passed"
+    },
+    {
+      "id": "actuator_contract",
+      "tests": ["tests/test_actuator_contract.py"],
+      "scope": "position and motor command units, gear handling, limits, and rejected mixed contracts",
+      "status": "passed"
+    },
+    {
+      "id": "body_profile_and_leg_adapters",
+      "tests": ["tests/test_declared_body_adapters.py", "tests/test_walking_profile_contracts.py", "tests/test_playground_adapter.py", "tests/test_agile_adapter.py"],
+      "scope": "declared joints, feet, coupled transmissions, and adapter-specific model assumptions",
+      "status": "passed"
+    },
+    {
+      "id": "task_and_terrain_protocol",
+      "tests": ["tests/test_task_registry.py", "tests/test_terrain_matrix.py", "tests/test_terrain_native_contacts.py"],
+      "scope": "versioned task specifications, runtime terrain list, contact semantics, and protocol-only separation",
+      "status": "passed"
+    },
+    {
+      "id": "evidence_audit",
+      "tests": ["tests/test_matrix_dataset_audit.py", "tests/test_compatibility_report.py"],
+      "scope": "manifest fields, state accounting, source hashes, and catalogue/load/execution/success separation",
+      "status": "passed"
+    }
+  ],
+  "claim_boundary": "These are scoped software and contract checks. They do not establish cross-body transfer, universal controller performance, or hardware equivalence."
+}

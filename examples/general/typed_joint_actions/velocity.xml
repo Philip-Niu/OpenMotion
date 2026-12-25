@@ -1,0 +1,6 @@
+<mujoco model="typed_velocity_fixture">
+  <compiler angle="radian"/>
+  <option timestep=".002" gravity="0 0 0"/>
+  <include file="shared_body.xml"/>
+  <actuator><velocity name="hinge_servo" joint="hinge" kv=".03" ctrllimited="true" ctrlrange="-.2 .2" forcelimited="true" forcerange="-.001 .001"/></actuator>
+</mujoco>

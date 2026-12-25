@@ -1,0 +1,6 @@
+OpenMotion
+Copyright 2026 The OpenMotion Authors
+
+The OpenMotion code is distributed under the Apache License, Version 2.0.
+Robot models, motion data, controllers, checkpoints and dependencies supplied
+by third parties retain their own terms. See THIRD_PARTY_NOTICES.md.

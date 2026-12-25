@@ -1,0 +1,77 @@
+{
+  "schema": "openmotion.reference_recipe.v1",
+  "id": "openmotion_supermimic_ref_v1",
+  "name": "OpenMotion-SuperMimic-Ref (Learned World-Model Whole-Body Tracking)",
+  "generation": "Gen 5 (Learned Dynamics / World-Model Control)",
+  "control_family": "learned_dynamics_imitation",
+  "target_body": "unitree_g1",
+  "applicable_bodies": ["unitree_g1"],
+  "status": "verified_reference",
+  "hyperparameters": {
+    "framework": "SuperMimic (commit 5fb92297) + mjlab (commit 379c55e8)",
+    "representation": "gencoord",
+    "actor_obs": "proprio",
+    "history_length": 4,
+    "sampling_mode": "uniform",
+    "num_envs": 128,
+    "collection_steps": 20000,
+    "real_transitions": 2560000,
+    "buffer_size": 128,
+    "replay_ratio": 4,
+    "wm_horizon": 4,
+    "policy_horizon": 32,
+    "training_seeds": [61000, 61010, 61020]
+  },
+  "controlled_study_provenance": {
+    "study_id": "supermimic_horizon_replications_20261202 + supermimic_controlled_study_20261203 + supermimic_second_motion_20261203",
+    "total_gpu_runs": 33,
+    "controlled_axes": [
+      "policy.horizon in {8, 16, 32} -> monotonic gain (0.151 -> 0.077 -> 0.039 rad; 19/24 -> 24/24 domain shift)",
+      "wm.horizon in {2, 4, 8} -> U-shaped optimum at 4 (wm=2 collapses to 1/3 at 30 N*s push; wm=8 doubles RMSE to 0.073 rad)",
+      "history_length in {1, 4} -> 3.0x tighter 3D root drift (0.164 -> 0.055 m) and best across all 8 domain shifts",
+      "sampling_mode in {return, uniform} -> lowest mechanical CoT (0.395 vs 0.432) and 2.3x tighter 3D root drift",
+      "representation in {gencoord, maxcoord} -> MaxCoord yields lowest nominal RMSE (0.033 rad) but drops to 2/3 at 30 N*s push and 2.13x drift at +30% mass; GenCoord retains disturbance robustness"
+    ],
+    "matched_conditions": "Exact Unitree G1 plant, proprioceptive-only actor_obs='proprio', exact 2,560,000 real simulator transitions, 3 independent training seeds (61000, 61010, 61020).",
+    "evidence_files": [
+      "quality/multigen_benchmark_20261202/supermimic_multilayer__SUMMARY.json",
+      "quality/multigen_benchmark_20261202/supermimic_5axis_eval__SUMMARY.json",
+      "quality/multigen_benchmark_20261202/supermimic_second_motion_eval__SUMMARY.json"
+    ]
+  },
+  "verified_metrics": {
+    "primary_mpc_clip_14s": {
+      "completion": "15/15 (100.0%)",
+      "mean_joint_rmse_rad": 0.0356,
+      "std_joint_rmse_rad": 0.0082,
+      "mean_root_pos_err_m": 0.104,
+      "mean_mech_power_w": 27.0,
+      "mech_cot": 0.407,
+      "l3_push_survival_0_15_30_50_Ns": ["3/3", "3/3", "2/3", "1/3"],
+      "l3_domain_shift_8cond_3seeds": "24/24 (100.0%)",
+      "l3_domain_shift_mu035_ratio": 1.02,
+      "l3_domain_shift_mass_plus15_ratio": 1.16,
+      "onnx_cpu_1t_p50_ms": 0.66
+    },
+    "second_motion_twist2_walk_002_13s": {
+      "motion_source": "TWIST2 0807_yanjie_walk_002.pkl (converted to 50 Hz, SHA-256 c38673af...)",
+      "completion": "15/15 (100.0%) vs 5/15 (33.3%) for H=8 baseline",
+      "mean_joint_rmse_rad": 0.0675,
+      "std_joint_rmse_rad": 0.0008,
+      "vs_h8_joint_rmse_reduction_x": 3.46,
+      "vs_twist2_gen4_joint_rmse_rad": 0.0818,
+      "mean_mech_power_w": 59.4,
+      "mech_cot": 0.416,
+      "vs_h8_power_reduction_x": 2.73,
+      "vs_twist2_cot_reduction_x": 3.31,
+      "l3_push_survival_0_15_30_50_Ns": ["3/3", "3/3", "3/3", "3/3"],
+      "l3_domain_shift_8cond_3seeds": "24/24 (100.0%) vs 10/24 (41.7%) for H=8 baseline",
+      "onnx_cpu_1t_p50_ms": 0.76
+    }
+  },
+  "known_limitations": [
+    "Single-clip training paradigm; generalizing to multi-motion generalist tracking requires multi-clip training outside this controlled recipe.",
+    "Primary MPC clip retains mild seed spread at 30 N*s (2/3) and 50 N*s (1/3) lateral impulse (whereas walk_002 achieves 3/3 at all 4 levels).",
+    "Training cost scales with imagination horizon H (H=32 schedules 4x more imagined rollout states than H=8 under fixed real transitions; ~1.55 GiB VRAM per run)."
+  ]
+}

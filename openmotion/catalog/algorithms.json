@@ -1,0 +1,2573 @@
+{
+  "schema_version": "1.1",
+  "generated_at": "2026-09-26",
+  "scope_notes": "仅计入直接服务双足/足式运动控制的独立方法、优化器和研究系统。underlying_optimizer 与 locomotion_method 明确区分；目录不代表本地集成。 relation.learning_prerequisite denotes a suggested learning dependency, not historical influence or code inheritance.",
+  "algorithms": [
+    {
+      "id": "zmp",
+      "name": "Zero-Moment Point",
+      "year": 1970,
+      "family": "经典模型",
+      "level": "planner",
+      "description": "以支撑面内零力矩点作为双足动态稳定判据。",
+      "prerequisites": [
+        "刚体动力学",
+        "支撑多边形"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "On the stability of biped locomotion",
+          "url": "https://doi.org/10.1109/TBME.1970.4502681"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "计算给定质心与地面反力下的ZMP并检查支撑域。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/TBME.1970.4502681",
+          "status": "verified",
+          "resolved_title": "On the stability of biped locomotion",
+          "resolved_url": "https://doi.org/10.1109/TBME.1970.4502681",
+          "checked_at": "2026-09-26",
+          "note": "由 PubMed 书目页返回 DOI、标题与1970年信息核验"
+        }
+      ],
+      "inputs": "质心、动量、地面反力/接触",
+      "outputs": "地面 ZMP 与稳定裕度",
+      "referenced_work_year": 1970,
+      "year_basis": "Crossref DOI metadata for 10.1109/TBME.1970.4502681: published-print date-parts [[1970, 1]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "lipm",
+      "name": "Linear Inverted Pendulum Mode",
+      "year": 1991,
+      "family": "经典模型",
+      "level": "planner",
+      "description": "固定质心高度并忽略角动量，将双足动力学线性化。",
+      "prerequisites": [
+        "zmp",
+        "线性系统"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Study of dynamic biped locomotion on rugged terrain-derivation and application of the linear inverted pendulum mode",
+          "url": "https://doi.org/10.1109/ROBOT.1991.131811"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "zmp_preview",
+          "note": "提供预观控制模型"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "推导LIPM解析解并与数值积分比较。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/ROBOT.1991.131811",
+          "status": "verified",
+          "resolved_title": "Study of dynamic biped locomotion on rugged terrain-derivation and application of the linear inverted pendulum mode",
+          "resolved_url": "https://doi.org/10.1109/ROBOT.1991.131811",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "inputs": "质心状态、ZMP、固定质心高",
+      "outputs": "质心轨迹/状态转移",
+      "referenced_work_year": 1991,
+      "year_basis": "Crossref has no usable published/issued date-parts for 10.1109/ROBOT.1991.131811; its event/container metadata explicitly names 1991 (1991 IEEE International Conference on Robotics and Automation Proceedings. 1991 IEEE International Conference on Robotics and Automation)."
+    },
+    {
+      "id": "zmp_preview",
+      "name": "ZMP Preview Control",
+      "year": 2003,
+      "family": "经典模型",
+      "level": "controller",
+      "description": "用带积分状态的离散LQR与未来ZMP参考生成质心轨迹。",
+      "prerequisites": [
+        "lipm",
+        "DARE",
+        "离散LQR"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Biped walking pattern generation by using preview control of zero-moment point",
+          "url": "https://doi.org/10.1109/ROBOT.2003.1241826"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "lipm",
+          "note": "基于LIPM"
+        }
+      ],
+      "local_status": "component_tested_walker_not_integrated",
+      "learning_exercise": "复现阶跃与正弦ZMP参考的RMS和相位测试。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/ROBOT.2003.1241826",
+          "status": "verified",
+          "resolved_title": "Biped walking pattern generation by using preview control of zero-moment point",
+          "resolved_url": "https://doi.org/10.1109/ROBOT.2003.1241826",
+          "checked_at": "2026-09-26",
+          "note": "由 ICRA 原文 PDF 及论文引用 DOI 交叉核验"
+        }
+      ],
+      "inputs": "离散 LIPM、未来 ZMP 序列",
+      "outputs": "质心加加速度/质心轨迹",
+      "referenced_work_year": 2003,
+      "year_basis": "Crossref has no usable published/issued date-parts for 10.1109/ROBOT.2003.1241826; its event/container metadata explicitly names 2003 (IEEE International Conference on Robotics and Automation. IEEE ICRA 2003 2003 IEEE International Conference on Robotics and Automation (Cat. No.03CH37422))."
+    },
+    {
+      "id": "capture_point",
+      "name": "Capture Point",
+      "year": 2006,
+      "family": "经典模型",
+      "level": "planner",
+      "description": "计算停止发散运动所需的落脚点。",
+      "prerequisites": [
+        "lipm"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Capture Point: A Step toward Humanoid Push Recovery",
+          "url": "https://doi.org/10.1109/ICHR.2006.321385"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "lipm",
+          "note": "LIPM不稳定分量"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "对不同初始速度绘制捕获点。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/ICHR.2006.321385",
+          "status": "verified",
+          "resolved_title": "Capture Point: A Step toward Humanoid Push Recovery",
+          "resolved_url": "https://doi.org/10.1109/ICHR.2006.321385",
+          "checked_at": "2026-09-26",
+          "note": "由 IEEE DOI 对应的机构书目记录返回标题与年份核验"
+        }
+      ],
+      "inputs": "质心位置/速度、高度",
+      "outputs": "可停止运动的落脚点",
+      "referenced_work_year": 2006,
+      "year_basis": "Crossref DOI metadata for 10.1109/ICHR.2006.321385: published-print date-parts [[2006, 12]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "dcm",
+      "name": "Divergent Component of Motion",
+      "year": 2011,
+      "family": "经典模型",
+      "level": "planner",
+      "description": "将质心动力学分成收敛与发散分量以规划落脚。",
+      "prerequisites": [
+        "lipm",
+        "capture_point"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Bipedal walking control based on Capture Point dynamics",
+          "url": "https://doi.org/10.1109/IROS.2011.6094435"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "capture_point",
+          "note": "推广捕获点动力学"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "生成恒速命令下的DCM与落脚序列。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/IROS.2011.6094435",
+          "status": "verified",
+          "resolved_title": "Bipedal walking control based on Capture Point dynamics",
+          "resolved_url": "https://doi.org/10.1109/IROS.2011.6094435",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "related_runtime": {
+        "key": "dcm",
+        "relationship": "inspired_baseline",
+        "scope": "Simplified native walker; not a reproduction of the complete cited method"
+      },
+      "inputs": "质心状态、接触时序/目标速度",
+      "outputs": "DCM 参考与落脚点",
+      "referenced_work_year": 2011,
+      "year_basis": "Crossref DOI metadata for 10.1109/IROS.2011.6094435: published-print date-parts [[2011, 9]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "slip",
+      "name": "Spring-Loaded Inverted Pendulum",
+      "year": 1989,
+      "family": "经典模型",
+      "level": "planner",
+      "description": "以无质量弹簧腿解释跑跳的储能与回弹。",
+      "prerequisites": [
+        "混杂系统",
+        "弹簧动力学"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "The spring-mass model for running and hopping",
+          "url": "https://doi.org/10.1016/0021-9290(89)90224-8"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "仿真一次飞行-支撑混杂周期并画Poincare截面。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1016/0021-9290(89)90224-8",
+          "status": "verified",
+          "resolved_title": "The spring-mass model for running and hopping",
+          "resolved_url": "https://doi.org/10.1016/0021-9290(89)90224-8",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "inputs": "质点状态、腿刚度、落脚角",
+      "outputs": "支撑/飞行轨迹",
+      "referenced_work_year": 1989,
+      "year_basis": "Crossref DOI metadata for 10.1016/0021-9290(89)90224-8: published-print date-parts [[1989, 1]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "raibert_hopping",
+      "name": "Raibert Foot Placement",
+      "year": 1986,
+      "family": "经典模型",
+      "level": "controller",
+      "description": "用速度误差调落脚点、用腿推力调高度的分解控制。",
+      "prerequisites": [
+        "slip",
+        "状态机"
+      ],
+      "reference_urls": [
+        {
+          "type": "book",
+          "title": "Legged Robots That Balance",
+          "url": "https://mitpress.mit.edu/9780262181174/legged-robots-that-balance/"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "slip",
+          "note": "模板式跑跳控制"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "实现二维单腿hopper的速度控制。",
+      "reference_check": [
+        {
+          "source_url": "https://mitpress.mit.edu/9780262181174/legged-robots-that-balance/",
+          "status": "verified",
+          "resolved_title": "Legged Robots That Balance",
+          "resolved_url": "https://mitpress.mit.edu/9780262181174/legged-robots-that-balance/",
+          "checked_at": "2026-09-26",
+          "note": "由 MIT Press primary 图书页返回标题、作者与1986出版日期核验"
+        }
+      ],
+      "related_runtime": {
+        "key": "raibert",
+        "relationship": "inspired_baseline",
+        "scope": "Simplified native walker; not a reproduction of the complete cited method"
+      },
+      "inputs": "期望速度/高度、当前速度/相位",
+      "outputs": "落脚点、支撑推力",
+      "referenced_work_year": 1986,
+      "year_basis": "MIT Press primary book page for hardcover ISBN 9780262181174 states “Pub date: March 26, 1986”."
+    },
+    {
+      "id": "cpg_ijspeert",
+      "name": "Central Pattern Generator Locomotion",
+      "year": 2008,
+      "family": "经典模型",
+      "level": "controller",
+      "description": "用耦合振荡器生成多腿相位与周期运动。",
+      "prerequisites": [
+        "非线性振荡器",
+        "相位耦合"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Central pattern generators for locomotion control in animals and robots: A review",
+          "url": "https://doi.org/10.1016/j.neunet.2008.03.014"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "用Hopf振荡器生成步行、小跑和奔跑相位。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1016/j.neunet.2008.03.014",
+          "status": "verified",
+          "resolved_title": "Central pattern generators for locomotion control in animals and robots: A review",
+          "resolved_url": "https://doi.org/10.1016/j.neunet.2008.03.014",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "related_runtime": {
+        "key": "cpg",
+        "relationship": "inspired_baseline",
+        "scope": "Simplified native walker; not a reproduction of the complete cited method"
+      },
+      "inputs": "频率、幅值、耦合和相位偏置",
+      "outputs": "周期关节/足端参考",
+      "referenced_work_year": 2008,
+      "year_basis": "Crossref DOI metadata for 10.1016/j.neunet.2008.03.014: published-print date-parts [[2008, 5]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "virtual_model_control",
+      "name": "Virtual Model Control",
+      "year": 2001,
+      "family": "经典模型",
+      "level": "controller",
+      "description": "用虚拟弹簧阻尼器产生期望广义力。",
+      "prerequisites": [
+        "Jacobian",
+        "阻抗控制"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Virtual Model Control: An Intuitive Approach for Bipedal Locomotion",
+          "url": "https://doi.org/10.1177/02783640122067309"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "给浮动基添加虚拟姿态弹簧并映射到关节力矩。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1177/02783640122067309",
+          "status": "verified",
+          "resolved_title": "Virtual Model Control: An Intuitive Approach for Bipedal Locomotion",
+          "resolved_url": "https://doi.org/10.1177/02783640122067309",
+          "checked_at": "2026-09-26",
+          "note": "由 IJRR/SAGE DOI landing page返回标题与2001年信息核验"
+        }
+      ],
+      "inputs": "期望躯干/质心状态、当前状态",
+      "outputs": "虚拟力及关节力矩",
+      "referenced_work_year": 2001,
+      "year_basis": "Crossref DOI metadata for 10.1177/02783640122067309: published-print date-parts [[2001, 2]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "centroidal_momentum",
+      "name": "Centroidal Momentum Dynamics",
+      "year": 2013,
+      "family": "经典模型",
+      "level": "planner",
+      "description": "以质心动量和接触力表达全身运动的低维动力学。",
+      "prerequisites": [
+        "空间向量代数",
+        "接触动力学"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Centroidal dynamics of a humanoid robot",
+          "url": "https://doi.org/10.1007/s10514-013-9341-4"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "从机器人状态计算centroidal momentum matrix。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1007/s10514-013-9341-4",
+          "status": "verified",
+          "resolved_title": "Centroidal dynamics of a humanoid robot",
+          "resolved_url": "https://doi.org/10.1007/s10514-013-9341-4",
+          "checked_at": "2026-09-26",
+          "note": "由 Springer DOI 对应机构书目页返回标题与年份核验"
+        }
+      ],
+      "inputs": "全身姿态/速度、质量惯量",
+      "outputs": "质心动量及其变化率模型",
+      "referenced_work_year": 2013,
+      "year_basis": "Crossref DOI metadata for 10.1007/s10514-013-9341-4: published-print date-parts [[2013, 10]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "operational_space",
+      "name": "Operational Space Control",
+      "year": 1987,
+      "family": "优化与全身控制",
+      "level": "controller",
+      "description": "在任务空间定义动力学一致的力与运动控制。",
+      "prerequisites": [
+        "机器人动力学",
+        "Jacobian"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "A unified approach for motion and force control of robot manipulators: The operational space formulation",
+          "url": "https://doi.org/10.1109/JRA.1987.1087068"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "实现末端任务与零空间姿态任务。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/JRA.1987.1087068",
+          "status": "verified",
+          "resolved_title": "A unified approach for motion and force control of robot manipulators: The operational space formulation",
+          "resolved_url": "https://doi.org/10.1109/JRA.1987.1087068",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "inputs": "任务位姿/力、机器人动力学",
+      "outputs": "任务空间力和关节力矩",
+      "referenced_work_year": 1987,
+      "year_basis": "Crossref DOI metadata for 10.1109/JRA.1987.1087068: published-print date-parts [[1987, 2]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "whole_body_qp",
+      "name": "Whole-Body QP Control",
+      "year": 2016,
+      "family": "优化与全身控制",
+      "level": "optimizer",
+      "description": "将任务、动力学、接触与力矩限幅统一为分层或加权QP。",
+      "prerequisites": [
+        "operational_space",
+        "二次规划"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Momentum control with hierarchical inverse dynamics on a torque-controlled humanoid",
+          "url": "https://doi.org/10.1007/s10514-015-9476-6"
+        }
+      ],
+      "upstream_repo": "https://github.com/stack-of-tasks/tsid",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "operational_space",
+          "note": "任务空间控制的约束优化形式"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "构造站立时的动力学等式和摩擦锥不等式。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1007/s10514-015-9476-6",
+          "status": "verified",
+          "resolved_title": "Momentum control with hierarchical inverse dynamics on a torque-controlled humanoid",
+          "resolved_url": "https://doi.org/10.1007/s10514-015-9476-6",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "inputs": "任务、动力学、接触、限幅",
+      "outputs": "加速度、接触力、力矩",
+      "referenced_work_year": 2016,
+      "year_basis": "Crossref DOI metadata for 10.1007/s10514-015-9476-6: published-print date-parts [[2016, 3]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "tsid",
+      "name": "Task-Space Inverse Dynamics",
+      "year": null,
+      "family": "优化与全身控制",
+      "level": "controller",
+      "description": "用任务优先级和逆动力学求解多接触全身控制。",
+      "prerequisites": [
+        "whole_body_qp"
+      ],
+      "reference_urls": [
+        {
+          "type": "repo",
+          "title": "stack-of-tasks/tsid",
+          "url": "https://github.com/stack-of-tasks/tsid"
+        }
+      ],
+      "upstream_repo": "https://github.com/stack-of-tasks/tsid",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "whole_body_qp",
+          "note": "任务空间逆动力学实现"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "用TSID搭建双脚接触和质心任务。",
+      "reference_check": [
+        {
+          "source_url": "https://github.com/stack-of-tasks/tsid",
+          "status": "verified",
+          "resolved_title": "stack-of-tasks/tsid",
+          "resolved_url": "https://github.com/stack-of-tasks/tsid",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "分层任务、接触和多体模型",
+      "outputs": "动力学一致的全身命令",
+      "referenced_work_year": null,
+      "year_basis": "The catalog cites only a source-code repository. A repository creation, commit, or release date is not treated as a referenced-work publication year; source_year is null."
+    },
+    {
+      "id": "contact_implicit_trajectory_optimization",
+      "name": "Contact-Invariant Optimization",
+      "year": 2012,
+      "family": "优化与全身控制",
+      "level": "optimizer",
+      "description": "将接触时序作为轨迹优化的一部分而非预先固定。",
+      "prerequisites": [
+        "非线性优化",
+        "接触动力学"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Discovery of complex behaviors through contact-invariant optimization",
+          "url": "https://doi.org/10.1145/2185520.2185539"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "对简化双足做接触力与状态联合优化。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1145/2185520.2185539",
+          "status": "verified",
+          "resolved_title": "Discovery of complex behaviors through contact-invariant optimization",
+          "resolved_url": "https://doi.org/10.1145/2185520.2185539",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "inputs": "状态目标、动力学、接触几何",
+      "outputs": "状态/控制/接触时序",
+      "referenced_work_year": 2012,
+      "year_basis": "Crossref DOI metadata for 10.1145/2185520.2185539: published-print date-parts [[2012, 8, 5]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "direct_collocation_contact",
+      "name": "Direct Trajectory Optimization through Contact",
+      "year": 2014,
+      "family": "优化与全身控制",
+      "level": "optimizer",
+      "description": "用互补约束直接优化含刚性接触的运动轨迹。",
+      "prerequisites": [
+        "直接配点",
+        "互补约束"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "A direct method for trajectory optimization of rigid bodies through contact",
+          "url": "https://doi.org/10.1177/0278364913506757"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "contact_implicit_trajectory_optimization",
+          "note": "同属接触隐式优化"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "实现一维落地问题的互补约束。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1177/0278364913506757",
+          "status": "verified",
+          "resolved_title": "A direct method for trajectory optimization of rigid bodies through contact",
+          "resolved_url": "https://doi.org/10.1177/0278364913506757",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "inputs": "配点状态、控制、接触互补条件",
+      "outputs": "含接触的整段轨迹",
+      "referenced_work_year": 2014,
+      "year_basis": "Crossref DOI metadata for 10.1177/0278364913506757: published-print date-parts [[2014, 1]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "crocoddyl_fddp",
+      "name": "Crocoddyl / Feasibility-Driven DDP",
+      "year": 2019,
+      "family": "优化与全身控制",
+      "level": "optimizer",
+      "description": "面向多接触机器人最优控制的高效DDP实现。",
+      "prerequisites": [
+        "DDP",
+        "刚体动力学"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Crocoddyl: An Efficient and Versatile Framework for Multi-Contact Optimal Control",
+          "url": "https://arxiv.org/abs/1909.04947"
+        },
+        {
+          "type": "repo",
+          "title": "loco-3d/crocoddyl",
+          "url": "https://github.com/loco-3d/crocoddyl"
+        }
+      ],
+      "upstream_repo": "https://github.com/loco-3d/crocoddyl",
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "用shooting problem优化一次双足重心转移。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/1909.04947",
+          "status": "verified",
+          "resolved_title": "Crocoddyl: An Efficient and Versatile Framework for Multi-Contact Optimal Control",
+          "resolved_url": "https://arxiv.org/abs/1909.04947",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/loco-3d/crocoddyl",
+          "status": "verified",
+          "resolved_title": "loco-3d/crocoddyl",
+          "resolved_url": "https://github.com/loco-3d/crocoddyl",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "shooting problem、代价、接触模型",
+      "outputs": "反馈策略和状态轨迹",
+      "referenced_work_year": 2019,
+      "year_basis": "arXiv identifier 1909.04947: new-style prefix 1909 identifies the first submission month as September 2019."
+    },
+    {
+      "id": "ocs2_sqp",
+      "name": "OCS2 Gauss-Newton DDP/SQP",
+      "year": null,
+      "family": "优化与全身控制",
+      "level": "optimizer",
+      "description": "实时最优控制工具链，支持自动微分与约束处理。",
+      "prerequisites": [
+        "最优控制",
+        "自动微分"
+      ],
+      "reference_urls": [
+        {
+          "type": "repo",
+          "title": "leggedrobotics/ocs2",
+          "url": "https://github.com/leggedrobotics/ocs2"
+        }
+      ],
+      "upstream_repo": "https://github.com/leggedrobotics/ocs2",
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "建立切换接触的质心MPC问题。",
+      "reference_check": [
+        {
+          "source_url": "https://github.com/leggedrobotics/ocs2",
+          "status": "verified",
+          "resolved_title": "leggedrobotics/ocs2",
+          "resolved_url": "https://github.com/leggedrobotics/ocs2",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "切换系统 OCP、约束和参考",
+      "outputs": "MPC 策略/最优轨迹",
+      "referenced_work_year": null,
+      "year_basis": "The catalog cites only a source-code repository. A repository creation, commit, or release date is not treated as a referenced-work publication year; source_year is null."
+    },
+    {
+      "id": "convex_mpc_mini_cheetah",
+      "name": "Convex MPC for Dynamic Locomotion",
+      "year": 2018,
+      "family": "优化与全身控制",
+      "level": "controller",
+      "description": "用单刚体线性化与摩擦锥QP实时分配地面反力。",
+      "prerequisites": [
+        "centroidal_momentum",
+        "MPC",
+        "QP"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control",
+          "url": "https://doi.org/10.1109/IROS.2018.8594448"
+        },
+        {
+          "type": "repository_record",
+          "title": "MIT DSpace publication record",
+          "url": "https://hdl.handle.net/1721.1/138000"
+        }
+      ],
+      "upstream_repo": "https://github.com/mit-biomimetics/Cheetah-Software",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "centroidal_momentum",
+          "note": "使用低维质心模型"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "求解四足一个预测窗口的接触力。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/IROS.2018.8594448",
+          "status": "verified",
+          "resolved_title": "Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control",
+          "resolved_url": "https://doi.org/10.1109/IROS.2018.8594448",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        },
+        {
+          "source_url": "https://hdl.handle.net/1721.1/138000",
+          "status": "unverified",
+          "resolved_title": null,
+          "resolved_url": "https://hdl.handle.net/1721.1/138000",
+          "checked_at": "2026-09-26",
+          "note": "未通过本轮自动解析；保留为待人工核验"
+        }
+      ],
+      "inputs": "单刚体状态、接触时序、躯干参考",
+      "outputs": "预测地面反力",
+      "referenced_work_year": 2018,
+      "year_basis": "Crossref DOI metadata for 10.1109/IROS.2018.8594448: published-print date-parts [[2018, 10]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "perceptive_nmpc_anymal",
+      "name": "Perceptive Nonlinear MPC",
+      "year": 2022,
+      "family": "优化与全身控制",
+      "level": "system",
+      "description": "把地形感知、接触规划和非线性全身模型结合用于ANYmal。",
+      "prerequisites": [
+        "ocs2_sqp",
+        "地形图",
+        "状态估计"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Perceptive Locomotion through Nonlinear Model Predictive Control",
+          "url": "https://arxiv.org/abs/2208.08373"
+        }
+      ],
+      "upstream_repo": "https://github.com/leggedrobotics/ocs2",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "ocs2_sqp",
+          "note": "基于OCS2优化"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "对高度图生成接触候选并加入MPC代价。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2208.08373",
+          "status": "verified",
+          "resolved_title": "Perceptive Locomotion through Nonlinear Model Predictive Control",
+          "resolved_url": "https://arxiv.org/abs/2208.08373",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        }
+      ],
+      "inputs": "全身状态、地形图、目标",
+      "outputs": "状态/接触/关节参考",
+      "referenced_work_year": 2022,
+      "year_basis": "arXiv identifier 2208.08373: new-style prefix 2208 identifies the first submission month as August 2022."
+    },
+    {
+      "id": "wbc_impulse_mpc",
+      "name": "Whole-Body Impulse Control plus MPC",
+      "year": 2019,
+      "family": "优化与全身控制",
+      "level": "system",
+      "description": "MPC给反力轨迹，WBIC求全身关节命令，支持Mini Cheetah动态步态。",
+      "prerequisites": [
+        "convex_mpc_mini_cheetah",
+        "whole_body_qp"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Highly Dynamic Quadruped Locomotion via Whole-Body Impulse Control and Model Predictive Control",
+          "url": "https://arxiv.org/abs/1909.06586"
+        }
+      ],
+      "upstream_repo": "https://github.com/mit-biomimetics/Cheetah-Software",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "convex_mpc_mini_cheetah",
+          "note": "MPC反力"
+        },
+        {
+          "type": "learning_prerequisite",
+          "target_id": "whole_body_qp",
+          "note": "全身映射"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "比较只跟踪躯干与跟踪反力的WBC。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/1909.06586",
+          "status": "verified",
+          "resolved_title": "Highly Dynamic Quadruped Locomotion via Whole-Body Impulse Control and Model Predictive Control",
+          "resolved_url": "https://arxiv.org/abs/1909.06586",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        }
+      ],
+      "inputs": "MPC 反力、全身状态、接触",
+      "outputs": "关节力矩/位置/速度命令",
+      "referenced_work_year": 2019,
+      "year_basis": "arXiv identifier 1909.06586: new-style prefix 1909 identifies the first submission month as September 2019."
+    },
+    {
+      "id": "whole_body_mppi",
+      "name": "Whole-Body MPPI",
+      "year": 2024,
+      "family": "优化与全身控制",
+      "level": "controller",
+      "description": "用MuJoCo并行采样路径积分控制实现腿式全身运动与操作。",
+      "prerequisites": [
+        "采样MPC",
+        "MuJoCo"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Real-Time Whole-Body Control of Legged Robots with Model-Predictive Path Integral Control",
+          "url": "https://arxiv.org/abs/2409.10469"
+        },
+        {
+          "type": "project",
+          "title": "Whole-Body MPPI",
+          "url": "https://whole-body-mppi.github.io/"
+        }
+      ],
+      "upstream_repo": "https://github.com/jrapudg/RTWholeBodyMPPI",
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "在简化四足上比较采样数与控制频率。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2409.10469",
+          "status": "verified",
+          "resolved_title": "Real-Time Whole-Body Control of Legged Robots with Model-Predictive Path Integral Control",
+          "resolved_url": "https://arxiv.org/abs/2409.10469",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://whole-body-mppi.github.io/",
+          "status": "unverified",
+          "resolved_title": null,
+          "resolved_url": "https://whole-body-mppi.github.io/",
+          "checked_at": "2026-09-26",
+          "note": "未通过本轮自动解析；保留为待人工核验"
+        }
+      ],
+      "inputs": "全身状态、代价、采样扰动",
+      "outputs": "滚动执行的动作",
+      "referenced_work_year": 2024,
+      "year_basis": "arXiv identifier 2409.10469: new-style prefix 2409 identifies the first submission month as September 2024."
+    },
+    {
+      "id": "mujoco_ilqr_mpc",
+      "name": "MuJoCo Whole-Body iLQR MPC",
+      "year": 2025,
+      "family": "优化与全身控制",
+      "level": "controller",
+      "description": "直接对MuJoCo全身动力学做有限差分iLQR并滚动执行。",
+      "prerequisites": [
+        "iLQR",
+        "MuJoCo"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Whole-Body Model-Predictive Control of Legged Robots with MuJoCo",
+          "url": "https://arxiv.org/abs/2503.04613"
+        },
+        {
+          "type": "project",
+          "title": "MuJoCo iLQR",
+          "url": "https://johnzhang3.github.io/mujoco_ilqr/"
+        }
+      ],
+      "upstream_repo": "https://github.com/johnzhang3/mujoco_mpc",
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "复现有限差分动力学Jacobian并跑短时域iLQR。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2503.04613",
+          "status": "verified",
+          "resolved_title": "Whole-Body Model-Predictive Control of Legged Robots with MuJoCo",
+          "resolved_url": "https://arxiv.org/abs/2503.04613",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://johnzhang3.github.io/mujoco_ilqr/",
+          "status": "unverified",
+          "resolved_title": null,
+          "resolved_url": "https://johnzhang3.github.io/mujoco_ilqr/",
+          "checked_at": "2026-09-26",
+          "note": "未通过本轮自动解析；保留为待人工核验"
+        }
+      ],
+      "inputs": "MuJoCo 状态、参考、代价",
+      "outputs": "iLQR 控制序列首项",
+      "referenced_work_year": 2025,
+      "year_basis": "arXiv identifier 2503.04613: new-style prefix 2503 identifies the first submission month as March 2025."
+    },
+    {
+      "id": "legged_gym_ppo",
+      "name": "Rapid Locomotion via Massively Parallel PPO",
+      "year": 2021,
+      "family": "强化学习",
+      "level": "learning_method",
+      "description": "在Isaac Gym中并行训练足式速度跟踪策略并迁移真机。",
+      "prerequisites": [
+        "PPO",
+        "域随机化",
+        "并行仿真"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2109.11978"
+        },
+        {
+          "type": "repo",
+          "title": "leggedrobotics/legged_gym",
+          "url": "https://github.com/leggedrobotics/legged_gym"
+        }
+      ],
+      "upstream_repo": "https://github.com/leggedrobotics/legged_gym",
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "训练平地速度策略并做sim-to-sim测试。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2109.11978",
+          "status": "verified",
+          "resolved_title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+          "resolved_url": "https://arxiv.org/abs/2109.11978",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/leggedrobotics/legged_gym",
+          "status": "verified",
+          "resolved_title": "leggedrobotics/legged_gym",
+          "resolved_url": "https://github.com/leggedrobotics/legged_gym",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "本体观测、速度命令、并行 rollout",
+      "outputs": "关节目标/动作策略",
+      "referenced_work_year": 2021,
+      "year_basis": "arXiv identifier 2109.11978: new-style prefix 2109 identifies the first submission month as September 2021."
+    },
+    {
+      "id": "rma",
+      "name": "Rapid Motor Adaptation",
+      "year": 2021,
+      "family": "强化学习",
+      "level": "learning_method",
+      "description": "先训练环境特权编码，再由近期历史在线估计潜变量以快速适应。",
+      "prerequisites": [
+        "PPO",
+        "教师学生学习"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+          "url": "https://arxiv.org/abs/2107.04034"
+        },
+        {
+          "type": "project",
+          "title": "RMA project",
+          "url": "https://ashish-kmr.github.io/rma-legged-robots/"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "legged_gym_ppo",
+          "note": "常用并行RL训练基础"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "用随机质量训练特权教师和历史适配器。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2107.04034",
+          "status": "verified",
+          "resolved_title": "RMA: Rapid Motor Adaptation for Legged Robots",
+          "resolved_url": "https://arxiv.org/abs/2107.04034",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://ashish-kmr.github.io/rma-legged-robots/",
+          "status": "unverified",
+          "resolved_title": null,
+          "resolved_url": "https://ashish-kmr.github.io/rma-legged-robots/",
+          "checked_at": "2026-09-26",
+          "note": "未通过本轮自动解析；保留为待人工核验"
+        }
+      ],
+      "inputs": "本体观测历史、命令；训练期特权环境参数",
+      "outputs": "在线适应潜变量与动作",
+      "referenced_work_year": 2021,
+      "year_basis": "arXiv identifier 2107.04034: new-style prefix 2107 identifies the first submission month as July 2021."
+    },
+    {
+      "id": "dreamwaq",
+      "name": "DreamWaQ",
+      "year": 2023,
+      "family": "强化学习",
+      "level": "learning_method",
+      "description": "用世界模型和隐式地形表征实现盲式四足行走。",
+      "prerequisites": [
+        "PPO",
+        "表示学习"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2301.10602"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "rma",
+          "note": "隐式适应与地形编码"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "消融高度图与隐式地形潜变量。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2301.10602",
+          "status": "verified",
+          "resolved_title": "DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning",
+          "resolved_url": "https://arxiv.org/abs/2301.10602",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        }
+      ],
+      "inputs": "本体历史、命令",
+      "outputs": "地形/环境潜变量与动作",
+      "referenced_work_year": 2023,
+      "year_basis": "arXiv identifier 2301.10602: new-style prefix 2301 identifies the first submission month as January 2023."
+    },
+    {
+      "id": "walk_these_ways",
+      "name": "Walk These Ways",
+      "year": 2022,
+      "family": "强化学习",
+      "level": "learning_method",
+      "description": "以可解释步态参数条件化单一四足策略。",
+      "prerequisites": [
+        "PPO",
+        "条件策略"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior",
+          "url": "https://arxiv.org/abs/2212.03238"
+        },
+        {
+          "type": "repo",
+          "title": "Improbable-AI/walk-these-ways",
+          "url": "https://github.com/Improbable-AI/walk-these-ways"
+        }
+      ],
+      "upstream_repo": "https://github.com/Improbable-AI/walk-these-ways",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "legged_gym_ppo",
+          "note": "并行PPO"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "改变步频、抬脚高和姿态条件观察行为。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2212.03238",
+          "status": "verified",
+          "resolved_title": "Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior",
+          "resolved_url": "https://arxiv.org/abs/2212.03238",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/Improbable-AI/walk-these-ways",
+          "status": "verified",
+          "resolved_title": "Improbable-AI/walk-these-ways",
+          "resolved_url": "https://github.com/Improbable-AI/walk-these-ways",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "速度与可解释步态参数",
+      "outputs": "条件化四足动作",
+      "referenced_work_year": 2022,
+      "year_basis": "arXiv identifier 2212.03238: new-style prefix 2212 identifies the first submission month as December 2022."
+    },
+    {
+      "id": "extreme_parkour",
+      "name": "Extreme Parkour",
+      "year": 2023,
+      "family": "强化学习",
+      "level": "system",
+      "description": "感知策略在复杂障碍中选择并执行四足跑酷技能。",
+      "prerequisites": [
+        "PPO",
+        "深度感知",
+        "课程学习"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Extreme Parkour with Legged Robots",
+          "url": "https://arxiv.org/abs/2309.14341"
+        },
+        {
+          "type": "repo",
+          "title": "chengxuxin/extreme-parkour",
+          "url": "https://github.com/chengxuxin/extreme-parkour"
+        }
+      ],
+      "upstream_repo": "https://github.com/chengxuxin/extreme-parkour",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "legged_gym_ppo",
+          "note": "RL运动底座"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "建立逐级障碍课程并评估越障成功率。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2309.14341",
+          "status": "verified",
+          "resolved_title": "Extreme Parkour with Legged Robots",
+          "resolved_url": "https://arxiv.org/abs/2309.14341",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/chengxuxin/extreme-parkour",
+          "status": "verified",
+          "resolved_title": "chengxuxin/extreme-parkour",
+          "resolved_url": "https://github.com/chengxuxin/extreme-parkour",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "深度/地形感知、本体状态、目标",
+      "outputs": "复杂障碍运动动作",
+      "referenced_work_year": 2023,
+      "year_basis": "arXiv identifier 2309.14341: new-style prefix 2309 identifies the first submission month as September 2023."
+    },
+    {
+      "id": "anymal_parkour",
+      "name": "ANYmal Parkour",
+      "year": 2023,
+      "family": "强化学习",
+      "level": "system",
+      "description": "多个专家技能与高层导航实现自主四足跑酷。",
+      "prerequisites": [
+        "专家策略",
+        "地形感知",
+        "导航"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots",
+          "url": "https://arxiv.org/abs/2306.14874"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "extreme_parkour",
+          "note": "同期感知跑酷系统"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "设计技能选择器并分析专家切换失败。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2306.14874",
+          "status": "verified",
+          "resolved_title": "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots",
+          "resolved_url": "https://arxiv.org/abs/2306.14874",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        }
+      ],
+      "inputs": "地形感知、导航目标、专家状态",
+      "outputs": "技能选择与专家动作",
+      "referenced_work_year": 2023,
+      "year_basis": "arXiv identifier 2306.14874: new-style prefix 2306 identifies the first submission month as June 2023."
+    },
+    {
+      "id": "humanoid_gym",
+      "name": "Humanoid-Gym Sim-to-Real Locomotion",
+      "year": 2024,
+      "family": "强化学习",
+      "level": "system",
+      "description": "面向Unitree H1的轻量仿真训练与真机部署框架。",
+      "prerequisites": [
+        "legged_gym_ppo",
+        "域随机化"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Humanoid-Gym: Reinforcement Learning for Humanoid Robot with Zero-Shot Sim2Real Transfer",
+          "url": "https://arxiv.org/abs/2404.05695"
+        },
+        {
+          "type": "repo",
+          "title": "roboterax/humanoid-gym",
+          "url": "https://github.com/roboterax/humanoid-gym"
+        }
+      ],
+      "upstream_repo": "https://github.com/roboterax/humanoid-gym",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "legged_gym_ppo",
+          "note": "人形化训练管线"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "复现H1平地速度跟踪并检查真机观测契约。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2404.05695",
+          "status": "verified",
+          "resolved_title": "Humanoid-Gym: Reinforcement Learning for Humanoid Robot with Zero-Shot Sim2Real Transfer",
+          "resolved_url": "https://arxiv.org/abs/2404.05695",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/roboterax/humanoid-gym",
+          "status": "verified",
+          "resolved_title": "roboterax/humanoid-gym",
+          "resolved_url": "https://github.com/roboterax/humanoid-gym",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "人形观测、命令、随机化仿真",
+      "outputs": "可部署人形策略",
+      "referenced_work_year": 2024,
+      "year_basis": "arXiv identifier 2404.05695: new-style prefix 2404 identifies the first submission month as April 2024."
+    },
+    {
+      "id": "asap",
+      "name": "ASAP Dynamics Alignment",
+      "year": 2025,
+      "family": "强化学习",
+      "level": "learning_method",
+      "description": "用真机数据学习残差动作模型并回灌仿真以缩小动力学差距。",
+      "prerequisites": [
+        "运动跟踪策略",
+        "真机日志",
+        "残差学习"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+          "url": "https://arxiv.org/abs/2502.01143"
+        },
+        {
+          "type": "repo",
+          "title": "LeCAR-Lab/ASAP",
+          "url": "https://github.com/LeCAR-Lab/ASAP"
+        }
+      ],
+      "upstream_repo": "https://github.com/LeCAR-Lab/ASAP",
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "deepmimic",
+          "note": "先训练动作跟踪策略"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "从仿真-真机动作误差训练delta action模型。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2502.01143",
+          "status": "verified",
+          "resolved_title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+          "resolved_url": "https://arxiv.org/abs/2502.01143",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/LeCAR-Lab/ASAP",
+          "status": "verified",
+          "resolved_title": "LeCAR-Lab/ASAP",
+          "resolved_url": "https://github.com/LeCAR-Lab/ASAP",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "仿真策略、真机轨迹误差",
+      "outputs": "delta-action 模型及对齐后策略",
+      "referenced_work_year": 2025,
+      "year_basis": "arXiv identifier 2502.01143: new-style prefix 2502 identifies the first submission month as February 2025."
+    },
+    {
+      "id": "lipschitz_humanoid",
+      "name": "Lipschitz-Constrained Humanoid Policies",
+      "year": 2024,
+      "family": "强化学习",
+      "level": "learning_method",
+      "description": "约束策略Lipschitz性质以减少高频抖动并提升跨人形平滑性。",
+      "prerequisites": [
+        "PPO",
+        "Lipschitz梯度惩罚"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Learning Smooth Humanoid Locomotion through Lipschitz-Constrained Policies",
+          "url": "https://arxiv.org/abs/2410.11825"
+        },
+        {
+          "type": "repo",
+          "title": "zixuan417/smooth-humanoid-locomotion",
+          "url": "https://github.com/zixuan417/smooth-humanoid-locomotion"
+        }
+      ],
+      "upstream_repo": "https://github.com/zixuan417/smooth-humanoid-locomotion",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "humanoid_gym",
+          "note": "人形RL训练"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "比较有无Lipschitz约束的动作频谱。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2410.11825",
+          "status": "verified",
+          "resolved_title": "Learning Smooth Humanoid Locomotion through Lipschitz-Constrained Policies",
+          "resolved_url": "https://arxiv.org/abs/2410.11825",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/zixuan417/smooth-humanoid-locomotion",
+          "status": "verified",
+          "resolved_title": "zixuan417/smooth-humanoid-locomotion",
+          "resolved_url": "https://github.com/zixuan417/smooth-humanoid-locomotion",
+          "checked_at": "2026-09-26",
+          "note": "Cross-checked against author repository and fork parent; gradient-penalty formulation confirmed."
+        }
+      ],
+      "inputs": "人形观测/命令、策略网络",
+      "outputs": "平滑受约束动作",
+      "referenced_work_year": 2024,
+      "year_basis": "arXiv identifier 2410.11825: new-style prefix 2410 identifies the first submission month as October 2024."
+    },
+    {
+      "id": "deepmimic",
+      "name": "DeepMimic",
+      "year": 2018,
+      "family": "模仿与重定向",
+      "level": "learning_method",
+      "description": "用参考动作相位和任务奖励训练物理角色模仿技能。",
+      "prerequisites": [
+        "强化学习",
+        "动作捕捉"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+          "url": "https://arxiv.org/abs/1804.02717"
+        },
+        {
+          "type": "repo",
+          "title": "xbpeng/DeepMimic",
+          "url": "https://github.com/xbpeng/DeepMimic"
+        }
+      ],
+      "upstream_repo": "https://github.com/xbpeng/DeepMimic",
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "训练单段动作并比较相位输入消融。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/1804.02717",
+          "status": "verified",
+          "resolved_title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+          "resolved_url": "https://arxiv.org/abs/1804.02717",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/xbpeng/DeepMimic",
+          "status": "verified",
+          "resolved_title": "xbpeng/DeepMimic",
+          "resolved_url": "https://github.com/xbpeng/DeepMimic",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "参考动作、相位、物理状态",
+      "outputs": "模仿技能动作",
+      "referenced_work_year": 2018,
+      "year_basis": "arXiv identifier 1804.02717: new-style prefix 1804 identifies the first submission month as April 2018."
+    },
+    {
+      "id": "amp",
+      "name": "Adversarial Motion Priors",
+      "year": 2021,
+      "family": "模仿与重定向",
+      "level": "learning_method",
+      "description": "用对抗判别器从未标注动作片段学习风格奖励。",
+      "prerequisites": [
+        "deepmimic",
+        "GAN"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control",
+          "url": "https://arxiv.org/abs/2104.02180"
+        },
+        {
+          "type": "project",
+          "title": "AMP project",
+          "url": "https://xbpeng.github.io/projects/AMP/"
+        }
+      ],
+      "upstream_repo": "https://github.com/xbpeng/ASE",
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "deepmimic",
+          "note": "去掉显式相位跟踪"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "训练走跑混合动作判别器并可视化风格奖励。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2104.02180",
+          "status": "verified",
+          "resolved_title": "AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control",
+          "resolved_url": "https://arxiv.org/abs/2104.02180",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://xbpeng.github.io/projects/AMP/",
+          "status": "unverified",
+          "resolved_title": null,
+          "resolved_url": "https://xbpeng.github.io/projects/AMP/",
+          "checked_at": "2026-09-26",
+          "note": "未通过本轮自动解析；保留为待人工核验"
+        }
+      ],
+      "inputs": "无显式相位的动作片段、策略状态转移",
+      "outputs": "风格奖励与策略动作",
+      "referenced_work_year": 2021,
+      "year_basis": "arXiv identifier 2104.02180: new-style prefix 2104 identifies the first submission month as April 2021."
+    },
+    {
+      "id": "ase",
+      "name": "Adversarial Skill Embeddings",
+      "year": 2022,
+      "family": "模仿与重定向",
+      "level": "learning_method",
+      "description": "从大规模动作数据学习可组合技能潜空间。",
+      "prerequisites": [
+        "amp",
+        "潜变量策略"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters",
+          "url": "https://arxiv.org/abs/2205.01906"
+        },
+        {
+          "type": "repo",
+          "title": "ASE official repository",
+          "url": "https://github.com/xbpeng/ASE"
+        }
+      ],
+      "upstream_repo": "https://github.com/xbpeng/ASE",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "amp",
+          "note": "对抗动作先验加技能潜变量"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "插值技能潜变量并检查动作连续性。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2205.01906",
+          "status": "verified",
+          "resolved_title": "ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters",
+          "resolved_url": "https://arxiv.org/abs/2205.01906",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/xbpeng/ASE",
+          "status": "unverified",
+          "resolved_title": null,
+          "resolved_url": "https://github.com/xbpeng/ASE",
+          "checked_at": "2026-09-26",
+          "note": "本轮 primary metadata 请求失败，保留待人工核验"
+        }
+      ],
+      "inputs": "大动作库、技能潜变量",
+      "outputs": "可组合技能动作",
+      "referenced_work_year": 2022,
+      "year_basis": "arXiv identifier 2205.01906: new-style prefix 2205 identifies the first submission month as May 2022."
+    },
+    {
+      "id": "phc",
+      "name": "Perpetual Humanoid Control",
+      "year": 2023,
+      "family": "模仿与重定向",
+      "level": "system",
+      "description": "大规模人体动作跟踪与失败恢复的统一物理人形控制器。",
+      "prerequisites": [
+        "deepmimic",
+        "SMPL动作"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Perpetual Humanoid Control for Real-time Simulated Avatars",
+          "url": "https://arxiv.org/abs/2305.06456"
+        },
+        {
+          "type": "repo",
+          "title": "ZhengyiLuo/PHC",
+          "url": "https://github.com/ZhengyiLuo/PHC"
+        }
+      ],
+      "upstream_repo": "https://github.com/ZhengyiLuo/PHC",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "deepmimic",
+          "note": "大规模动作跟踪与恢复"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "评估未见动作的跟踪与跌倒恢复。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2305.06456",
+          "status": "verified",
+          "resolved_title": "Perpetual Humanoid Control for Real-time Simulated Avatars",
+          "resolved_url": "https://arxiv.org/abs/2305.06456",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/ZhengyiLuo/PHC",
+          "status": "verified",
+          "resolved_title": "ZhengyiLuo/PHC",
+          "resolved_url": "https://github.com/ZhengyiLuo/PHC",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "SMPL/参考动作、当前人形状态",
+      "outputs": "通用动作跟踪与恢复",
+      "referenced_work_year": 2023,
+      "year_basis": "arXiv identifier 2305.06456: new-style prefix 2305 identifies the first submission month as May 2023."
+    },
+    {
+      "id": "pulse",
+      "name": "PULSE Universal Humanoid Controller",
+      "year": 2023,
+      "family": "模仿与重定向",
+      "level": "learning_method",
+      "description": "用潜在先验学习可由高层任务控制的通用人形运动。",
+      "prerequisites": [
+        "phc",
+        "潜变量策略"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Universal Humanoid Motion Representations for Physics-Based Control",
+          "url": "https://arxiv.org/abs/2310.04582"
+        },
+        {
+          "type": "repo",
+          "title": "ZhengyiLuo/PULSE",
+          "url": "https://github.com/ZhengyiLuo/PULSE"
+        }
+      ],
+      "upstream_repo": "https://github.com/ZhengyiLuo/PULSE",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "phc",
+          "note": "从跟踪器蒸馏运动潜空间"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "用潜动作驱动目标速度与目标姿态任务。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2310.04582",
+          "status": "verified",
+          "resolved_title": "Universal Humanoid Motion Representations for Physics-Based Control",
+          "resolved_url": "https://arxiv.org/abs/2310.04582",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/ZhengyiLuo/PULSE",
+          "status": "verified",
+          "resolved_title": "ZhengyiLuo/PULSE",
+          "resolved_url": "https://github.com/ZhengyiLuo/PULSE",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "任务目标、运动潜变量、状态",
+      "outputs": "通用人形动作",
+      "referenced_work_year": 2023,
+      "year_basis": "arXiv identifier 2310.04582: new-style prefix 2310 identifies the first submission month as October 2023."
+    },
+    {
+      "id": "h2o",
+      "name": "H2O Human-to-Humanoid Teleoperation",
+      "year": 2024,
+      "family": "模仿与重定向",
+      "level": "system",
+      "description": "从人体姿态实时重定向并驱动物理人形策略。",
+      "prerequisites": [
+        "运动重定向",
+        "全身跟踪策略"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
+          "url": "https://arxiv.org/abs/2403.04436"
+        },
+        {
+          "type": "repo",
+          "title": "LeCAR-Lab/human2humanoid",
+          "url": "https://github.com/LeCAR-Lab/human2humanoid"
+        }
+      ],
+      "upstream_repo": "https://github.com/LeCAR-Lab/human2humanoid",
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "phc",
+          "note": "使用全身运动跟踪思想"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "测量人体关键点到机器人关节的在线延迟。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2403.04436",
+          "status": "verified",
+          "resolved_title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
+          "resolved_url": "https://arxiv.org/abs/2403.04436",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/LeCAR-Lab/human2humanoid",
+          "status": "verified",
+          "resolved_title": "LeCAR-Lab/human2humanoid",
+          "resolved_url": "https://github.com/LeCAR-Lab/human2humanoid",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "实时人体姿态、机器人状态",
+      "outputs": "遥操作全身动作",
+      "referenced_work_year": 2024,
+      "year_basis": "arXiv identifier 2403.04436: new-style prefix 2403 identifies the first submission month as March 2024."
+    },
+    {
+      "id": "omnih2o",
+      "name": "OmniH2O",
+      "year": 2024,
+      "family": "模仿与重定向",
+      "level": "system",
+      "description": "由稀疏全身跟踪输入控制人形并支持遥操作与自主任务。",
+      "prerequisites": [
+        "h2o",
+        "强化学习"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
+          "url": "https://arxiv.org/abs/2406.08858"
+        },
+        {
+          "type": "repo",
+          "title": "OmniH2O official repository",
+          "url": "https://github.com/LeCAR-Lab/OmniH2O"
+        }
+      ],
+      "upstream_repo": "https://github.com/LeCAR-Lab/OmniH2O",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "h2o",
+          "note": "扩展稀疏输入与下游任务"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "比较不同稀疏追踪点组合的动作误差。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2406.08858",
+          "status": "verified",
+          "resolved_title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
+          "resolved_url": "https://arxiv.org/abs/2406.08858",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/LeCAR-Lab/OmniH2O",
+          "status": "unverified",
+          "resolved_title": null,
+          "resolved_url": "https://github.com/LeCAR-Lab/OmniH2O",
+          "checked_at": "2026-09-26",
+          "note": "本轮 primary metadata 请求失败，保留待人工核验"
+        }
+      ],
+      "inputs": "稀疏追踪点/遥操作输入、状态",
+      "outputs": "通用全身动作",
+      "referenced_work_year": 2024,
+      "year_basis": "arXiv identifier 2406.08858: new-style prefix 2406 identifies the first submission month as June 2024."
+    },
+    {
+      "id": "gmr",
+      "name": "General Motion Retargeting",
+      "year": 2025,
+      "family": "模仿与重定向",
+      "level": "retargeting",
+      "description": "面向多种人形形态减少脚滑、自穿透和不可行动作的通用重定向。",
+      "prerequisites": [
+        "人体模型",
+        "逆运动学",
+        "碰撞约束"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking",
+          "url": "https://arxiv.org/abs/2510.02252"
+        },
+        {
+          "type": "repo",
+          "title": "YanjieZe/GMR",
+          "url": "https://github.com/YanjieZe/GMR"
+        }
+      ],
+      "upstream_repo": "https://github.com/YanjieZe/GMR",
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "phc",
+          "note": "为跟踪策略生成机器人参考动作"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "对同一人体动作比较IK、PHC retargeter与GMR的脚滑。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2510.02252",
+          "status": "verified",
+          "resolved_title": "Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking",
+          "resolved_url": "https://arxiv.org/abs/2510.02252",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/YanjieZe/GMR",
+          "status": "verified",
+          "resolved_title": "YanjieZe/GMR",
+          "resolved_url": "https://github.com/YanjieZe/GMR",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "人体骨架/SMPL动作、目标机器人模型",
+      "outputs": "几何与物理更可行的机器人参考动作",
+      "referenced_work_year": 2025,
+      "year_basis": "arXiv identifier 2510.02252: new-style prefix 2510 identifies the first submission month as October 2025."
+    },
+    {
+      "id": "protomotions",
+      "name": "ProtoMotions",
+      "year": null,
+      "family": "模仿与重定向",
+      "level": "system",
+      "description": "NVIDIA开源的人形运动跟踪、模仿和运动先验训练框架。",
+      "prerequisites": [
+        "AMP",
+        "大规模动作数据"
+      ],
+      "reference_urls": [
+        {
+          "type": "repo",
+          "title": "NVlabs/ProtoMotions",
+          "url": "https://github.com/NVlabs/ProtoMotions"
+        }
+      ],
+      "upstream_repo": "https://github.com/NVlabs/ProtoMotions",
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "amp",
+          "note": "包含对抗式模仿路线"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "用统一动作集训练AMP与追踪基线并比较。",
+      "reference_check": [
+        {
+          "source_url": "https://github.com/NVlabs/ProtoMotions",
+          "status": "verified",
+          "resolved_title": "NVlabs/ProtoMotions",
+          "resolved_url": "https://github.com/NVlabs/ProtoMotions",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "动作数据、机器人环境、训练配置",
+      "outputs": "跟踪/AMP等策略与评测",
+      "referenced_work_year": null,
+      "year_basis": "The catalog cites only a source-code repository. A repository creation, commit, or release date is not treated as a referenced-work publication year; source_year is null."
+    },
+    {
+      "id": "almi",
+      "name": "Adversarial Locomotion and Motion Imitation",
+      "year": 2025,
+      "family": "模仿与重定向",
+      "level": "system",
+      "description": "通过上下身策略的对抗学习，结合速度指令运动与上半身动作跟踪，并发布全身运动控制数据。",
+      "prerequisites": [
+        "amp",
+        "人形RL",
+        "动作数据"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Adversarial Locomotion and Motion Imitation for Humanoid Policy Learning",
+          "url": "https://arxiv.org/abs/2504.14305"
+        },
+        {
+          "type": "repo",
+          "title": "TeleHuman/ALMI-Open",
+          "url": "https://github.com/TeleHuman/ALMI-Open"
+        }
+      ],
+      "upstream_repo": "https://github.com/TeleHuman/ALMI-Open",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "amp",
+          "note": "对抗运动模仿"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "阅读上下身策略的训练关系，复现速度跟踪与上半身运动跟踪的接口。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2504.14305",
+          "status": "verified",
+          "resolved_title": "Adversarial Locomotion and Motion Imitation for Humanoid Policy Learning",
+          "resolved_url": "https://arxiv.org/abs/2504.14305",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        },
+        {
+          "source_url": "https://github.com/TeleHuman/ALMI-Open",
+          "status": "verified",
+          "resolved_title": "TeleHuman/ALMI-Open",
+          "resolved_url": "https://github.com/TeleHuman/ALMI-Open",
+          "checked_at": "2026-09-26",
+          "note": "由 GitHub repository API 返回仓库标识核验"
+        }
+      ],
+      "inputs": "动作数据、状态、任务命令",
+      "outputs": "行走/模仿策略及运动表示",
+      "referenced_work_year": 2025,
+      "year_basis": "arXiv identifier 2504.14305: new-style prefix 2504 identifies the first submission month as April 2025."
+    },
+    {
+      "id": "tvlqr",
+      "name": "Time-Varying LQR Trajectory Stabilization",
+      "year": 2018,
+      "family": "经典模型",
+      "level": "controller",
+      "description": "沿标称轨迹线性化并用Riccati方程得到时变反馈。",
+      "prerequisites": [
+        "LQR",
+        "轨迹线性化"
+      ],
+      "reference_urls": [
+        {
+          "type": "book",
+          "title": "Applied Optimal Control",
+          "url": "https://doi.org/10.1201/9781315137667"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "crocoddyl_fddp",
+          "note": "局部二次最优控制基础"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "稳定一条欠驱动摆起轨迹并画吸引域。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1201/9781315137667",
+          "status": "verified",
+          "resolved_title": "Applied Optimal Control",
+          "resolved_url": "https://doi.org/10.1201/9781315137667",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "inputs": "标称轨迹、局部线性模型、代价",
+      "outputs": "时变反馈增益与前馈",
+      "referenced_work_year": 2018,
+      "year_basis": "Crossref DOI metadata for 10.1201/9781315137667: published date-parts [[2018, 5, 4]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "mpc_net",
+      "name": "MPC-Net",
+      "year": 2019,
+      "family": "优化与全身控制",
+      "level": "learning_method",
+      "description": "从最优控制数据学习策略，同时用MPC性能梯度改进。",
+      "prerequisites": [
+        "ocs2_sqp",
+        "监督学习",
+        "策略梯度"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "MPC-Net: A First Principles Guided Policy Search",
+          "url": "https://arxiv.org/abs/1909.05197"
+        }
+      ],
+      "upstream_repo": "https://github.com/leggedrobotics/MPC-Net",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "ocs2_sqp",
+          "note": "用MPC生成与改进策略"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "从MPC rollout蒸馏策略并比较闭环代价。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/1909.05197",
+          "status": "verified",
+          "resolved_title": "MPC-Net: A First Principles Guided Policy Search",
+          "resolved_url": "https://arxiv.org/abs/1909.05197",
+          "checked_at": "2026-09-26",
+          "note": "arXiv 原文标题与摘要核验；论文在四足机器人上训练并实机验证 MPC 引导策略"
+        }
+      ],
+      "inputs": "MPC rollout/价值梯度、观测",
+      "outputs": "近似 MPC 的策略",
+      "referenced_work_year": 2019,
+      "year_basis": "arXiv identifier 1909.05197: new-style prefix 1909 identifies the first submission month as September 2019."
+    },
+    {
+      "id": "residual_rl",
+      "name": "Residual Reinforcement Learning",
+      "year": 2024,
+      "family": "强化学习",
+      "level": "learning_method",
+      "description": "通用的策略组合技术：在已有控制器动作上学习残差；自身不是完整足式控制器，需与基线控制器、状态/动作定义和训练流程组合。",
+      "prerequisites": [
+        "基础控制器",
+        "强化学习"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Residual Policy Learning for Perceptive Quadruped Control Using Differentiable Simulation",
+          "url": "https://arxiv.org/abs/2410.03076"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "asap",
+          "note": "残差补偿动力学差距"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "在VMC基线上学习扰动恢复残差。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2410.03076",
+          "status": "verified",
+          "resolved_title": "Residual Policy Learning for Perceptive Quadruped Control Using Differentiable Simulation",
+          "resolved_url": "https://arxiv.org/abs/2410.03076",
+          "checked_at": "2026-09-26",
+          "note": "arXiv 原文标题与摘要均明确为四足感知控制中的残差策略学习；本条仍按底层学习技术而非完整控制器理解"
+        }
+      ],
+      "inputs": "基础控制动作、状态/误差",
+      "outputs": "残差动作",
+      "referenced_work_year": 2024,
+      "year_basis": "arXiv identifier 2410.03076: new-style prefix 2410 identifies the first submission month as October 2024."
+    },
+    {
+      "id": "domain_randomization",
+      "name": "Dynamics Domain Randomization",
+      "year": 2020,
+      "family": "强化学习",
+      "level": "learning_method",
+      "description": "随机化质量、摩擦、延迟等仿真参数以提升sim-to-real鲁棒性。",
+      "prerequisites": [
+        "并行仿真",
+        "RL"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Dynamics and Domain Randomized Gait Modulation with Bezier Curves for Sim-to-Real Legged Locomotion",
+          "url": "https://arxiv.org/abs/2010.12070"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "legged_gym_ppo",
+          "note": "足式sim-to-real常用技术"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "逐项随机化并测量未见参数上的性能。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/2010.12070",
+          "status": "verified",
+          "resolved_title": "Dynamics and Domain Randomized Gait Modulation with Bezier Curves for Sim-to-Real Legged Locomotion",
+          "resolved_url": "https://arxiv.org/abs/2010.12070",
+          "checked_at": "2026-09-26",
+          "note": "arXiv 原文标题与摘要明确使用动力学和域随机化完成四足 sim-to-real 步态调制"
+        }
+      ],
+      "inputs": "参数分布、仿真 rollout",
+      "outputs": "跨参数鲁棒策略训练数据",
+      "referenced_work_year": 2020,
+      "year_basis": "arXiv identifier 2010.12070: new-style prefix 2010 identifies the first submission month as October 2020."
+    },
+    {
+      "id": "passive_dynamic_walking",
+      "name": "Passive Dynamic Walking",
+      "year": 1990,
+      "family": "经典模型",
+      "level": "locomotion_method",
+      "description": "利用重力与机械结构在斜坡上形成无需驱动的稳定步态极限环。",
+      "prerequisites": [
+        "混杂动力学",
+        "极限环"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Passive Dynamic Walking",
+          "url": "https://doi.org/10.1177/027836499000900206"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "复现指南针步行器极限环并计算Floquet乘子。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1177/027836499000900206",
+          "status": "verified",
+          "resolved_title": "Passive Dynamic Walking",
+          "resolved_url": "https://doi.org/10.1177/027836499000900206",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "inputs": "机构参数、斜坡、碰撞模型",
+      "outputs": "无驱动周期步态/极限环",
+      "referenced_work_year": 1990,
+      "year_basis": "Crossref DOI metadata for 10.1177/027836499000900206: published-print date-parts [[1990, 4]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "hybrid_zero_dynamics",
+      "name": "Hybrid Zero Dynamics",
+      "year": 2003,
+      "family": "经典模型",
+      "level": "locomotion_method",
+      "description": "设计虚拟约束并在混杂零动态流形上证明双足周期步态稳定。",
+      "prerequisites": [
+        "反馈线性化",
+        "混杂系统",
+        "Poincare映射"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Hybrid zero dynamics of planar biped walkers",
+          "url": "https://doi.org/10.1109/TAC.2002.806653"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "passive_dynamic_walking",
+          "note": "研究周期步态稳定性"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "为五连杆双足定义虚拟约束并分析零动态。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/TAC.2002.806653",
+          "status": "verified",
+          "resolved_title": "Hybrid zero dynamics of planar biped walkers",
+          "resolved_url": "https://doi.org/10.1109/TAC.2002.806653",
+          "checked_at": "2026-09-26",
+          "note": "由作者原文 PDF 与 IEEE DOI 书目信息交叉核验"
+        }
+      ],
+      "inputs": "双足混杂模型、虚拟约束",
+      "outputs": "稳定周期轨道与反馈结构",
+      "referenced_work_year": 2003,
+      "year_basis": "Crossref DOI metadata for 10.1109/TAC.2002.806653: published-print date-parts [[2003, 1]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "clf_qp_biped",
+      "name": "CLF-QP Biped Control",
+      "year": 2014,
+      "family": "优化与全身控制",
+      "level": "controller",
+      "description": "把控制Lyapunov函数下降条件与输入约束写入在线QP以稳定双足步态。",
+      "prerequisites": [
+        "hybrid_zero_dynamics",
+        "控制Lyapunov函数",
+        "QP"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Rapidly Exponentially Stabilizing Control Lyapunov Functions and Hybrid Zero Dynamics",
+          "url": "https://doi.org/10.1109/TAC.2014.2299335"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "hybrid_zero_dynamics",
+          "note": "用CLF-QP稳定混杂零动态"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "实现带力矩限幅的CLF-QP并检查松弛变量。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/TAC.2014.2299335",
+          "status": "verified",
+          "resolved_title": "Rapidly Exponentially Stabilizing Control Lyapunov Functions and Hybrid Zero Dynamics",
+          "resolved_url": "https://doi.org/10.1109/TAC.2014.2299335",
+          "checked_at": "2026-09-26",
+          "note": "由论文作者主页原文与 Crossref DOI metadata 交叉核验"
+        }
+      ],
+      "inputs": "HZD 状态、CLF、输入约束",
+      "outputs": "满足稳定率的控制量",
+      "referenced_work_year": 2014,
+      "year_basis": "Crossref DOI metadata for 10.1109/TAC.2014.2299335: published-print date-parts [[2014, 4]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "ddp",
+      "name": "Differential Dynamic Programming",
+      "year": 1966,
+      "family": "优化与全身控制",
+      "level": "underlying_optimizer",
+      "description": "对非线性动力学的价值函数做二阶局部展开并迭代改进控制序列。",
+      "prerequisites": [
+        "动态规划",
+        "二阶导数"
+      ],
+      "reference_urls": [
+        {
+          "type": "book",
+          "title": "A Second-order Gradient Method for Determining Optimal Trajectories of Non-linear Discrete-time Systems",
+          "url": "https://doi.org/10.1080/00207176608921369"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "在摆起任务上实现DDP反向递推与线搜索。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1080/00207176608921369",
+          "status": "verified",
+          "resolved_title": "A Second-order Gradient Method for Determining Optimal Trajectories of Non-linear Discrete-time Systems",
+          "resolved_url": "https://doi.org/10.1080/00207176608921369",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题与1966年信息核验"
+        }
+      ],
+      "inputs": "非线性动力学、整段代价、初始控制",
+      "outputs": "局部反馈与控制序列",
+      "referenced_work_year": 1966,
+      "year_basis": "Crossref DOI metadata for 10.1080/00207176608921369: published-print date-parts [[1966, 1]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "ilqr",
+      "name": "Iterative Linear Quadratic Regulator",
+      "year": 2005,
+      "family": "优化与全身控制",
+      "level": "underlying_optimizer",
+      "description": "用局部线性动力学和二次代价迭代求解非线性轨迹优化。",
+      "prerequisites": [
+        "LQR",
+        "轨迹线性化"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "A generalized iterative LQG method for locally-optimal feedback control of constrained nonlinear stochastic systems",
+          "url": "https://doi.org/10.1109/ACC.2005.1469949"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "related_method",
+          "target_id": "ddp",
+          "note": "iLQR以一阶动力学导数形成与DDP相关的局部二次优化；不表示历史上先于DDP。"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "比较iLQR与DDP在同一足端轨迹上的收敛。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1109/ACC.2005.1469949",
+          "status": "verified",
+          "resolved_title": "A generalized iterative LQG method for locally-optimal feedback control of constrained nonlinear stochastic systems",
+          "resolved_url": "https://doi.org/10.1109/ACC.2005.1469949",
+          "checked_at": "2026-09-26",
+          "note": "ACC 2005 原论文 DOI 与作者原文 PDF 标题核验；这是 iLQG/iLQR 方法来源，不是足式完整方案"
+        }
+      ],
+      "inputs": "局部线性动力学、二次代价",
+      "outputs": "反馈增益和控制序列",
+      "referenced_work_year": 2005,
+      "year_basis": "Crossref has no usable published/issued date-parts for 10.1109/ACC.2005.1469949; its event/container metadata explicitly names 2005 (Proceedings of the 2005, American Control Conference, 2005. Proceedings of the 2005, American Control Conference, 2005.)."
+    },
+    {
+      "id": "slq",
+      "name": "Sequential Linear Quadratic Optimal Control",
+      "year": 2016,
+      "family": "优化与全身控制",
+      "level": "underlying_optimizer",
+      "description": "连续时间的迭代LQ方法，适合实时非线性最优控制与MPC。",
+      "prerequisites": [
+        "ilqr",
+        "连续时间最优控制"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Sequential Linear Quadratic Optimal Control for Nonlinear Switched Systems",
+          "url": "https://arxiv.org/abs/1609.02198"
+        }
+      ],
+      "upstream_repo": "https://github.com/leggedrobotics/ocs2",
+      "relation": [
+        {
+          "type": "learning_prerequisite",
+          "target_id": "ilqr",
+          "note": "连续时间SLQ/DDP族"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "用SLQ优化四足质心与接触力轨迹。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/1609.02198",
+          "status": "verified",
+          "resolved_title": "Sequential Linear Quadratic Optimal Control for Nonlinear Switched Systems",
+          "resolved_url": "https://arxiv.org/abs/1609.02198",
+          "checked_at": "2026-09-26",
+          "note": "arXiv 原文标题与摘要核验，并含四足质心控制示例；SLQ仍是底层最优控制求解器"
+        }
+      ],
+      "inputs": "连续时间切换模型、代价",
+      "outputs": "时变反馈/前馈策略",
+      "referenced_work_year": 2016,
+      "year_basis": "arXiv identifier 1609.02198: new-style prefix 1609 identifies the first submission month as September 2016."
+    },
+    {
+      "id": "cem_mpc",
+      "name": "Cross-Entropy Method MPC",
+      "year": 2004,
+      "family": "优化与全身控制",
+      "level": "underlying_optimizer",
+      "description": "从控制序列分布采样、保留精英并迭代更新分布的无梯度MPC优化器。",
+      "prerequisites": [
+        "采样优化",
+        "MPC"
+      ],
+      "reference_urls": [
+        {
+          "type": "book",
+          "title": "The Cross-Entropy Method",
+          "url": "https://doi.org/10.1007/978-1-4757-4321-0"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "component_tested",
+      "learning_exercise": "在SLIP落脚控制上比较CEM采样数与成功率。",
+      "reference_check": [
+        {
+          "source_url": "https://doi.org/10.1007/978-1-4757-4321-0",
+          "status": "verified",
+          "resolved_title": "The Cross-Entropy Method",
+          "resolved_url": "https://doi.org/10.1007/978-1-4757-4321-0",
+          "checked_at": "2026-09-26",
+          "note": "由 Crossref DOI metadata 返回标题核验"
+        }
+      ],
+      "implementation": {
+        "path": "openmotion/control/optimizers.py",
+        "class": "CEMOptimizer",
+        "scope": "NumPy finite-horizon optimization; robot dynamics supplied by caller",
+        "evidence": "tests/test_sampling_control.py"
+      },
+      "inputs": "控制分布、rollout 代价",
+      "outputs": "更新后的分布与最佳序列",
+      "referenced_work_year": 2004,
+      "year_basis": "Crossref DOI metadata for 10.1007/978-1-4757-4321-0: published-print date-parts [[2004]]; priority is published-print, then published, issued, published-online."
+    },
+    {
+      "id": "mppi",
+      "name": "Model Predictive Path Integral Control",
+      "year": 2015,
+      "family": "优化与全身控制",
+      "level": "underlying_optimizer",
+      "description": "用路径积分加权随机控制扰动实现采样式非线性MPC。",
+      "prerequisites": [
+        "随机最优控制",
+        "采样MPC"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Model Predictive Path Integral Control using Covariance Variable Importance Sampling",
+          "url": "https://arxiv.org/abs/1509.01149"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "whole_body_mppi",
+          "note": "全身MPPI的底层优化器"
+        }
+      ],
+      "local_status": "component_tested",
+      "learning_exercise": "对四足简化模型比较MPPI温度与探索噪声。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/1509.01149",
+          "status": "verified",
+          "resolved_title": "Model Predictive Path Integral Control using Covariance Variable Importance Sampling",
+          "resolved_url": "https://arxiv.org/abs/1509.01149",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        }
+      ],
+      "implementation": {
+        "path": "openmotion/control/optimizers.py",
+        "class": "MPPIOptimizer",
+        "scope": "NumPy finite-horizon optimization; robot dynamics supplied by caller",
+        "evidence": "tests/test_sampling_control.py"
+      },
+      "inputs": "动作噪声、rollout 代价、温度",
+      "outputs": "加权控制序列",
+      "referenced_work_year": 2015,
+      "year_basis": "arXiv identifier 1509.01149: new-style prefix 1509 identifies the first submission month as September 2015."
+    },
+    {
+      "id": "ppo",
+      "name": "Proximal Policy Optimization",
+      "year": 2017,
+      "family": "强化学习",
+      "level": "underlying_optimizer",
+      "description": "以裁剪代理目标约束策略更新，成为足式并行RL常用优化器。",
+      "prerequisites": [
+        "策略梯度",
+        "actor-critic"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Proximal Policy Optimization Algorithms",
+          "url": "https://arxiv.org/abs/1707.06347"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [
+        {
+          "type": "influences",
+          "target_id": "legged_gym_ppo",
+          "note": "训练底层优化算法"
+        }
+      ],
+      "local_status": "catalog_only",
+      "learning_exercise": "在同一足式任务比较clip范围与KL。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/1707.06347",
+          "status": "verified",
+          "resolved_title": "Proximal Policy Optimization Algorithms",
+          "resolved_url": "https://arxiv.org/abs/1707.06347",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        }
+      ],
+      "inputs": "rollout、优势、旧/新策略概率",
+      "outputs": "更新后的策略参数",
+      "referenced_work_year": 2017,
+      "year_basis": "arXiv identifier 1707.06347: new-style prefix 1707 identifies the first submission month as July 2017."
+    },
+    {
+      "id": "sac_legged",
+      "name": "Soft Actor-Critic for Legged Locomotion",
+      "year": 2018,
+      "family": "强化学习",
+      "level": "underlying_optimizer",
+      "description": "最大熵离策略actor-critic，可用于连续关节动作和较高样本复用率的足式训练。",
+      "prerequisites": [
+        "off-policy RL",
+        "熵正则"
+      ],
+      "reference_urls": [
+        {
+          "type": "paper",
+          "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+          "url": "https://arxiv.org/abs/1801.01290"
+        }
+      ],
+      "upstream_repo": null,
+      "relation": [],
+      "local_status": "catalog_only",
+      "learning_exercise": "在同一MuJoCo足式任务比较SAC与PPO样本效率。",
+      "reference_check": [
+        {
+          "source_url": "https://arxiv.org/abs/1801.01290",
+          "status": "verified",
+          "resolved_title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+          "resolved_url": "https://arxiv.org/abs/1801.01290",
+          "checked_at": "2026-09-26",
+          "note": "由 arXiv primary API 返回标题核验"
+        }
+      ],
+      "inputs": "replay、Q目标、策略熵",
+      "outputs": "actor/critic 参数",
+      "referenced_work_year": 2018,
+      "year_basis": "arXiv identifier 1801.01290: new-style prefix 1801 identifies the first submission month as January 2018."
+    }
+  ],
+  "year_semantics": "Year of the referenced publication version, not algorithm priority; arXiv uses first public preprint year. Repository-only entries have no inferred year."
+}

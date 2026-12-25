@@ -1,0 +1,84 @@
+{
+  "schema": "openmotion.reference_recipe.v1",
+  "id": "openmotion_locomotion_ref_v1",
+  "name": "OpenMotion-Locomotion-Ref (mjlab PPO + Optional Outer-Loop Corridor Guidance)",
+  "generation": "Gen 3 (Reward-Driven RL)",
+  "control_family": "reward_driven_rl",
+  "target_body": "unitree_g1",
+  "applicable_bodies": [
+    "unitree_g1",
+    "booster_t1",
+    "apptronik_apollo",
+    "berkeley_humanoid",
+    "berkeley_humanoid_lite",
+    "unitree_h1",
+    "unitree_h1_2",
+    "agility_cassie",
+    "microduck"
+  ],
+  "status": "verified_reference",
+  "hyperparameters": {
+    "trainer": "mjlab 1.3.0 / RSL-RL PPO",
+    "num_envs": 4096,
+    "steps_per_iteration": 24,
+    "iterations": 1000,
+    "total_env_steps": 98304000,
+    "terrain_regime": "flat_or_mixed",
+    "perception": "proprioceptive_blind_default_or_height_aware",
+    "training_seeds": [3101, 3102, 3103],
+    "validation_seeds": [4101, 4102, 4103, 4104, 4105],
+    "heldout_test_seeds": "51001-51020",
+    "outer_loop_corridor_guidance": {
+      "module": "openmotion.control.corridor_guidance.CorridorGuidanceWrapper",
+      "k_yaw": 1.4,
+      "k_lat": 0.65,
+      "max_yaw_rate": 0.6,
+      "recommended_when": "omnidirectional velocity policies showing open-loop yaw drift on flat/rough/push corridors",
+      "caution": "disable or reduce lateral gain on steep slopes for already straight-walking policies (observed -17.5 pp slope sensitivity on T1 Playground)"
+    }
+  },
+  "controlled_study_provenance": {
+    "study_id": "recipe_study_g1_v1 + corridor_guided_val20",
+    "budget_escalation": "20,054,016 env steps (204 iters) yielded 0/160 held-out survival; escalating 4.9x to 98,304,000 env steps (1000 iters) lifted held-out survival to 87.5%-97.5% across all 4 cells",
+    "factorial_cells": [
+      "flat__blind",
+      "flat__height_aware",
+      "mixed__blind",
+      "mixed__height_aware"
+    ],
+    "selection_rule": "validation-only seed selection on seeds 4101-4105 before single held-out evaluation on 51001-51020",
+    "corridor_ablation": "840 paired physical MuJoCo trials on validation seeds 81001-81020 (disjoint from sealed formal pool 77001-77050)",
+    "evidence_files": [
+      "Paper/data/recipe_study_v1/test_analysis.json",
+      "Paper/data/recipe_study_v5/test_analysis.json",
+      "Paper/data/recipe_study_v5/provenance.json",
+      "quality/multigen_benchmark_20261202/corridor_guided_val20__SUMMARY.json",
+      "quality/multigen_benchmark_20261202/bhl_native_multilayer__SUMMARY.json",
+      "quality/multigen_benchmark_20261202/cassie_native_multilayer__SUMMARY.json",
+      "quality/multigen_benchmark_20261202/domain_shift_rl_twist2__SUMMARY.json",
+      "quality/multigen_benchmark_20261202/mjlab_v5_onnx_latency.json"
+    ]
+  },
+  "verified_metrics": {
+    "flat__blind_heldout_survival": 0.925,
+    "flat__blind_velocity_error_mps": 0.208,
+    "flat__height_aware_heldout_survival": 0.975,
+    "flat__height_aware_velocity_error_mps": 0.295,
+    "mixed__blind_heldout_survival": 0.925,
+    "mixed__height_aware_heldout_survival": 0.875,
+    "onnx_cpu_1t_p50_ms": 0.069,
+    "corridor_guidance_gains_pp": {
+      "berkeley_playground": 59.2,
+      "unitree_h1_2": 53.3,
+      "g1_playground": 29.2,
+      "microduck_velocity_v1": 8.3,
+      "apollo_playground": 2.5,
+      "t1_playground": -17.5
+    }
+  },
+  "known_limitations": [
+    "Blind locomotion policies struggle on uncalibrated step traversal without exteroceptive height feedback.",
+    "Paired survival differences across the four 1000-iteration cells span -0.05 to +0.10 over 20 test seeds, so flat__blind is recommended for lowest speed error (0.208 m/s) while flat__height_aware attains the highest point survival (0.975).",
+    "Fixed-gain corridor guidance can over-correct on 8-degree slopes for straight-walking checkpoints such as T1 Playground."
+  ]
+}

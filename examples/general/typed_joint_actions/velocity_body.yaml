@@ -1,0 +1,21 @@
+schema: openmotion-body-v2
+id: typed_velocity_hinge
+model:
+  path: velocity.xml
+units:
+  length: m
+  angle: rad
+  angular_velocity: rad/s
+  time: s
+action:
+  type: joint-velocity
+  unit: rad/s
+  transmission: velocity-servo
+  base: floating
+  joints:
+  - hinge
+reset:
+  keyframe: home
+expected:
+  root_body: base
+  timestep: 0.002

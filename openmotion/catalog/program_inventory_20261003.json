@@ -1,0 +1,51 @@
+{
+  "schema": "openmotion.program_inventory.v1",
+  "observed_at_utc": "2026-10-04T04:30:00Z",
+  "scope": "catalog and execution coverage; counts do not imply benchmark success",
+  "catalog": {
+    "robot_profiles": 34,
+    "algorithm_records": 55,
+    "task_specifications": 14,
+    "motion_domains": 7,
+    "seed_policies": 2,
+    "algorithm_families": [
+      "经典模型",
+      "模仿与重定向",
+      "强化学习",
+      "优化与全身控制"
+    ],
+    "showcase_matrix": "10x10 curated presentation view"
+  },
+  "runtime": {
+    "registered_controller_factories": 8,
+    "trainable_body_profiles": 7,
+    "hard_course_levels_defined": 10,
+    "hard_course_reference_body": "unitree_g1_mjlab",
+    "evidence_cohorts_indexed": 9,
+    "benchmark_eligible_cohorts": 0
+  },
+  "evidence_boundary": {
+    "fixed_seed_g1_requested": 10,
+    "fixed_seed_g1_completed": 10,
+    "fixed_seed_g1_success": 0,
+    "fixed_seed_g1_state": "pending_verification",
+    "progressive_training_state": "training_telemetry",
+    "benchmark_claim": false
+  },
+  "next_platform_gates": [
+    "stochastic_seed_policy_decision",
+    "multi_seed_preregistered_cohort",
+    "second_body_matched_cohort",
+    "public_release_candidate"
+  ],
+  "source_files": [
+    "openmotion/catalog/robots.json",
+    "openmotion/catalog/algorithms.json",
+    "openmotion/catalog/runtime_support.json",
+    "openmotion/catalog/motion_domains_v1.json",
+    "openmotion/catalog/seed_policy_v1.json",
+    "evidence/index_v05.json",
+    "evidence/coverage_graph_v1.json",
+    "docs/OPENMOTION_GRAND_PROGRAM_v1.md"
+  ]
+}

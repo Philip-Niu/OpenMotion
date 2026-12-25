@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "report_id": "openmotion_body_compatibility_v04",
+  "derived_utc": "2026-09-28T15:53:10+00:00",
+  "scope": "Body-level state separation for catalogue, model loading, current-matrix execution and observed success. Runtime factories are reported separately.",
+  "summary": {
+    "catalog_records": 34,
+    "model_load_verified": 22,
+    "model_load_failed": 0,
+    "model_load_not_checked": 12,
+    "bodies_with_indexed_matrix_records": 22,
+    "production_executed_bodies": 17,
+    "bodies_with_observed_success": 5,
+    "runtime_factories": 8,
+    "executed_artifacts": 14,
+    "matrix_records": 2230,
+    "matrix_completed": 2060,
+    "matrix_completed_success": 60,
+    "matrix_completed_failure": 2000,
+    "matrix_adapter_invalid": 170,
+    "protocol_cohorts": 1,
+    "protocol_requested": 5,
+    "protocol_completed": 5,
+    "protocol_success": 0,
+    "protocol_errors": 0,
+    "algorithm_body_task_records": 2799,
+    "algorithm_body_task_cells": 851
+  },
+  "state_semantics": {
+    "catalog_recorded": "A sourced body row exists; this is not implementation evidence.",
+    "model_load_verified": "The recorded loader check returned ok=true.",
+    "recorded_in_current_matrix": "At least one production matrix record is indexed for this body.",
+    "success_observed": "At least one indexed record passed the frozen task gate; it is not a universal claim.",
+    "runtime_factories": "A separately registered controller factory exists; this is not body compatibility."
+  },
+  "sources": {
+    "robot_registry": {
+      "path": "docs/general/data/robot_registry.csv",
+      "sha256": "961b207935712429bf70ba23067deca9333278207e1317a57a5f04f204d1ff03"
+    },
+    "model_load_records": {
+      "path": "docs/general/model_load_records.json",
+      "sha256": "c292fae529cebc3558a921576f6e413ebc152ae7329b2035683f7427944b41c8"
+    },
+    "runtime_support": {
+      "path": "openmotion/catalog/runtime_support.json",
+      "sha256": "815d12db0bba2b7526d5568a53fb301d1882a07cf78e78905e7032390c1b0b0f"
+    },
+    "current_matrix_evidence": {
+      "path": "openmotion/catalog/current_matrix_evidence.json",
+      "sha256": "8c019aa40bcb907b6a448043fd625dbd9078c5bf711786e4a07e48ee723a178b"
+    },
+    "contract_evidence": {
+      "path": "openmotion/catalog/contract_evidence_v04.json",
+      "sha256": "94745149a4fc2e61d86d108e55e7f02e07d71b204b9d49cd0e78a9c11542048e"
+    },
+    "algorithm_body_task_matrix": {
+      "path": "openmotion/catalog/algorithm_body_task_matrix_v04.json",
+      "sha256": "4bf63776270021721f845823c8ee4775be5e023a230ab16fed607cfedd5611c7"
+    }
+  },
+  "bodies": [
+    {
+      "body_id": "microduck",
+      "name": "MicroDuck",
+      "kind": "biped",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "success_observed",
+      "matrix_counts": {
+        "records": 280,
+        "completed": 280,
+        "completed_success": 3,
+        "completed_failure": 277,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat",
+        "obstacles",
+        "push",
+        "ramp",
+        "rough",
+        "slippery",
+        "steps"
+      ]
+    },
+    {
+      "body_id": "booster_t1",
+      "name": "Booster T1",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 245,
+        "completed": 245,
+        "completed_success": 0,
+        "completed_failure": 245,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "playground"
+      ],
+      "observed_tasks": [
+        "flat",
+        "obstacles",
+        "push",
+        "ramp",
+        "rough",
+        "slippery",
+        "steps"
+      ]
+    },
+    {
+      "body_id": "fourier_n1",
+      "name": "Fourier N1",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "pnd_adam_lite",
+      "name": "Adam Lite",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "robotis_op3",
+      "name": "ROBOTIS OP3",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "toddlerbot_2xc",
+      "name": "ToddlerBot 2XC",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 25,
+        "completed_success": 0,
+        "completed_failure": 25,
+        "adapter_invalid": 5,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "unitree_g1",
+      "name": "Unitree G1",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "success_observed",
+      "matrix_counts": {
+        "records": 490,
+        "completed": 490,
+        "completed_success": 24,
+        "completed_failure": 466,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "agile",
+        "playground"
+      ],
+      "observed_tasks": [
+        "flat",
+        "obstacles",
+        "push",
+        "ramp",
+        "rough",
+        "slippery",
+        "steps"
+      ]
+    },
+    {
+      "body_id": "unitree_h1",
+      "name": "Unitree H1",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "unitree_h1_2",
+      "name": "Unitree H1-2",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "unitree_h2",
+      "name": "Unitree H2",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "unitree_r1",
+      "name": "Unitree R1",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "agibot_x1",
+      "name": "AgiBot X1",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "openloong_xbot_l",
+      "name": "XBot-L / OpenLoong",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "agility_digit",
+      "name": "Digit",
+      "kind": "biped",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "apptronik_apollo",
+      "name": "Apollo",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "success_observed",
+      "matrix_counts": {
+        "records": 245,
+        "completed": 245,
+        "completed_success": 16,
+        "completed_failure": 229,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "playground"
+      ],
+      "observed_tasks": [
+        "flat",
+        "obstacles",
+        "push",
+        "ramp",
+        "rough",
+        "slippery",
+        "steps"
+      ]
+    },
+    {
+      "body_id": "agility_cassie",
+      "name": "Cassie",
+      "kind": "biped",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 15,
+        "completed_success": 0,
+        "completed_failure": 15,
+        "adapter_invalid": 15,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "berkeley_humanoid",
+      "name": "Berkeley Humanoid",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "success_observed",
+      "matrix_counts": {
+        "records": 245,
+        "completed": 245,
+        "completed_success": 10,
+        "completed_failure": 235,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "playground"
+      ],
+      "observed_tasks": [
+        "flat",
+        "obstacles",
+        "push",
+        "ramp",
+        "rough",
+        "slippery",
+        "steps"
+      ]
+    },
+    {
+      "body_id": "pal_talos",
+      "name": "TALOS",
+      "kind": "humanoid",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "westwood_bruce",
+      "name": "BRUCE",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "iit_ergocub",
+      "name": "ergoCub",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "aldebaran_nao",
+      "name": "NAO",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "boston_atlas",
+      "name": "Atlas",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "unitree_a1",
+      "name": "Unitree A1",
+      "kind": "quadruped",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "unitree_go1",
+      "name": "Unitree Go1",
+      "kind": "quadruped",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "success_observed",
+      "matrix_counts": {
+        "records": 245,
+        "completed": 245,
+        "completed_success": 7,
+        "completed_failure": 238,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "playground"
+      ],
+      "observed_tasks": [
+        "flat",
+        "obstacles",
+        "push",
+        "ramp",
+        "rough",
+        "slippery",
+        "steps"
+      ]
+    },
+    {
+      "body_id": "unitree_go2",
+      "name": "Unitree Go2",
+      "kind": "quadruped",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "unitree_as2",
+      "name": "Unitree AS2",
+      "kind": "quadruped",
+      "catalog_availability": "model_load_verified",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "model_load_verified",
+      "execution_state": "recorded_in_current_matrix",
+      "success_state": "no_success_observed",
+      "matrix_counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [
+        "catalog"
+      ],
+      "observed_tasks": [
+        "flat"
+      ]
+    },
+    {
+      "body_id": "boston_spot",
+      "name": "Spot",
+      "kind": "quadruped",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "wabot_1",
+      "name": "WABOT-1",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "honda_p2",
+      "name": "Honda P2",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "asimo",
+      "name": "ASIMO",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "hrp_2",
+      "name": "HRP-2 Promet",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "hrp_4c",
+      "name": "HRP-4C",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "hrp_4",
+      "name": "HRP-4",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    },
+    {
+      "body_id": "drc_hubo",
+      "name": "DRC-HUBO",
+      "kind": "humanoid",
+      "catalog_availability": "catalog_only",
+      "catalog_state": "catalog_recorded",
+      "model_load_state": "not_checked",
+      "execution_state": "not_executed",
+      "success_state": "not_evaluated",
+      "matrix_counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "observed_body_profiles": [],
+      "observed_tasks": []
+    }
+  ],
+  "runtime_factory_summary": [
+    {
+      "key": "stand",
+      "implementation": "legacy_adapter",
+      "factory_registered": true,
+      "benchmark_method_keys": [
+        "stand"
+      ],
+      "counts": {
+        "records": 325,
+        "completed": 300,
+        "completed_success": 0,
+        "completed_failure": 300,
+        "adapter_invalid": 25,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "cpg",
+      "implementation": "legacy_adapter",
+      "factory_registered": true,
+      "benchmark_method_keys": [
+        "cpg"
+      ],
+      "counts": {
+        "records": 325,
+        "completed": 300,
+        "completed_success": 0,
+        "completed_failure": 300,
+        "adapter_invalid": 25,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "raibert",
+      "implementation": "legacy_adapter",
+      "factory_registered": true,
+      "benchmark_method_keys": [
+        "raibert"
+      ],
+      "counts": {
+        "records": 325,
+        "completed": 295,
+        "completed_success": 0,
+        "completed_failure": 295,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "dcm",
+      "implementation": "legacy_adapter",
+      "factory_registered": true,
+      "benchmark_method_keys": [
+        "dcm"
+      ],
+      "counts": {
+        "records": 325,
+        "completed": 295,
+        "completed_success": 0,
+        "completed_failure": 295,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "onnx",
+      "implementation": "onnxruntime",
+      "factory_registered": true,
+      "benchmark_method_keys": [
+        "velstand",
+        "alpha_walking"
+      ],
+      "counts": {
+        "records": 70,
+        "completed": 70,
+        "completed_success": 3,
+        "completed_failure": 67,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "kinematic_qp",
+      "implementation": "bounded_kinematic_qp",
+      "factory_registered": true,
+      "benchmark_method_keys": [
+        "kinematic_qp"
+      ],
+      "counts": {
+        "records": 325,
+        "completed": 290,
+        "completed_success": 0,
+        "completed_failure": 290,
+        "adapter_invalid": 35,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "playground",
+      "implementation": "mujoco_playground_onnxruntime",
+      "factory_registered": true,
+      "benchmark_method_keys": [
+        "playground"
+      ],
+      "counts": {
+        "records": 175,
+        "completed": 175,
+        "completed_success": 40,
+        "completed_failure": 135,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "agile",
+      "implementation": "agile_leapp_onnxruntime",
+      "factory_registered": true,
+      "benchmark_method_keys": [
+        "agile"
+      ],
+      "counts": {
+        "records": 35,
+        "completed": 35,
+        "completed_success": 17,
+        "completed_failure": 18,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      }
+    }
+  ],
+  "protocol_cohorts": [
+    {
+      "task": "velocity_track",
+      "body": "microduck",
+      "controller": "velstand",
+      "requested": 5,
+      "completed": 5,
+      "success": 0,
+      "errors": 0,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "manifest": "outputs/protocol_velocity_track_20260928/manifest.json",
+      "policy_model_sha256": "1c659be55da94bc5753b707de5c6a3e7c49931e05ca3b6991615cef1a8ba9a45",
+      "claim_boundary": "This cohort is a five-seed MicroDuck controller study; it is not cross-body evidence."
+    }
+  ],
+  "algorithm_body_task_matrix": {
+    "path": "openmotion/catalog/algorithm_body_task_matrix_v04.json",
+    "counts": {
+      "records": 2799,
+      "cells": 851
+    },
+    "state_counts": {
+      "completed_failure": 760,
+      "success_observed": 37,
+      "error_or_mixed": 20,
+      "adapter_invalid": 34
+    },
+    "claim_boundary": "Cells retain exact dataset, body profile, task, controller, duration and model identity; they are not pooled rankings."
+  },
+  "contract_evidence": {
+    "schema_version": 1,
+    "report_id": "openmotion_contract_evidence_v04",
+    "status": "passed",
+    "environment": "<evaluation-host>:<python-env>",
+    "command": "python -m pytest -q",
+    "suite_result": "258 passed",
+    "categories": [
+      {
+        "id": "runtime_discovery",
+        "tests": [
+          "tests/test_plugin_registry.py",
+          "tests/test_general_runtime.py"
+        ],
+        "scope": "registered controller factories, lazy imports, and explicit optional dependencies",
+        "status": "passed"
+      },
+      {
+        "id": "actuator_contract",
+        "tests": [
+          "tests/test_actuator_contract.py"
+        ],
+        "scope": "position and motor command units, gear handling, limits, and rejected mixed contracts",
+        "status": "passed"
+      },
+      {
+        "id": "body_profile_and_leg_adapters",
+        "tests": [
+          "tests/test_declared_body_adapters.py",
+          "tests/test_walking_profile_contracts.py",
+          "tests/test_playground_adapter.py",
+          "tests/test_agile_adapter.py"
+        ],
+        "scope": "declared joints, feet, coupled transmissions, and adapter-specific model assumptions",
+        "status": "passed"
+      },
+      {
+        "id": "task_and_terrain_protocol",
+        "tests": [
+          "tests/test_task_registry.py",
+          "tests/test_terrain_matrix.py",
+          "tests/test_terrain_native_contacts.py"
+        ],
+        "scope": "versioned task specifications, runtime terrain list, contact semantics, and protocol-only separation",
+        "status": "passed"
+      },
+      {
+        "id": "evidence_audit",
+        "tests": [
+          "tests/test_matrix_dataset_audit.py",
+          "tests/test_compatibility_report.py"
+        ],
+        "scope": "manifest fields, state accounting, source hashes, and catalogue/load/execution/success separation",
+        "status": "passed"
+      }
+    ],
+    "claim_boundary": "These are scoped software and contract checks. They do not establish cross-body transfer, universal controller performance, or hardware equivalence."
+  }
+}

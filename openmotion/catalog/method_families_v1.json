@@ -1,0 +1,194 @@
+{
+  "schema": "openmotion.method_families.v1",
+  "generated": "2026-11-25",
+  "basis": "Source/openmotion/catalog/references_verified_20261125.json (119 verified entries)",
+  "selection_rule": "One representative family per mechanism, not one per paper; a family is included when at least two independent primary sources describe it and the OpenMotion role is clear.",
+  "families": [
+    {
+      "id": "template_feedback",
+      "name": "Template and feedback control",
+      "mechanism": "Analytic gait templates (ZMP, LIPM, capture point, Raibert-style leg placement) plus closed-loop stabilisation; no learned model.",
+      "role": "execution_controller",
+      "reference_ids": [
+        "doi:10.1109/TAC.2002.806653",
+        "doi:10.1109/ACC.2005.1469949",
+        "doi:10.1080/00207176608921369",
+        "doi:10.1109/TBME.1970.4502681"
+      ],
+      "openmotion_evidence": "catalog_standing_survey_final stand controller on 22 bodies",
+      "evidence_level": "executed_catalog_survey",
+      "limits": "Short 2 s standing rollouts; not a terrain benchmark. No walking template deployment yet."
+    },
+    {
+      "id": "trajectory_optimization",
+      "name": "Trajectory optimisation and model-predictive control",
+      "mechanism": "Solve a finite-horizon optimal-control problem online (SLQ/iLQR/DDP) over a rigid-body model, receding horizon.",
+      "role": "numeric_solver_or_controller",
+      "reference_ids": [
+        "1609.02198",
+        "2503.04613",
+        "1909.04947",
+        "https://github.com/leggedrobotics/ocs2"
+      ],
+      "openmotion_evidence": "MuJoCo MPC and OCS2 are referenced but no deployed MPC rollout in this project",
+      "evidence_level": "reference_only",
+      "limits": "Needs one real deployment to enter the P2 method-class count."
+    },
+    {
+      "id": "whole_body_qp",
+      "name": "Whole-body QP control",
+      "mechanism": "Hierarchical or weighted QP over contact, task and posture objectives at the torque level.",
+      "role": "execution_controller",
+      "reference_ids": [
+        "doi:10.1109/IROS.2018.8594448",
+        "doi:10.1109/ROBOT.2003.1241826"
+      ],
+      "openmotion_evidence": "none executed",
+      "evidence_level": "reference_only",
+      "limits": "Requires actuator-level torque interface and contact schedule; not qualified on the current position-actuated deployments."
+    },
+    {
+      "id": "massively_parallel_rl",
+      "name": "Massively parallel reward-driven RL",
+      "mechanism": "PPO on thousands of parallel simulated environments with terrain curricula; the dominant published legged-control recipe.",
+      "role": "trainer",
+      "reference_ids": [
+        "1707.06347",
+        "2108.10470",
+        "2109.11978",
+        "2205.01906"
+      ],
+      "openmotion_evidence": "8 frozen native deployments (Playground, Unitree, MicroDuck checkpoints); 640-trial cohort; 120-trial command study",
+      "evidence_level": "frozen_benchmark",
+      "limits": "Training is external to OpenMotion; checkpoints are fixed published weights."
+    },
+    {
+      "id": "teacher_student_adaptation",
+      "name": "Privileged teacher / student adaptation",
+      "mechanism": "Train a privileged teacher with terrain or dynamics access, then distil a proprioceptive student with online adaptation.",
+      "role": "trainer_and_controller",
+      "reference_ids": [
+        "2107.04034",
+        "2104.02180"
+      ],
+      "openmotion_evidence": "native registry declares height-aware and blind privilege strata; no new adaptation deployment",
+      "evidence_level": "frozen_benchmark_strata",
+      "limits": "Privilege strata are declared in the native registry; the adaptation mechanism itself is not re-trained here."
+    },
+    {
+      "id": "motion_imitation",
+      "name": "Motion imitation and tracking",
+      "mechanism": "Track reference joint or body trajectories from mocap, RL objectives over tracking error, with recovery.",
+      "role": "trainer_and_controller",
+      "reference_ids": [
+        "1804.02717",
+        "2305.06456",
+        "2508.08241",
+        "2610.33508"
+      ],
+      "openmotion_evidence": "TWIST2 CPU deterministic deployment smoke: 15 s / 15,000 physics steps, single clip; no multi-initial-state protocol; no frozen benchmark",
+      "evidence_level": "deployment_smoke",
+      "limits": "Needs a frozen protocol and held-out seeds before any success-rate claim."
+    },
+    {
+      "id": "motion_priors_amp",
+      "name": "Adversarial motion priors and skill embeddings",
+      "mechanism": "Replace hand-designed style terms with an adversarial discriminator or latent skill space learned from mocap.",
+      "role": "trainer",
+      "reference_ids": [
+        "2104.02180",
+        "2205.01906",
+        "2508.08241"
+      ],
+      "openmotion_evidence": "reference only; no OpenMotion training run",
+      "evidence_level": "reference_only",
+      "limits": "Training cost on CPU is not justified; listed for taxonomy coverage only."
+    },
+    {
+      "id": "world_model_control",
+      "name": "Learned world models and differentiable simulation",
+      "mechanism": "Fit dynamics or a differentiable simulator, then optimise or train a policy through imagined rollouts.",
+      "role": "trainer",
+      "reference_ids": [
+        "2106.13281",
+        "2301.04104",
+        "2310.16828",
+        "2610.28480"
+      ],
+      "openmotion_evidence": "SuperMimic structure only (external launch entry, no official environment or weights)",
+      "evidence_level": "structure_only",
+      "limits": "Do not describe random-weight forward passes as a deployment."
+    },
+    {
+      "id": "cross_embodiment",
+      "name": "Cross-embodiment tracking and shared controllers",
+      "mechanism": "Condition one policy on embodiment descriptors or retargeted motion so it transfers across bodies.",
+      "role": "controller",
+      "reference_ids": [
+        "2610.33508",
+        "2511.07820",
+        "2610.38027",
+        "2403.04436"
+      ],
+      "openmotion_evidence": "reference and survey evidence only",
+      "evidence_level": "reference_only",
+      "limits": "No cross-body OpenMotion rollout; the frozen native cohort is deliberately single-body per deployment."
+    },
+    {
+      "id": "loco_manipulation",
+      "name": "Loco-manipulation and whole-body task execution",
+      "mechanism": "Combine locomotion with arm/hand task control, often through a frozen low-level tracker and a high-level planner or skill layer.",
+      "role": "controller_and_task",
+      "reference_ids": [
+        "2406.08858",
+        "2410.21229",
+        "2505.06776",
+        "2610.38027"
+      ],
+      "openmotion_evidence": "none executed",
+      "evidence_level": "reference_only",
+      "limits": "Task definitions do not yet exist in the frozen protocol registry."
+    },
+    {
+      "id": "simulation_infrastructure",
+      "name": "Simulation and training infrastructure",
+      "mechanism": "Physics engines, GPU simulators, differentiable backends and robot-learning frameworks that make experiments reproducible.",
+      "role": "framework",
+      "reference_ids": [
+        "doi:10.1109/IROS.2012.6386109",
+        "2108.10470",
+        "2106.13281",
+        "2502.08844",
+        "2601.22074"
+      ],
+      "openmotion_evidence": "MuJoCo 3.13 native cohort, mjlab 1.3.0 and MuJoCo Playground present in the frozen environment; HumanoidBench optional wrapper qualified at api_smoke level",
+      "evidence_level": "executed_infrastructure",
+      "limits": "Framework presence is not a method result."
+    },
+    {
+      "id": "evaluation_infrastructure",
+      "name": "Benchmark and evaluation infrastructure",
+      "mechanism": "Standardised tasks, metrics, protocols and adapters that make cross-paper comparison possible; the direct peer class of OpenMotion.",
+      "role": "benchmark_framework",
+      "reference_ids": [
+        "2403.10506",
+        "2611.26293",
+        "2608.09892",
+        "2604.05014",
+        "2610.07922",
+        "2609.07398"
+      ],
+      "openmotion_evidence": "OpenMotion native cohort, external result contract, HumanoidBench wrapper and LocoMuJoCo readiness probe",
+      "evidence_level": "executed_infrastructure",
+      "limits": "Missing common task family with these frameworks; integration levels differ (api_smoke vs readiness vs structure)."
+    }
+  ],
+  "counts": {
+    "families": 12,
+    "with_executed_rollout_evidence": 4,
+    "with_frozen_benchmark_evidence": 1,
+    "reference_only": 6,
+    "structure_only": 1
+  },
+  "citation_policy": "Reference ids resolve against references_verified_20261125.json; no BibTeX is invented. Software entries use their official repository URL as the identifier."
+}

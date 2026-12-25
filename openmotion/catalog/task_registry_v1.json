@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "purpose": "task protocol registry; not an execution result",
+  "tasks": [
+    {
+      "task_id": "flat",
+      "family": "locomotion",
+      "difficulty": "L0",
+      "title": "Flat walking",
+      "description": "Forward locomotion on a level surface.",
+      "runtime_key": "flat",
+      "status": "benchmark_runtime",
+      "default_horizon_s": 12,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "position_or_torque"
+      ]
+    },
+    {
+      "task_id": "ramp",
+      "family": "terrain",
+      "difficulty": "L1",
+      "title": "Ramp traversal",
+      "description": "Traverse an 8 degree ramp while preserving the common command.",
+      "runtime_key": "ramp",
+      "status": "benchmark_runtime",
+      "default_horizon_s": 12,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "terrain_contact"
+      ]
+    },
+    {
+      "task_id": "steps",
+      "family": "terrain",
+      "difficulty": "L2",
+      "title": "Step traversal",
+      "description": "Cross a four-step height profile with fixed task geometry.",
+      "runtime_key": "steps",
+      "status": "benchmark_runtime",
+      "default_horizon_s": 12,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "terrain_contact"
+      ]
+    },
+    {
+      "task_id": "rough",
+      "family": "terrain",
+      "difficulty": "L2",
+      "title": "Rough tiles",
+      "description": "Traverse seeded height variation without a terrain height map.",
+      "runtime_key": "rough",
+      "status": "benchmark_runtime",
+      "default_horizon_s": 12,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "terrain_contact"
+      ]
+    },
+    {
+      "task_id": "obstacles",
+      "family": "terrain",
+      "difficulty": "L2",
+      "title": "Lateral bars",
+      "description": "Cross repeated low obstacles with the declared body profile.",
+      "runtime_key": "obstacles",
+      "status": "benchmark_runtime",
+      "default_horizon_s": 12,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "terrain_contact"
+      ]
+    },
+    {
+      "task_id": "slippery",
+      "family": "robustness",
+      "difficulty": "L3",
+      "title": "Low friction",
+      "description": "Track the command on a surface with the frozen low-friction coefficient.",
+      "runtime_key": "slippery",
+      "status": "benchmark_runtime",
+      "default_horizon_s": 12,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "terrain_contact",
+        "friction"
+      ]
+    },
+    {
+      "task_id": "push",
+      "family": "recovery",
+      "difficulty": "L3",
+      "title": "Lateral push",
+      "description": "Recover after a seeded lateral velocity impulse.",
+      "runtime_key": "push",
+      "status": "benchmark_runtime",
+      "default_horizon_s": 12,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "external_disturbance"
+      ]
+    },
+    {
+      "task_id": "hard_course_ladder",
+      "family": "terrain",
+      "difficulty": "L0-L9",
+      "title": "Hard-course ladder",
+      "description": "Traverse the ten-level native-contact course with a frozen body, scene and terminal-reason contract.",
+      "runtime_key": "hard_course_v3",
+      "status": "protocol_only",
+      "default_horizon_s": 30,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "terrain_contact"
+      ]
+    },
+    {
+      "task_id": "stand",
+      "family": "locomotion",
+      "difficulty": "L0",
+      "title": "Standing",
+      "description": "Maintain an upright pose without counting the result as locomotion.",
+      "runtime_key": null,
+      "status": "protocol_only",
+      "default_horizon_s": 12,
+      "command_fields": [],
+      "required_capabilities": [
+        "floating_base",
+        "upright_metric"
+      ]
+    },
+    {
+      "task_id": "velocity_track",
+      "family": "locomotion",
+      "difficulty": "L1",
+      "title": "Velocity tracking",
+      "description": "Track a piecewise constant forward and lateral command.",
+      "runtime_key": null,
+      "status": "protocol_only",
+      "default_horizon_s": 20,
+      "command_fields": [
+        "forward_speed",
+        "lateral_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "commanded_velocity"
+      ]
+    },
+    {
+      "task_id": "turn_track",
+      "family": "locomotion",
+      "difficulty": "L1",
+      "title": "Yaw tracking",
+      "description": "Track a bounded yaw-rate command while maintaining support.",
+      "runtime_key": null,
+      "status": "protocol_only",
+      "default_horizon_s": 20,
+      "command_fields": [
+        "forward_speed",
+        "yaw_rate"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "commanded_yaw"
+      ]
+    },
+    {
+      "task_id": "push_recovery",
+      "family": "recovery",
+      "difficulty": "L3",
+      "title": "Repeated perturbations",
+      "description": "Recover from a sequence of impulses with fixed timing and magnitude.",
+      "runtime_key": null,
+      "status": "protocol_only",
+      "default_horizon_s": 20,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "external_disturbance",
+        "recovery_metric"
+      ]
+    },
+    {
+      "task_id": "carry_load",
+      "family": "task_coupled",
+      "difficulty": "L3",
+      "title": "Load carriage",
+      "description": "Maintain locomotion while carrying a declared mass offset.",
+      "runtime_key": null,
+      "status": "protocol_only",
+      "default_horizon_s": 20,
+      "command_fields": [
+        "forward_speed",
+        "load_mass"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "payload",
+        "terrain_contact"
+      ]
+    },
+    {
+      "task_id": "foothold",
+      "family": "contact",
+      "difficulty": "L4",
+      "title": "Restricted footholds",
+      "description": "Traverse a surface with explicitly constrained support regions.",
+      "runtime_key": null,
+      "status": "protocol_only",
+      "default_horizon_s": 20,
+      "command_fields": [
+        "forward_speed"
+      ],
+      "required_capabilities": [
+        "floating_base",
+        "terrain_contact",
+        "foothold_constraint"
+      ]
+    }
+  ],
+  "runtime_statuses": {
+    "benchmark_runtime": "runtime key exists in the current terrain matrix",
+    "protocol_only": "specification exists; no current production result is implied"
+  }
+}

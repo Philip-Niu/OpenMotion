@@ -1,0 +1,51 @@
+{
+  "schema": "openmotion.twist2_motion_track_protocol.v1",
+  "protocol_id": "twist2_motion_track_v1",
+  "status": "development",
+  "created_utc": "2026-11-26T07:30:00Z",
+  "method": {
+    "id": "twist2",
+    "policy": "assets/ckpts/twist2_1017_20k.onnx",
+    "model": "assets/g1/g1_sim2sim_29dof.xml",
+    "repo_commit": "b06178f19a22f2138cbd31f60c6d494bc263f67d"
+  },
+  "track": "whole_body_motion_tracking",
+  "motion_holdout": {
+    "formal_clips": ["0807_yanjie_walk_001.pkl", "0807_yanjie_walk_002.pkl", "0807_yanjie_walk_003.pkl"],
+    "held_out_clips": ["0807_yanjie_walk_004.pkl", "0807_yanjie_walk_005.pkl", "0807_yanjie_walk_006.pkl",
+                       "0807_yanjie_walk_007.pkl", "0807_yanjie_walk_008.pkl", "0807_yanjie_walk_009.pkl",
+                       "0807_yanjie_walk_010.pkl"],
+    "note": "The 7 held-out clips are never used in development, threshold freezing or formal runs."
+  },
+  "initial_state": {
+    "definition": "reference pose (root position/orientation + 29 dof) at a phase of the formal clip, with deterministic joint noise",
+    "joint_noise_std_rad": 0.005,
+    "test_seeds": [72001, 72002, 72003, 72004, 72005, 72006, 72007, 72008, 72009, 72010,
+                   72011, 72012, 72013, 72014, 72015, 72016, 72017, 72018, 72019, 72020],
+    "phase_rule": "20 evenly spaced phases per clip in [1.0 s, clip_length - 9.0 s]; phases are initial states, not independent training samples",
+    "development_phases_s": [1.0, 5.0]
+  },
+  "scheduling": {
+    "physics_dt_s": 0.001,
+    "policy_hz": 100,
+    "controller": "frozen ONNX policy, torque control from native parameters",
+    "horizon_s": 8.0,
+    "reference_clock": "phase offset + simulated time"
+  },
+  "metrics": {
+    "joint_tracking_rmse_rad": "sqrt(mean over 29 dof and 100 Hz samples of (q_dof - q_ref_dof)^2)",
+    "root_height_rmse_m": "sqrt(mean over 100 Hz samples of (z - z_ref)^2)",
+    "fall": "base height < 0.45 * reference standing height OR tilt > 1.0 rad",
+    "horizon_completed": "all 8000 physics ticks executed without fall"
+  },
+  "gates": {
+    "joint_tracking_rmse_rad": 0.35,
+    "root_height_rmse_m": 0.06,
+    "fall_free": true,
+    "note": "thresholds are frozen after the development episodes; no formal/test outcome is used"
+  },
+  "split": {
+    "development": "2 clips (001,002) x 2 phases x 2 seeds",
+    "formal": "3 clips x 20 phases x 1 paired seed per phase? (seeds reused across clips as initial-state blocks)"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source": "external/supermimic",
+  "mjlab_source": "external/mjlab_research",
+  "python": "/path/to/prepared-supermimic-python3.13/bin/python",
+  "task": "SuperMimic-GenCoord-G1",
+  "motion_file": null,
+  "checkpoint": null,
+  "wandb_path": null,
+  "run_name": "openmotion_supermimic",
+  "expected_commits": {
+    "source": "5fb92297ab4fe3d86629d9f0c635334791bb0d5f",
+    "mjlab_source": "379c55e88b1dec73f93943e524a879b2ebbf45c5"
+  },
+  "training": {
+    "num_envs": 128,
+    "buffer_size": 128,
+    "max_iterations": 1000,
+    "save_interval": 100,
+    "actor_obs": "proprio",
+    "expect_onnx": true
+  },
+  "work_dir": "outputs/supermimic"
+}

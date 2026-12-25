@@ -1,0 +1,62 @@
+{
+  "schema": "openmotion.native_protocol.v1",
+  "name": "Native locomotion deployment benchmark",
+  "version": "1.0",
+  "question": "How do released native locomotion deployments behave on a common, body-scaled task suite when their physical and controller execution contracts are preserved?",
+  "native_execution": {
+    "schema": "openmotion.native_execution.v1",
+    "tau": 50.0,
+    "gravity": 9.81,
+    "command_scale": 0.12,
+    "goals_H": {"flat": 2.0, "ramp": 5.0, "steps": 3.3, "rough": 4.7},
+    "max_lateral_H": 1.0,
+    "success_tilt_rad": 0.8,
+    "termination_tilt_rad": 1.0,
+    "minimum_clearance_H": 0.45,
+    "trace_hz": 50,
+    "qpos_noise_rad": 0.01,
+    "qvel_noise_rad_s": 0.02,
+    "yaw_noise_rad": 0.03,
+    "lateral_noise_H": 0.03,
+    "rng": "PCG64(SeedSequence([seed,stream_id]))",
+    "reset_stream": 0,
+    "terrain_stream": 1
+  },
+  "development_seeds": [100, 101, 102, 103, 104],
+  "evaluation_seeds": [24001, 24002, 24003, 24004, 24005, 24006, 24007, 24008, 24009, 24010, 24011, 24012, 24013, 24014, 24015, 24016, 24017, 24018, 24019, 24020],
+  "terrains": ["flat", "ramp", "steps", "rough"],
+  "normalization": {
+    "H": "Native nominal named trunk height, evaluated before state perturbation.",
+    "command": "Constant native body-frame forward command 0.12 sqrt(9.81 H) m/s, zero lateral and yaw rate.",
+    "duration": "50 sqrt(H/9.81) s, rounded up to a complete native physics tick.",
+    "ideal_travel_H": 6.0,
+    "course_frame": "Fixed world x axis through the nominal trunk origin. No added heading feedback."
+  },
+  "terrain_parameters": {
+    "sliding_friction": 0.8,
+    "difficulty": 1.0,
+    "ramp": "8 degrees over 4 H, with an exit platform.",
+    "steps": "Four risers, each 0.06 H, tread length 0.55 H, with an exit platform.",
+    "rough": "12 by 10 tiles, each 0.3 H wide. Independent uniform heights from 0.005 H to 0.05 H, PCG64 terrain stream 1."
+  },
+  "completion": "Entire horizon without termination, final forward progress at least the task goal, maximum lateral excursion at most H, maximum trunk tilt below 0.8 rad.",
+  "termination_priority": ["nonfinite_state", "declared_trunk_contact_with_terrain", "trunk_clearance_below_0.45H", "trunk_tilt_above_1_rad", "horizon"],
+  "measurement": "Read-only scratch state forwarded at each physics endpoint. Physical state and native controller histories are unchanged by measurement.",
+  "sampling_unit": "Independent initial-state and terrain draw for a fixed released checkpoint. Evaluation seeds are not training seeds.",
+  "analysis": {
+    "completion": "Per-deployment, per-terrain k/20 with Wilson 95% intervals. Report valid, rejected, infrastructure-error and unrun counts separately.",
+    "continuous": "All finite valid trials, including physical failures. Mean normalized progress and restricted survival fraction with 10000 seed bootstrap resamples. Report missing metric counts.",
+    "within_body": "Only explicitly registered, physically and interface-matched checkpoint pairs. Average the four paired terrain effects within each seed and bootstrap the 20 seed blocks.",
+    "across_bodies": "Descriptive deployment coverage, without a pooled controller ranking.",
+    "failure_gates": "Full-horizon corridor, progress and success-tilt violations are distinct from early termination. Multiple failed gates can coexist."
+  },
+  "execution": {
+    "device": "CPU",
+    "workers": 2,
+    "threads_per_worker": 1,
+    "numeric_trace_budget_bytes": 1717986918,
+    "video_recording": false,
+    "immutable_trial_files": true,
+    "repair_policy": "Preserve failed development cohorts. Freeze protocol, registry and executable source hashes before evaluation. Any later repair creates a new version and retains prior outcomes."
+  }
+}

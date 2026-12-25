@@ -1,0 +1,18 @@
+schema_version: 2
+name: contributor_roundtrip
+plugins: [plugin.py]
+robots:
+  - id: single_joint_contributor
+    body: body.yaml
+controllers:
+  - id: contributor_target
+tasks:
+  - id: contributor_excursion
+simulation:
+  dt: 0.005
+  settle_time: 0.0
+evaluation:
+  duration_s: 0.1
+  seeds: [0, 1]
+  joint_noise_std: 0.0
+  stop_on_fall: false

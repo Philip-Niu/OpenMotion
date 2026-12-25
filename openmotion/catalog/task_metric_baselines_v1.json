@@ -1,0 +1,248 @@
+{
+  "schema": "openmotion.task_metric_baselines.v1",
+  "generated": "2026-11-25",
+  "principles": [
+    "Upstream success is never replaced by a derived threshold.",
+    "Every metric declares unit, frame, denominator and missing-data rule.",
+    "Frozen cohorts keep their original protocol; new difficulty or new tasks get new protocol ids.",
+    "Comparisons are same-body only and must share initial state, model and command contract."
+  ],
+  "task_families": [
+    {
+      "id": "terrain_traversal_v1",
+      "status": "frozen",
+      "task": "Four-terrain traversal (flat, ramp, steps, rough) with a native deployment and a speed command",
+      "protocol_id": "native_benchmark_v1_heldout",
+      "success_definition": "Reach the horizon with forward progress gate, lateral corridor gate, success tilt and no incomplete horizon; upstream deployment success as recorded",
+      "metrics": [
+        {
+          "name": "completion",
+          "definition": "successes / valid trials",
+          "unit": "ratio",
+          "denominator": "valid trials; errors/rejected/unrun kept separate",
+          "interval": "Wilson 95%"
+        },
+        {
+          "name": "horizon_reached",
+          "definition": "valid trials that reach the full horizon",
+          "unit": "ratio",
+          "denominator": "valid trials"
+        },
+        {
+          "name": "progress_over_H",
+          "definition": "final forward displacement divided by body height",
+          "unit": "dimensionless",
+          "denominator": "valid trials with measured displacement"
+        },
+        {
+          "name": "lateral_over_H",
+          "definition": "absolute lateral displacement divided by body height",
+          "unit": "dimensionless",
+          "denominator": "valid trials"
+        },
+        {
+          "name": "forward_rmse",
+          "definition": "body-frame forward velocity tracking RMSE",
+          "unit": "m/s",
+          "denominator": "trials with aligned finite velocity and command traces",
+          "frame": "native_command"
+        }
+      ],
+      "baseline": {
+        "deployments": 8,
+        "bodies": 7,
+        "trials_per_cell": 20,
+        "trials": 640,
+        "horizon": 532,
+        "successes": 92,
+        "paired_comparison": "microduck_velocity_v1 minus microduck_velstand, 20 seed blocks"
+      },
+      "evidence": "experiments/native_benchmark_v1_heldout, experiments/native_benchmark_v1_analysis",
+      "reuse_rule": "Frozen; do not rerun, do not change gates, do not merge with other studies."
+    },
+    {
+      "id": "command_response_v2",
+      "status": "frozen",
+      "task": "Command response and stopping: varying forward commands versus zero input on the same reset seeds",
+      "protocol_id": "command_response_v2_heldout",
+      "success_definition": "Upstream episode completion only; response quality is measured, not converted into success",
+      "metrics": [
+        {
+          "name": "forward_rmse_varying",
+          "unit": "m/s",
+          "denominator": "60 valid varying-command episodes (20 paired initial-state blocks per deployment x 3 deployments)"
+        },
+        {
+          "name": "forward_rmse_zero_input",
+          "unit": "m/s",
+          "denominator": "60 valid zero-input episodes sharing the same 60 initial-state blocks"
+        },
+        {
+          "name": "first_responding_level",
+          "definition": "first normalized command level with increasing response",
+          "unit": "normalized command",
+          "denominator": "deployment"
+        },
+        {
+          "name": "stop_window",
+          "definition": "mean forward and lateral error within 0.02 sqrt(gH) over three consecutive 1 tau bins; confirmed at the third bin",
+          "unit": "window",
+          "denominator": "3 windows per varying-command episode; windows are not independent trials"
+        }
+      ],
+      "baseline": {
+        "deployments": 3,
+        "seeds": 20,
+        "conditions": 2,
+        "trials": 120,
+        "forward_rmse_m_s": {
+          "g1": 0.166161,
+          "t1": 0.037037,
+          "microduck": 0.058167
+        },
+        "zero_input_rmse_m_s": {
+          "g1": 0.146849,
+          "t1": 0.204294,
+          "microduck": 0.085047
+        },
+        "first_responding_level": {
+          "g1": 0.03,
+          "t1": 0.03,
+          "microduck": 0.12
+        },
+        "stop_windows": {
+          "g1": "0/60",
+          "t1": "60/60",
+          "microduck": "60/60"
+        }
+      },
+      "evidence": "experiments/command_response_v2_heldout/analysis.json",
+      "reuse_rule": "Frozen; held-out applies to initial-state seeds only, weights and command sequences are fixed.",
+      "design": {
+        "episode_definition": "one episode per (deployment, initial-state block, condition)",
+        "deployments": 3,
+        "initial_state_blocks_per_deployment": 20,
+        "paired_initial_state_blocks": 60,
+        "conditions": 2,
+        "episodes_per_condition": 60,
+        "total_episodes": 120,
+        "stopping_windows": "3 windows per varying-command episode; windows reuse the same episode and are not independent trials"
+      },
+      "corrections": [
+        {
+          "date": "2026-11-26",
+          "item": "denominator wording",
+          "old": "\"120 paired trials\" implied 120 independent paired units",
+          "new": "120 episodes = 60 paired initial-state blocks x 2 conditions; 20 blocks per deployment; stopping windows are reused within an episode and never count as trials",
+          "reason": "paired-block structure must be explicit for paired statistics and for Wilson/block bootstrap denominators",
+          "source": "experiments/command_response_v2_heldout/analysis.json"
+        }
+      ]
+    },
+    {
+      "id": "disturbance_recovery_v1",
+      "status": "proposed",
+      "task": "External push or impulse recovery on flat ground",
+      "success_definition": "Not frozen",
+      "metrics": [
+        {
+          "name": "recovery_rate",
+          "unit": "ratio",
+          "denominator": "valid episodes after the push"
+        },
+        {
+          "name": "recovery_time",
+          "unit": "s",
+          "denominator": "recovered episodes"
+        },
+        {
+          "name": "peak_tilt",
+          "unit": "rad",
+          "denominator": "all episodes"
+        }
+      ],
+      "baseline": {
+        "deployments": 0
+      },
+      "evidence": "none executed",
+      "next": "Freeze push magnitude relative to body height, direction set, seeds and recovery criterion before any run."
+    },
+    {
+      "id": "motion_tracking_v1",
+      "status": "proposed",
+      "task": "Track a public motion clip on one body with declared dataset, fps, retargeting and control rate",
+      "success_definition": "Not frozen",
+      "metrics": [
+        {
+          "name": "tracking_error",
+          "unit": "m or rad",
+          "denominator": "valid tracked frames"
+        },
+        {
+          "name": "completion",
+          "unit": "ratio",
+          "denominator": "valid trials"
+        },
+        {
+          "name": "stop_windows",
+          "unit": "window",
+          "denominator": "defined per clip"
+        }
+      ],
+      "baseline": {
+        "deployments": 0,
+        "smoke": "TWIST2 native deployment smoke: 15 s / 15,000 physics-step single-clip CPU replay (experiments/twist2_native_smoke_v1); no multi-clip protocol, so stop-window metrics do not apply. Not a benchmark result.",
+        "smoke_units": {
+          "duration_s": 15.0,
+          "physics_steps": 15000,
+          "clips": 1,
+          "initial_states": 1
+        }
+      },
+      "evidence": "experiments/twist2_cpu_qualification_v1",
+      "next": "Provision at least three licensed clips with 20 unseen initial states each, then freeze a whole-body tracking protocol; the current smoke cannot enter a denominator.",
+      "corrections": [
+        {
+          "date": "2026-11-26",
+          "item": "TWIST2 smoke description",
+          "old": "150 steps; 75/75 stop windows across 2 instances",
+          "new": "15 s / 15,000 physics steps single-clip single-initial-state replay; stop-window metric withdrawn for this track",
+          "reason": "the stop-window numbers belong to a different command-response study and were mis-copied into the motion track",
+          "source": "experiments/twist2_native_smoke_v1/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "loco_manipulation_v1",
+      "status": "undefined",
+      "task": "Whole-body locomotion plus manipulation tasks",
+      "success_definition": "Undefined",
+      "metrics": [],
+      "baseline": {
+        "deployments": 0
+      },
+      "evidence": "reference_only",
+      "next": "Do not define before a body with arms and a supported controller are deployed."
+    }
+  ],
+  "baseline_eligibility": {
+    "same_body_required": true,
+    "shared_initial_state_required": true,
+    "contract_fields": [
+      "physical_model_sha256",
+      "actuator_contract_sha256",
+      "observation_contract_sha256",
+      "privileges",
+      "command_units",
+      "physics_dt",
+      "control_dt"
+    ],
+    "policy": "A deployment is a fixed published checkpoint, not a new training result. New training gets a new protocol id and independent seeds."
+  },
+  "counting_rules": [
+    "Smoke, structure-only and reference-only evidence cannot enter a benchmark denominator.",
+    "Windows and trials are different units; windows never multiply the trial count.",
+    "Zero-input and varying-command conditions share the same reset seed pairs.",
+    "Failed physical trials stay in the denominator."
+  ]
+}

@@ -1,0 +1,18 @@
+<mujoco model="single_joint_contributor">
+  <option timestep="0.002" gravity="0 0 0"/>
+  <worldbody>
+    <body name="base" pos="0 0 .5">
+      <freejoint/>
+      <geom type="sphere" size=".08" mass="2"/>
+      <body name="left_foot" pos="0 .08 -.15">
+        <joint name="hinge" type="hinge" axis="0 1 0" range="-1 1"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -.15" size=".02" mass=".1"/>
+      </body>
+      <body name="right_foot" pos="0 -.08 -.3">
+        <geom type="sphere" size=".02" mass=".1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator><motor name="hinge_motor" joint="hinge" gear="1"/></actuator>
+  <keyframe><key name="home" qpos="0 0 .5 1 0 0 0 0"/></keyframe>
+</mujoco>

@@ -1,0 +1,1321 @@
+{
+  "schema": "openmotion.algorithm_body_matrix.v1",
+  "generated_utc": "2026-11-26T06:50:00Z",
+  "protocol_id": "champion_benchmark_v1_2",
+  "protocol_status": "frozen_v1_2",
+  "fixed_deployment_track": true,
+  "families": {
+    "template_feedback": {
+      "chosen": "unitree_g1__cpg",
+      "eligible_candidate_count": 3
+    },
+    "model_optimization": {
+      "chosen": "unitree_g1__kinematic_qp",
+      "eligible_candidate_count": 2
+    },
+    "reward_driven_rl": {
+      "chosen": "unitree_g1__agile",
+      "eligible_candidate_count": 2
+    }
+  },
+  "bodies": [
+    "unitree_g1",
+    "microduck",
+    "unitree_go1",
+    "booster_t1",
+    "unitree_h1",
+    "unitree_h1_2",
+    "fourier_n1",
+    "pnd_adam_lite",
+    "toddlerbot_2xc",
+    "unitree_a1",
+    "unitree_go2",
+    "apptronik_apollo",
+    "berkeley_humanoid"
+  ],
+  "common_bodies": [
+    "unitree_g1"
+  ],
+  "cells": [
+    {
+      "body_id": "unitree_g1",
+      "method_id": "agile",
+      "family": "reward_driven_rl",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": true
+    },
+    {
+      "body_id": "unitree_g1",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": true
+    },
+    {
+      "body_id": "unitree_g1",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_g1",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": true
+    },
+    {
+      "body_id": "unitree_g1",
+      "method_id": "playground",
+      "family": "reward_driven_rl",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_g1",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_g1",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "microduck",
+      "method_id": "alpha_walking",
+      "family": "reward_driven_rl",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "microduck",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "microduck",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "microduck",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "microduck",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "microduck",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "microduck",
+      "method_id": "velstand",
+      "family": "reward_driven_rl",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go1",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go1",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go1",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go1",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go1",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "booster_t1",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "booster_t1",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "booster_t1",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "booster_t1",
+      "method_id": "playground",
+      "family": "reward_driven_rl",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "booster_t1",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "booster_t1",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1_2",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1_2",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1_2",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1_2",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_h1_2",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "fourier_n1",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "fourier_n1",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "fourier_n1",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "fourier_n1",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "fourier_n1",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "pnd_adam_lite",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "pnd_adam_lite",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "pnd_adam_lite",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "pnd_adam_lite",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "pnd_adam_lite",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "toddlerbot_2xc",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "toddlerbot_2xc",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "toddlerbot_2xc",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "toddlerbot_2xc",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "toddlerbot_2xc",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_a1",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_a1",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_a1",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_a1",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_a1",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go2",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go2",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go2",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go2",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "unitree_go2",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "apptronik_apollo",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "apptronik_apollo",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "apptronik_apollo",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "apptronik_apollo",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "apptronik_apollo",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "berkeley_humanoid",
+      "method_id": "cpg",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 120,
+        "completed": 120,
+        "errors": 0
+      },
+      "selected_as_body_representative": true,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "berkeley_humanoid",
+      "method_id": "dcm",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "berkeley_humanoid",
+      "method_id": "kinematic_qp",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "berkeley_humanoid",
+      "method_id": "raibert",
+      "family": "template_feedback",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    },
+    {
+      "body_id": "berkeley_humanoid",
+      "method_id": "shooting_mpc",
+      "family": "model_optimization",
+      "status": "executed",
+      "validation": {
+        "planned": 30,
+        "completed": 30,
+        "errors": 0
+      },
+      "test": {
+        "planned": 0,
+        "completed": 0,
+        "errors": 0
+      },
+      "selected_as_body_representative": false,
+      "selected_as_family_representative": false
+    }
+  ],
+  "counts": {
+    "validation_episodes_planned": 2100,
+    "validation_completed": 2100,
+    "validation_infrastructure_errors": 0,
+    "test_episodes_planned": 1800,
+    "test_completed": 1800,
+    "test_infrastructure_errors": 0,
+    "test_task_successes": 108
+  },
+  "status_semantics": {
+    "executed": "validation episodes completed for this body x method",
+    "infrastructure_error": "planned cells failed before physics; not a zero score",
+    "not_attempted": "no planned cell in the frozen matrix"
+  },
+  "excluded_bodies": {
+    "agility_cassie": "Menagerie model not present in the local 2026-9-1 asset snapshot after restore; recorded as missing, not zero"
+  },
+  "excluded_candidates": {
+    "unitree_go1": "playground go1_policy.onnx absent locally (g1/t1/apollo/bh policies only)"
+  }
+}

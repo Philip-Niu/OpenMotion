@@ -1,0 +1,1391 @@
+{
+  "schema_version": 1,
+  "derived_utc": "2026-09-25T19:41:10.390872+00:00",
+  "role": "production",
+  "dataset_root": "outputs/matrix_terrain_20260926",
+  "scope": "Current matrix evidence is separate from legacy robots.json runtime_evidence. Counts are coverage, not a pooled performance ranking.",
+  "catalog_sha256": {
+    "robots.json": "105fca7ae224e962a1927a9afd8e1cea254541c9dc4f2202edc173bd840e69a5",
+    "algorithms.json": "3782bea25834d9ec04e1551d5c031d243a05b780d09f66d299b11e5b738d5ab0"
+  },
+  "runtime_support": "runtime_support.json",
+  "capability_links": "capability_links.json",
+  "audit": {
+    "path": "outputs/matrix_terrain_20260926/audit-production.json",
+    "sha256": "21bb17c131b58141decb3eb15229ac6d2bad2f0cb8eb04b6dc26d58d92c6269c",
+    "status": "passed",
+    "errors": 0,
+    "warnings": 0
+  },
+  "portal": {
+    "path": "outputs/matrix_terrain_20260926/portal/index.html",
+    "sha256": "05118346011c84b1a7e067df8ce7ecd1fa0200c790050b0fc7ada56f35cd0e6c",
+    "diagnostic_view": "Historical diagnostics are a separate tab and excluded from production headlines."
+  },
+  "counts": {
+    "records": 2230,
+    "completed": 2060,
+    "completed_success": 60,
+    "completed_failure": 2000,
+    "adapter_invalid": 170,
+    "not_checked": 0,
+    "error": 0
+  },
+  "coverage": {
+    "production_executed_bodies": 17,
+    "production_executed_artifacts": 14,
+    "production_evaluated_cells": 412
+  },
+  "comparison_rule": "Never pool dataset, actual body_profile, task, speed, horizon, model or source condition. AGILE G1 is a separate deployment profile.",
+  "datasets": [
+    {
+      "id": "matched_flat",
+      "role": "production",
+      "records": 695,
+      "states": {
+        "completed": 525,
+        "adapter_invalid": 170
+      },
+      "manifest": "outputs/matrix_terrain_20260926/matched_flat/manifest.json",
+      "manifest_sha256": "407041c51091fdc13b863810d75167017d9937575adae1aa061a9ff73c0c4583",
+      "source_snapshot": "outputs/matrix_terrain_20260926/matched_flat/source_snapshot.zip",
+      "source_snapshot_sha256": "ddf95c8c37e4dfdff15ff3298fd42e0961757feb27fe4059c789976558233215",
+      "preflight": "outputs/matrix_terrain_20260926/matched_flat/preflight.json",
+      "preflight_sha256": "11e8ba5118eaad0426ea8c7bee93f4fcd5947b8ab9afcb847a65126249d610b3",
+      "preflight_bytes_verified": true,
+      "duration_s": 12.0,
+      "command_froude": 0.2,
+      "requested_body_profile": "playground",
+      "actual_body_profiles": [
+        "catalog",
+        "playground"
+      ],
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "tasks": [
+        "flat"
+      ],
+      "source_sha256": {
+        "openmotion/__main__.py": "26fe43b58586cb13b99e07277f3483c772799ef449de3fcdc8ff09a85e296663",
+        "openmotion/experiments.py": "14313b6e08ac0279fb8e78d1a7f1a193be68de3dfef1bf863e2e9581ec2a6c6c",
+        "openmotion/__init__.py": "79b567e92c599eac0b87eb494f444a86dc50c9a1dac92c0e29b3b86688707c28",
+        "openmotion/cli.py": "825c5d9186c628f3a412ce711a86543fdb0a8026ccbe1501ddc2c3f6055ff112",
+        "openmotion/runtime.py": "3382f0fc59bd6043b1f77ec11aebee4c3ff1596fb20c2fb260cf96d224d2a645",
+        "openmotion/sim/robot_env.py": "1dc1fe6750676fbbb2b5ee73341290a9db6158ce2e56016eaa52d9699453de22",
+        "openmotion/sim/terrain_contacts.py": "c26b86e3cb394540653303c8f5dc96bcd784acfe6e845fe78982d5f7109f5b0f",
+        "openmotion/sim/__init__.py": "cd90c2e2bfa65ec89e3a6b5e8d2a87db5f451cedd24cfee1e3983b1800b54856",
+        "openmotion/control/kinematic_qp.py": "4feaafb308bb411549366d0203657122531b7332a69de35985e4a087221f711b",
+        "openmotion/control/optimizers.py": "b27675741aed17fae9bf76a9ebd6762250f0fc40e06cdb795d35f930d52a164c",
+        "openmotion/control/__init__.py": "72258276fe07a7c4433bc6b88549699dcc68e4a61f9cebb7d6437a197ec2c150",
+        "openmotion/bench/tune.py": "c54b94e62852a054cce570c9878b794e7a5d2ea4cae461a11de3e32f2dc7a3c1",
+        "openmotion/bench/walk_matrix.py": "2e84e82132c6451fb760f112e0a16dc2d8dccf5438f456c1d7d172f60d7cf896",
+        "openmotion/bench/terrain_matrix.py": "481a3142f9f1d1e425bf02b3078092f62940460b6d6831359ada659427a5465b",
+        "openmotion/bench/__init__.py": "69248d32d350b607542783a99b57495d2d0bda4f0ac3eb4550f038b7d5c1cec9",
+        "openmotion/robots/registry.py": "8c370b8c4cf74911b643bdfeb99850f32308f6da8593f63a474734cdeefd06d8",
+        "openmotion/robots/stand_pose.py": "ecfe679ed7cda950c18997668d099363a59cb9845d4f286dbfbe1b380eccd2d4",
+        "openmotion/robots/__init__.py": "ed2f346afc3e27db45a8bf85ae6506b1e8d5ea620641a3b449a6b86c8f774f3d",
+        "openmotion/robots/profile.py": "24bd756725872dfa57ca314b74dd835483ed04cdbb77a04e1fbb989d1304ba23",
+        "openmotion/policies/playground.py": "b87df4dd6fc20b3bf7ee4fc45260802ebd77539a2cc3b0244c7be269d9dd498b",
+        "openmotion/policies/__init__.py": "4e006a86a98de80b0579203148db0b0975936f2371257c45abb89e4e5575588a",
+        "openmotion/policies/agile.py": "e958fbfa8f24794a380b9c25d320f060973521a1d0c9bb0fd0162c368a26b211",
+        "openmotion/policies/onnx.py": "872d63d0e410d15fc842f8ad26920fa3516db67803f6973abe0c41144693f955",
+        "openmotion/core/qp.py": "ae287d60875b4a87cf72783e5ab2c659025a7699a1c6a0dff92f289614969939",
+        "openmotion/catalog/__init__.py": "b50cdde333c81ebf6436470b2652817f684e9298962f4bd4a80c855e0ab14e33",
+        "openmotion/control/gen2_opt/convex_mpc.py": "9e754d8fd3c682da9d49604bb76c403e9e24e62504744a55edb4d950c1b763cc",
+        "openmotion/control/gen2_opt/srbd.py": "aee2bfaa5e3aed0ab89d7f27761a9aa0d3f70035c8635481a2830f475f579cf3",
+        "openmotion/control/gen2_opt/wbc.py": "5f3ef19abf43d53b233c2f052f1d12d096703ae3f5e0d3d6f02eae9fec038c30",
+        "openmotion/control/gen2_opt/__init__.py": "28f76fb6540a1337d0f06fd5e4075fc9530513b6798bed9aed157e717d436cfc",
+        "openmotion/control/gen1_classic/cart_table.py": "85e183c5c80e6f0d8efd30d0c38ec3789e29cd54e135ad9176a591ec0cfc70c6",
+        "openmotion/control/gen1_classic/lipm.py": "9e990849cd840417f1f39073371e7032a3dbab92cf3c24ed2cd41bfda3547d61",
+        "openmotion/control/gen1_classic/zmp_preview.py": "3d37d0fb3cd7a1e27fe49d8774fc69680e5ad311a6b08f064738c10e5c9766c1",
+        "openmotion/control/gen1_classic/dcm.py": "ff55a9aa22f73e7e995034e9ee95061616f6279e4116c816d6d8c2be1b7be457",
+        "openmotion/control/gen1_classic/__init__.py": "e473711ee957184ad1db194f2568d6bfe4029600a7919d3f14db4df22a7fe854",
+        "openmotion/control/gen3_rl/__init__.py": "ce55540b7e4a68ff97f67baeb763a8c77a058c00543e85f03845af1c02745707",
+        "openmotion/control/gen4_retarget/__init__.py": "70b9fb970239892471ba3a031e0ca754ed51579e7e36fa4998d26e8eb4873981",
+        "openmotion/control/walkers/base.py": "5e0e965ad3525b62c6edfddf31bcebfc2ec6a1a904f7d60ebb8d77af37c99a03",
+        "openmotion/control/walkers/gait.py": "95bcf0cfae420e2f119afcc133336ffed4d4202cd8dfb9b4c3bfc53198ff51a3",
+        "openmotion/control/walkers/body_adapters.py": "5075deb1a59c31808282339b41e301f2c4b75a44fe3ce59fe53cd06bb9b5bc2c",
+        "openmotion/control/walkers/__init__.py": "1eee778115abde0c2e4680c2b00989ddb2dbbda3012faa9fc2f21be6bfa64968"
+      }
+    },
+    {
+      "id": "matched_terrain",
+      "role": "production",
+      "records": 1290,
+      "states": {
+        "completed": 1290
+      },
+      "manifest": "outputs/matrix_terrain_20260926/matched_terrain/manifest.json",
+      "manifest_sha256": "a11de949f262d576cde971e3c2f7fca4ca510815543e223a12c97e288612df75",
+      "source_snapshot": "outputs/matrix_terrain_20260926/matched_terrain/source_snapshot.zip",
+      "source_snapshot_sha256": "ddf95c8c37e4dfdff15ff3298fd42e0961757feb27fe4059c789976558233215",
+      "preflight": "outputs/matrix_terrain_20260926/matched_terrain/preflight.json",
+      "preflight_sha256": "11e8ba5118eaad0426ea8c7bee93f4fcd5947b8ab9afcb847a65126249d610b3",
+      "preflight_bytes_verified": true,
+      "duration_s": 12.0,
+      "command_froude": 0.2,
+      "requested_body_profile": "playground",
+      "actual_body_profiles": [
+        "catalog",
+        "playground"
+      ],
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "tasks": [
+        "ramp",
+        "steps",
+        "rough",
+        "obstacles",
+        "slippery",
+        "push"
+      ],
+      "source_sha256": {
+        "openmotion/__main__.py": "26fe43b58586cb13b99e07277f3483c772799ef449de3fcdc8ff09a85e296663",
+        "openmotion/experiments.py": "14313b6e08ac0279fb8e78d1a7f1a193be68de3dfef1bf863e2e9581ec2a6c6c",
+        "openmotion/__init__.py": "79b567e92c599eac0b87eb494f444a86dc50c9a1dac92c0e29b3b86688707c28",
+        "openmotion/cli.py": "825c5d9186c628f3a412ce711a86543fdb0a8026ccbe1501ddc2c3f6055ff112",
+        "openmotion/runtime.py": "3382f0fc59bd6043b1f77ec11aebee4c3ff1596fb20c2fb260cf96d224d2a645",
+        "openmotion/sim/robot_env.py": "1dc1fe6750676fbbb2b5ee73341290a9db6158ce2e56016eaa52d9699453de22",
+        "openmotion/sim/terrain_contacts.py": "c26b86e3cb394540653303c8f5dc96bcd784acfe6e845fe78982d5f7109f5b0f",
+        "openmotion/sim/__init__.py": "cd90c2e2bfa65ec89e3a6b5e8d2a87db5f451cedd24cfee1e3983b1800b54856",
+        "openmotion/control/kinematic_qp.py": "4feaafb308bb411549366d0203657122531b7332a69de35985e4a087221f711b",
+        "openmotion/control/optimizers.py": "b27675741aed17fae9bf76a9ebd6762250f0fc40e06cdb795d35f930d52a164c",
+        "openmotion/control/__init__.py": "72258276fe07a7c4433bc6b88549699dcc68e4a61f9cebb7d6437a197ec2c150",
+        "openmotion/bench/tune.py": "c54b94e62852a054cce570c9878b794e7a5d2ea4cae461a11de3e32f2dc7a3c1",
+        "openmotion/bench/walk_matrix.py": "2e84e82132c6451fb760f112e0a16dc2d8dccf5438f456c1d7d172f60d7cf896",
+        "openmotion/bench/terrain_matrix.py": "481a3142f9f1d1e425bf02b3078092f62940460b6d6831359ada659427a5465b",
+        "openmotion/bench/__init__.py": "69248d32d350b607542783a99b57495d2d0bda4f0ac3eb4550f038b7d5c1cec9",
+        "openmotion/robots/registry.py": "8c370b8c4cf74911b643bdfeb99850f32308f6da8593f63a474734cdeefd06d8",
+        "openmotion/robots/stand_pose.py": "ecfe679ed7cda950c18997668d099363a59cb9845d4f286dbfbe1b380eccd2d4",
+        "openmotion/robots/__init__.py": "ed2f346afc3e27db45a8bf85ae6506b1e8d5ea620641a3b449a6b86c8f774f3d",
+        "openmotion/robots/profile.py": "24bd756725872dfa57ca314b74dd835483ed04cdbb77a04e1fbb989d1304ba23",
+        "openmotion/policies/playground.py": "b87df4dd6fc20b3bf7ee4fc45260802ebd77539a2cc3b0244c7be269d9dd498b",
+        "openmotion/policies/__init__.py": "4e006a86a98de80b0579203148db0b0975936f2371257c45abb89e4e5575588a",
+        "openmotion/policies/agile.py": "e958fbfa8f24794a380b9c25d320f060973521a1d0c9bb0fd0162c368a26b211",
+        "openmotion/policies/onnx.py": "872d63d0e410d15fc842f8ad26920fa3516db67803f6973abe0c41144693f955",
+        "openmotion/core/qp.py": "ae287d60875b4a87cf72783e5ab2c659025a7699a1c6a0dff92f289614969939",
+        "openmotion/catalog/__init__.py": "b50cdde333c81ebf6436470b2652817f684e9298962f4bd4a80c855e0ab14e33",
+        "openmotion/control/gen2_opt/convex_mpc.py": "9e754d8fd3c682da9d49604bb76c403e9e24e62504744a55edb4d950c1b763cc",
+        "openmotion/control/gen2_opt/srbd.py": "aee2bfaa5e3aed0ab89d7f27761a9aa0d3f70035c8635481a2830f475f579cf3",
+        "openmotion/control/gen2_opt/wbc.py": "5f3ef19abf43d53b233c2f052f1d12d096703ae3f5e0d3d6f02eae9fec038c30",
+        "openmotion/control/gen2_opt/__init__.py": "28f76fb6540a1337d0f06fd5e4075fc9530513b6798bed9aed157e717d436cfc",
+        "openmotion/control/gen1_classic/cart_table.py": "85e183c5c80e6f0d8efd30d0c38ec3789e29cd54e135ad9176a591ec0cfc70c6",
+        "openmotion/control/gen1_classic/lipm.py": "9e990849cd840417f1f39073371e7032a3dbab92cf3c24ed2cd41bfda3547d61",
+        "openmotion/control/gen1_classic/zmp_preview.py": "3d37d0fb3cd7a1e27fe49d8774fc69680e5ad311a6b08f064738c10e5c9766c1",
+        "openmotion/control/gen1_classic/dcm.py": "ff55a9aa22f73e7e995034e9ee95061616f6279e4116c816d6d8c2be1b7be457",
+        "openmotion/control/gen1_classic/__init__.py": "e473711ee957184ad1db194f2568d6bfe4029600a7919d3f14db4df22a7fe854",
+        "openmotion/control/gen3_rl/__init__.py": "ce55540b7e4a68ff97f67baeb763a8c77a058c00543e85f03845af1c02745707",
+        "openmotion/control/gen4_retarget/__init__.py": "70b9fb970239892471ba3a031e0ca754ed51579e7e36fa4998d26e8eb4873981",
+        "openmotion/control/walkers/base.py": "5e0e965ad3525b62c6edfddf31bcebfc2ec6a1a904f7d60ebb8d77af37c99a03",
+        "openmotion/control/walkers/gait.py": "95bcf0cfae420e2f119afcc133336ffed4d4202cd8dfb9b4c3bfc53198ff51a3",
+        "openmotion/control/walkers/body_adapters.py": "5075deb1a59c31808282339b41e301f2c4b75a44fe3ce59fe53cd06bb9b5bc2c",
+        "openmotion/control/walkers/__init__.py": "1eee778115abde0c2e4680c2b00989ddb2dbbda3012faa9fc2f21be6bfa64968"
+      }
+    },
+    {
+      "id": "agile_terrain",
+      "role": "production",
+      "records": 245,
+      "states": {
+        "completed": 245
+      },
+      "manifest": "outputs/matrix_terrain_20260926/agile_terrain/manifest.json",
+      "manifest_sha256": "15ef941ccdfedff32dac9a61b46ee5ea84d1220b8143c063e545e3ae3956d2b5",
+      "source_snapshot": "outputs/matrix_terrain_20260926/agile_terrain/source_snapshot.zip",
+      "source_snapshot_sha256": "ddf95c8c37e4dfdff15ff3298fd42e0961757feb27fe4059c789976558233215",
+      "preflight": "outputs/matrix_terrain_20260926/agile_terrain/preflight.json",
+      "preflight_sha256": "57e2c814a8dbab3d61c8f33be74b2c5406eb1fafd5417b268ce664d0189d822c",
+      "preflight_bytes_verified": true,
+      "duration_s": 12.0,
+      "command_froude": 0.2,
+      "requested_body_profile": "agile",
+      "actual_body_profiles": [
+        "agile"
+      ],
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "tasks": [
+        "flat",
+        "ramp",
+        "steps",
+        "rough",
+        "obstacles",
+        "slippery",
+        "push"
+      ],
+      "source_sha256": {
+        "openmotion/__main__.py": "26fe43b58586cb13b99e07277f3483c772799ef449de3fcdc8ff09a85e296663",
+        "openmotion/experiments.py": "14313b6e08ac0279fb8e78d1a7f1a193be68de3dfef1bf863e2e9581ec2a6c6c",
+        "openmotion/__init__.py": "79b567e92c599eac0b87eb494f444a86dc50c9a1dac92c0e29b3b86688707c28",
+        "openmotion/cli.py": "825c5d9186c628f3a412ce711a86543fdb0a8026ccbe1501ddc2c3f6055ff112",
+        "openmotion/runtime.py": "3382f0fc59bd6043b1f77ec11aebee4c3ff1596fb20c2fb260cf96d224d2a645",
+        "openmotion/sim/robot_env.py": "1dc1fe6750676fbbb2b5ee73341290a9db6158ce2e56016eaa52d9699453de22",
+        "openmotion/sim/terrain_contacts.py": "c26b86e3cb394540653303c8f5dc96bcd784acfe6e845fe78982d5f7109f5b0f",
+        "openmotion/sim/__init__.py": "cd90c2e2bfa65ec89e3a6b5e8d2a87db5f451cedd24cfee1e3983b1800b54856",
+        "openmotion/control/kinematic_qp.py": "4feaafb308bb411549366d0203657122531b7332a69de35985e4a087221f711b",
+        "openmotion/control/optimizers.py": "b27675741aed17fae9bf76a9ebd6762250f0fc40e06cdb795d35f930d52a164c",
+        "openmotion/control/__init__.py": "72258276fe07a7c4433bc6b88549699dcc68e4a61f9cebb7d6437a197ec2c150",
+        "openmotion/bench/tune.py": "c54b94e62852a054cce570c9878b794e7a5d2ea4cae461a11de3e32f2dc7a3c1",
+        "openmotion/bench/walk_matrix.py": "2e84e82132c6451fb760f112e0a16dc2d8dccf5438f456c1d7d172f60d7cf896",
+        "openmotion/bench/terrain_matrix.py": "481a3142f9f1d1e425bf02b3078092f62940460b6d6831359ada659427a5465b",
+        "openmotion/bench/__init__.py": "69248d32d350b607542783a99b57495d2d0bda4f0ac3eb4550f038b7d5c1cec9",
+        "openmotion/robots/registry.py": "8c370b8c4cf74911b643bdfeb99850f32308f6da8593f63a474734cdeefd06d8",
+        "openmotion/robots/stand_pose.py": "ecfe679ed7cda950c18997668d099363a59cb9845d4f286dbfbe1b380eccd2d4",
+        "openmotion/robots/__init__.py": "ed2f346afc3e27db45a8bf85ae6506b1e8d5ea620641a3b449a6b86c8f774f3d",
+        "openmotion/robots/profile.py": "24bd756725872dfa57ca314b74dd835483ed04cdbb77a04e1fbb989d1304ba23",
+        "openmotion/policies/playground.py": "b87df4dd6fc20b3bf7ee4fc45260802ebd77539a2cc3b0244c7be269d9dd498b",
+        "openmotion/policies/__init__.py": "4e006a86a98de80b0579203148db0b0975936f2371257c45abb89e4e5575588a",
+        "openmotion/policies/agile.py": "e958fbfa8f24794a380b9c25d320f060973521a1d0c9bb0fd0162c368a26b211",
+        "openmotion/policies/onnx.py": "872d63d0e410d15fc842f8ad26920fa3516db67803f6973abe0c41144693f955",
+        "openmotion/core/qp.py": "ae287d60875b4a87cf72783e5ab2c659025a7699a1c6a0dff92f289614969939",
+        "openmotion/catalog/__init__.py": "b50cdde333c81ebf6436470b2652817f684e9298962f4bd4a80c855e0ab14e33",
+        "openmotion/control/gen2_opt/convex_mpc.py": "9e754d8fd3c682da9d49604bb76c403e9e24e62504744a55edb4d950c1b763cc",
+        "openmotion/control/gen2_opt/srbd.py": "aee2bfaa5e3aed0ab89d7f27761a9aa0d3f70035c8635481a2830f475f579cf3",
+        "openmotion/control/gen2_opt/wbc.py": "5f3ef19abf43d53b233c2f052f1d12d096703ae3f5e0d3d6f02eae9fec038c30",
+        "openmotion/control/gen2_opt/__init__.py": "28f76fb6540a1337d0f06fd5e4075fc9530513b6798bed9aed157e717d436cfc",
+        "openmotion/control/gen1_classic/cart_table.py": "85e183c5c80e6f0d8efd30d0c38ec3789e29cd54e135ad9176a591ec0cfc70c6",
+        "openmotion/control/gen1_classic/lipm.py": "9e990849cd840417f1f39073371e7032a3dbab92cf3c24ed2cd41bfda3547d61",
+        "openmotion/control/gen1_classic/zmp_preview.py": "3d37d0fb3cd7a1e27fe49d8774fc69680e5ad311a6b08f064738c10e5c9766c1",
+        "openmotion/control/gen1_classic/dcm.py": "ff55a9aa22f73e7e995034e9ee95061616f6279e4116c816d6d8c2be1b7be457",
+        "openmotion/control/gen1_classic/__init__.py": "e473711ee957184ad1db194f2568d6bfe4029600a7919d3f14db4df22a7fe854",
+        "openmotion/control/gen3_rl/__init__.py": "ce55540b7e4a68ff97f67baeb763a8c77a058c00543e85f03845af1c02745707",
+        "openmotion/control/gen4_retarget/__init__.py": "70b9fb970239892471ba3a031e0ca754ed51579e7e36fa4998d26e8eb4873981",
+        "openmotion/control/walkers/base.py": "5e0e965ad3525b62c6edfddf31bcebfc2ec6a1a904f7d60ebb8d77af37c99a03",
+        "openmotion/control/walkers/gait.py": "95bcf0cfae420e2f119afcc133336ffed4d4202cd8dfb9b4c3bfc53198ff51a3",
+        "openmotion/control/walkers/body_adapters.py": "5075deb1a59c31808282339b41e301f2c4b75a44fe3ce59fe53cd06bb9b5bc2c",
+        "openmotion/control/walkers/__init__.py": "1eee778115abde0c2e4680c2b00989ddb2dbbda3012faa9fc2f21be6bfa64968"
+      }
+    }
+  ],
+  "robot_evidence": [
+    {
+      "robot_id": "microduck",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 280,
+        "completed": 280,
+        "completed_success": 3,
+        "completed_failure": 277,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "microduck",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 40,
+            "completed": 40,
+            "completed_success": 2,
+            "completed_failure": 38,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        },
+        {
+          "dataset": "matched_terrain",
+          "robot": "microduck",
+          "body_profile": "catalog",
+          "tasks": [
+            "obstacles",
+            "push",
+            "ramp",
+            "rough",
+            "slippery",
+            "steps"
+          ],
+          "counts": {
+            "records": 240,
+            "completed": 240,
+            "completed_success": 1,
+            "completed_failure": 239,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_terrain/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "booster_t1",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 245,
+        "completed": 245,
+        "completed_success": 0,
+        "completed_failure": 245,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "booster_t1",
+          "body_profile": "playground",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 35,
+            "completed": 35,
+            "completed_success": 0,
+            "completed_failure": 35,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        },
+        {
+          "dataset": "matched_terrain",
+          "robot": "booster_t1",
+          "body_profile": "playground",
+          "tasks": [
+            "obstacles",
+            "push",
+            "ramp",
+            "rough",
+            "slippery",
+            "steps"
+          ],
+          "counts": {
+            "records": 210,
+            "completed": 210,
+            "completed_success": 0,
+            "completed_failure": 210,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_terrain/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "fourier_n1",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "fourier_n1",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "pnd_adam_lite",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "pnd_adam_lite",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "robotis_op3",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "robotis_op3",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "toddlerbot_2xc",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 25,
+        "completed_success": 0,
+        "completed_failure": 25,
+        "adapter_invalid": 5,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "toddlerbot_2xc",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 25,
+            "completed_success": 0,
+            "completed_failure": 25,
+            "adapter_invalid": 5,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "unitree_g1",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 490,
+        "completed": 490,
+        "completed_success": 24,
+        "completed_failure": 466,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "agile_terrain",
+          "robot": "unitree_g1",
+          "body_profile": "agile",
+          "tasks": [
+            "flat",
+            "obstacles",
+            "push",
+            "ramp",
+            "rough",
+            "slippery",
+            "steps"
+          ],
+          "counts": {
+            "records": 245,
+            "completed": 245,
+            "completed_success": 17,
+            "completed_failure": 228,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/agile_terrain/runs/*.json"
+        },
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_g1",
+          "body_profile": "playground",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 35,
+            "completed": 35,
+            "completed_success": 5,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        },
+        {
+          "dataset": "matched_terrain",
+          "robot": "unitree_g1",
+          "body_profile": "playground",
+          "tasks": [
+            "obstacles",
+            "push",
+            "ramp",
+            "rough",
+            "slippery",
+            "steps"
+          ],
+          "counts": {
+            "records": 210,
+            "completed": 210,
+            "completed_success": 2,
+            "completed_failure": 208,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_terrain/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "unitree_h1",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_h1",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "unitree_h1_2",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_h1_2",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "unitree_h2",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_h2",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 0,
+            "completed_success": 0,
+            "completed_failure": 0,
+            "adapter_invalid": 30,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "unitree_r1",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_r1",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 0,
+            "completed_success": 0,
+            "completed_failure": 0,
+            "adapter_invalid": 30,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "agibot_x1",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "agibot_x1",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "openloong_xbot_l",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "openloong_xbot_l",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 0,
+            "completed_success": 0,
+            "completed_failure": 0,
+            "adapter_invalid": 30,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "agility_digit",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "agility_digit",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 0,
+            "completed_success": 0,
+            "completed_failure": 0,
+            "adapter_invalid": 30,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "apptronik_apollo",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 245,
+        "completed": 245,
+        "completed_success": 16,
+        "completed_failure": 229,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "apptronik_apollo",
+          "body_profile": "playground",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 35,
+            "completed": 35,
+            "completed_success": 5,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        },
+        {
+          "dataset": "matched_terrain",
+          "robot": "apptronik_apollo",
+          "body_profile": "playground",
+          "tasks": [
+            "obstacles",
+            "push",
+            "ramp",
+            "rough",
+            "slippery",
+            "steps"
+          ],
+          "counts": {
+            "records": 210,
+            "completed": 210,
+            "completed_success": 11,
+            "completed_failure": 199,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_terrain/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "agility_cassie",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 15,
+        "completed_success": 0,
+        "completed_failure": 15,
+        "adapter_invalid": 15,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "agility_cassie",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 15,
+            "completed_success": 0,
+            "completed_failure": 15,
+            "adapter_invalid": 15,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "berkeley_humanoid",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 245,
+        "completed": 245,
+        "completed_success": 10,
+        "completed_failure": 235,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "berkeley_humanoid",
+          "body_profile": "playground",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 35,
+            "completed": 35,
+            "completed_success": 0,
+            "completed_failure": 35,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        },
+        {
+          "dataset": "matched_terrain",
+          "robot": "berkeley_humanoid",
+          "body_profile": "playground",
+          "tasks": [
+            "obstacles",
+            "push",
+            "ramp",
+            "rough",
+            "slippery",
+            "steps"
+          ],
+          "counts": {
+            "records": 210,
+            "completed": 210,
+            "completed_success": 10,
+            "completed_failure": 200,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_terrain/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "pal_talos",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "pal_talos",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "westwood_bruce",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "iit_ergocub",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "aldebaran_nao",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "boston_atlas",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "unitree_a1",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_a1",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "unitree_go1",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 245,
+        "completed": 245,
+        "completed_success": 7,
+        "completed_failure": 238,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_go1",
+          "body_profile": "playground",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 35,
+            "completed": 35,
+            "completed_success": 0,
+            "completed_failure": 35,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        },
+        {
+          "dataset": "matched_terrain",
+          "robot": "unitree_go1",
+          "body_profile": "playground",
+          "tasks": [
+            "obstacles",
+            "push",
+            "ramp",
+            "rough",
+            "slippery",
+            "steps"
+          ],
+          "counts": {
+            "records": 210,
+            "completed": 210,
+            "completed_success": 7,
+            "completed_failure": 203,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_terrain/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "unitree_go2",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 30,
+        "completed_success": 0,
+        "completed_failure": 30,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_go2",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 30,
+            "completed_success": 0,
+            "completed_failure": 30,
+            "adapter_invalid": 0,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "unitree_as2",
+      "status": "recorded_in_current_matrix",
+      "counts": {
+        "records": 30,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": [
+        {
+          "dataset": "matched_flat",
+          "robot": "unitree_as2",
+          "body_profile": "catalog",
+          "tasks": [
+            "flat"
+          ],
+          "counts": {
+            "records": 30,
+            "completed": 0,
+            "completed_success": 0,
+            "completed_failure": 0,
+            "adapter_invalid": 30,
+            "not_checked": 0,
+            "error": 0
+          },
+          "command_froude": 0.2,
+          "duration_s": 12.0,
+          "record_source": "outputs/matrix_terrain_20260926/matched_flat/runs/*.json"
+        }
+      ]
+    },
+    {
+      "robot_id": "boston_spot",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "wabot_1",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "honda_p2",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "asimo",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "hrp_2",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "hrp_4c",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "hrp_4",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    },
+    {
+      "robot_id": "drc_hubo",
+      "status": "no_current_matrix_record",
+      "counts": {
+        "records": 0,
+        "completed": 0,
+        "completed_success": 0,
+        "completed_failure": 0,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      },
+      "experiment_profiles": []
+    }
+  ]
+}

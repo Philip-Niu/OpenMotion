@@ -1,0 +1,205 @@
+{
+  "schema": "openmotion.common_task_contract.v3",
+  "scorer_id": "openmotion.common_task_score.v3",
+  "status": "explicit_opt_in_source_only_not_a_backend_qualification",
+  "source_protocol_id": "figure1_final_v2",
+  "source_protocol_sha256": "0f75d677a94c634b82c6b806597c94370508c8ff3931c2e3fe7e2e9bc01825ab",
+  "horizon_s": 20.0,
+  "tasks": {
+    "flat_tracking": {
+      "terrain": "flat",
+      "goal_H": 2.0,
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "flat_min_speed_fraction": 0.5,
+        "flat_relative_rmse": 0.35,
+        "horizon_required": true,
+        "flat_rmse_normalized": 0.042
+      },
+      "description": "Walk forward at the frozen command for the full horizon; stationary survival fails."
+    },
+    "slope_traversal": {
+      "terrain": "ramp",
+      "goal_H": 5.0,
+      "ramp_degrees": 8.0,
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "horizon_required": true
+      },
+      "description": "Traverse the 8-degree ramp beyond 5 body heights without falling or leaving the corridor."
+    },
+    "step_traversal": {
+      "terrain": "steps",
+      "goal_H": 3.3,
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "horizon_required": true
+      },
+      "description": "Cross the four-step profile and finish beyond 3.3 body heights."
+    },
+    "rough_traversal": {
+      "terrain": "rough",
+      "goal_H": 4.7,
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "horizon_required": true
+      },
+      "description": "Traverse seeded rough tiles and finish beyond 4.7 body heights."
+    },
+    "stop_go": {
+      "terrain": "flat",
+      "goal_H": 2.0,
+      "schedule_s": [
+        [
+          0.0,
+          5.0,
+          1.0
+        ],
+        [
+          5.0,
+          9.0,
+          0.0
+        ],
+        [
+          9.0,
+          20.0,
+          1.0
+        ]
+      ],
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "stop_speed_fraction": 0.15,
+        "restart_forward_H": 1.5,
+        "stop_go_final_speed_fraction": 0.5,
+        "command_delivery_verified": true,
+        "horizon_required": true
+      },
+      "description": "Command 1.0/0.0/1.0 schedule; pass requires verified command delivery, stopping, restarting and finishing."
+    },
+    "push_recovery": {
+      "terrain": "flat",
+      "goal_H": 2.0,
+      "pushes_s": [
+        [
+          4.0,
+          0.12,
+          1,
+          0.15
+        ],
+        [
+          8.0,
+          0.12,
+          1,
+          -0.15
+        ],
+        [
+          12.0,
+          0.12,
+          1,
+          0.15
+        ]
+      ],
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "push_max_tilt_rad": 0.8,
+        "push_lateral_H": 1.0,
+        "push_final_speed_fraction": 0.5,
+        "command_delivery_verified": true,
+        "horizon_required": true
+      },
+      "description": "Three lateral impulses at 4/8/12 s with alternating sign; pass requires recovery and resumed tracking."
+    }
+  },
+  "command_contract": {
+    "unit": "m/s,m/s,rad/s",
+    "frame": "initial_heading",
+    "time": "same absolute simulator clock as time_s",
+    "requested_semantics": "authoritative physical task request, zero-order held at event timestamps",
+    "applied_semantics": "physical command before controller filtering, linked to a requested event",
+    "consumed_semantics": "logged controller input or causal filter output, linked to an applied event; numerical equality is not required",
+    "evidence_limit": "Recorded event lineage checks cannot independently prove a trusted controller implementation is causal."
+  },
+  "historical_evaluators": {
+    "openmotion.trace_task_eval.v1": {
+      "flat_relative_rmse": 0.45
+    },
+    "openmotion.trace_evaluator.v2": {
+      "flat_relative_rmse": 0.35
+    }
+  },
+  "migration": "Historical evaluator defaults and result files remain unchanged. Opt-in v3 computes separately labelled measurement gates and a distinct contract hash. Actual task_success remains null until a qualified native task-evidence validator is implemented and verifies the task conditions.",
+  "candidate_matrix": {
+    "family_common_bodies": [
+      "unitree_g1",
+      "booster_t1"
+    ],
+    "family_requirements": {
+      "template_feedback": {
+        "min_algorithms": 2,
+        "min_common_bodies": 2
+      },
+      "model_optimization": {
+        "min_algorithms": 2,
+        "min_common_bodies": 2
+      },
+      "reward_driven_rl": {
+        "min_algorithms": 2,
+        "min_common_bodies": 2
+      }
+    },
+    "body_requirements": {
+      "min_qualified_candidates_per_body": 2
+    },
+    "body_ids": [
+      "microduck",
+      "toddlerbot_2xc",
+      "berkeley_humanoid",
+      "unitree_g1",
+      "booster_t1",
+      "unitree_h1",
+      "fourier_n1",
+      "pnd_adam_lite",
+      "apptronik_apollo",
+      "agility_cassie"
+    ],
+    "morphology_groups": {
+      "compact_biped": [
+        "microduck",
+        "toddlerbot_2xc",
+        "berkeley_humanoid"
+      ],
+      "humanoid": [
+        "unitree_g1",
+        "booster_t1",
+        "unitree_h1",
+        "fourier_n1",
+        "pnd_adam_lite",
+        "apptronik_apollo"
+      ],
+      "closed_chain_biped": [
+        "agility_cassie"
+      ]
+    }
+  },
+  "normalization": {
+    "speed_scale": 0.12,
+    "gravity_m_s2": 9.81,
+    "command_mps": "speed_scale * sqrt(gravity_m_s2 * H)",
+    "H_definition": "Nominal named trunk world-z height from FK of the explicitly frozen pre-perturbation nominal qpos on the same compiled model; not episode initial root z.",
+    "H_evidence": "Recorder binds nominal_qpos, source identifier/hash, compiled-model SHA256 and nominal-qpos SHA256 before recorded steps. Model keyframe references are checked against all keyframe bytes. External nominal validation establishes supplied-state FK/integrity, not third-party source authenticity. Missing nominal evidence remains unqualified; episode initial state is validated independently."
+  },
+  "source_protocol_status": "development snapshot; this new scorer identity does not promote the old protocol to production",
+  "candidate_matrix_scope": "Retained ten-body reference matrix, not an algorithm-family eligibility filter. Additional algorithms are not excluded by the scorer.",
+  "result_semantics": {
+    "ok": "Measurement inputs/command lineage accepted and metrics computed; not native task qualification",
+    "measurement_gates_pass": "Frozen kinematic/command threshold result only",
+    "task_success": "Null until an implemented native task-evidence validator verifies actual execution, scene/path and contact evidence, plus applied wrench for push",
+    "evidence_validator_status": "not_implemented; labels, hashes or self-reported verification booleans do not qualify a task"
+  }
+}

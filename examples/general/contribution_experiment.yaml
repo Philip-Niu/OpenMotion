@@ -1,0 +1,28 @@
+# Schema-2 contribution example: external body + controller + task plugin.
+# The hold controller consumes the corridor command but deliberately does not
+# walk. This example proves wiring and provenance only and must not report
+# task success. A real corridor controller is required for that claim.
+schema_version: 2
+name: corridor_hold_contract_example
+plugins:
+  - examples/general/task_contribution/corridor_task.py
+  - examples/general/task_contribution/corridor_hold_controller.py
+robots:
+  - id: motor_hinge_body
+    body: examples/general/body_contribution/motor_pd_example.yaml
+controllers:
+  - id: corridor_hold
+tasks:
+  - id: corridor_traversal
+    parameters:
+      target_height_ratio: 2.0
+      corridor_half_width_ratio: 0.1
+      success_radius_ratio: 0.1
+simulation:
+  dt: 0.005
+  settle_time: 0.0
+evaluation:
+  duration_s: 0.05
+  seeds: [0]
+  joint_noise_std: 0.0
+  stop_on_fall: true

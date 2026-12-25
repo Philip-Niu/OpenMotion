@@ -1,0 +1,26 @@
+{
+  "contract": "openmotion.common_task_score.v3",
+  "selection_split": "val20 (81001-81020, n=20/task)",
+  "held_out_test_pool": "91001-91050",
+  "horizon_s": 20.0,
+  "speed_scale": 0.12,
+  "reset_noise_std_rad": 0.005,
+  "corridor_regulator": {
+    "K_YAW": 1.4,
+    "K_Y": 0.65,
+    "MAX_WZ": 0.6
+  },
+  "protocol_file": "openmotion/catalog/common_task_contract_v3.json",
+  "source_record_sha256": {
+    "m1_agile_cmdfix_addendum__SUMMARY.json": "558192289ebe69b19d915702bfe78e24ef9e216f833362be79f57b3eeb28c287",
+    "m1_independent_test50__SUMMARY.json": "9603c9128089181049c10fbccbb8971dd86f214b4d0b5c63d61cffb154f9b8f4",
+    "selection_manifest.json": "f918d423b06bcb3f07341fc59fd0f4245d7806b580e5de48c776f77fa39bd4a9"
+  },
+  "cells_sha256": "984d432010caee40765fe46fd7ff697565579603e97c47da2fdf025534b49e1b",
+  "source_selection": {
+    "original_trials": 4200,
+    "replaced_stop_go_trials": 50,
+    "additional_guided_trials": 300,
+    "scored_trials": 4500
+  }
+}

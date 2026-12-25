@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite OpenMotion when using this software or the accompanying benchmark summaries."
+title: "OpenMotion: Open Infrastructure for Building and Benchmarking Legged Controllers"
+type: software
+version: "0.4.11"
+authors:
+  - name: "Fortune AI Research Group"
+license: Apache-2.0
+keywords:
+  - legged robotics
+  - locomotion
+  - benchmarking
+  - MuJoCo

@@ -1,0 +1,33 @@
+{
+  "schema": "openmotion.eval_protocol.v1",
+  "id": "multigen_4layer_val20_v2",
+  "name": "OpenMotion Multi-Generation 4-Layer Evaluation Protocol",
+  "frozen_legacy_cohort_preserved": "Paper/data/OpenMotion_report_trials.zip (640 trials, untouched)",
+  "formal_test_pool_sealed": "77001-77050 (strictly unused; all development/validation splits disjoint)",
+  "validation_seeds": "81001-81020",
+  "layers": {
+    "L1_task_capability": {
+      "tasks": ["flat_tracking", "slope_8deg", "steps_4x6cm", "rough_tiles", "stop_go", "push_recovery"],
+      "horizon_s": 20.0,
+      "n_seeds_per_task": 20,
+      "modes": ["open_loop (omega_z = 0)", "universal_corridor_guided (k_yaw=1.4, k_lat=0.65, max=0.6 rad/s)"]
+    },
+    "L2_tracking_fidelity": {
+      "locomotion_metric": "planar_velocity_rmse_mps",
+      "motion_tracking_metrics": ["joint_position_rmse_rad", "root_xy_position_error_m"]
+    },
+    "L3_robustness": {
+      "graded_lateral_impulse_Ns": [0, 15, 30, 50],
+      "impulse_application": "dv_y = impulse_Ns / body_mass_kg across 3 independent seeds or 3 gait-phase replicates",
+      "physics_domain_shift": {
+        "floor_friction_mu": [0.35, 0.50, 0.80, 1.20, 1.60],
+        "trunk_mass_shift_pct": [-15, 0, 15, 30]
+      }
+    },
+    "L4_compute_and_energy": {
+      "control_latency_ms": "same-host single-thread CPU ONNX / SQP / QP median and p95 latency",
+      "mechanical_energy": "integral of sum_i |tau_i * qdot_i| dt",
+      "mechanical_cot": "E_mech / (m * g * d_path)"
+    }
+  }
+}

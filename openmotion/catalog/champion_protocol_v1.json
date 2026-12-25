@@ -1,0 +1,359 @@
+{
+  "schema": "openmotion.champion_protocol.v1",
+  "protocol_id": "champion_benchmark_v1_3",
+  "status": "frozen_v1_3",
+  "created_utc": "2026-11-26T04:50:00Z",
+  "purpose": "G4B matched fixed-deployment benchmark: three control families, two common bodies, six frozen tasks, validation selection and independent test scoring.",
+  "track": "fixed_deployment",
+  "command_scale_froude": 0.12,
+  "tasks": {
+    "flat_tracking": {
+      "terrain": "flat",
+      "duration_s": 20.0,
+      "goal_H": 2.0,
+      "difficulty": 1.0,
+      "description": "Track the frozen forward-speed command for the full horizon with posture and corridor gates.",
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "flat_rmse_normalized": 0.45,
+        "stop_speed_fraction": 0.15,
+        "restart_forward_H": 1.5,
+        "stop_go_final_speed_fraction": 0.5,
+        "push_max_tilt_rad": 0.8,
+        "push_lateral_H": 1.0,
+        "push_final_speed_fraction": 0.5
+      }
+    },
+    "slope_traversal": {
+      "terrain": "ramp",
+      "duration_s": 20.0,
+      "goal_H": 5.0,
+      "difficulty": 1.0,
+      "description": "Traverse the frozen 8-degree ramp beyond 5 body heights without falling or leaving the corridor.",
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "flat_rmse_normalized": 0.45,
+        "stop_speed_fraction": 0.15,
+        "restart_forward_H": 1.5,
+        "stop_go_final_speed_fraction": 0.5,
+        "push_max_tilt_rad": 0.8,
+        "push_lateral_H": 1.0,
+        "push_final_speed_fraction": 0.5
+      }
+    },
+    "step_traversal": {
+      "terrain": "steps",
+      "duration_s": 20.0,
+      "goal_H": 3.3,
+      "difficulty": 1.0,
+      "description": "Cross the frozen four-step profile and finish beyond 3.3 body heights.",
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "flat_rmse_normalized": 0.45,
+        "stop_speed_fraction": 0.15,
+        "restart_forward_H": 1.5,
+        "stop_go_final_speed_fraction": 0.5,
+        "push_max_tilt_rad": 0.8,
+        "push_lateral_H": 1.0,
+        "push_final_speed_fraction": 0.5
+      }
+    },
+    "rough_traversal": {
+      "terrain": "rough",
+      "duration_s": 20.0,
+      "goal_H": 4.7,
+      "difficulty": 1.0,
+      "description": "Traverse seeded rough tiles and finish beyond 4.7 body heights.",
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "flat_rmse_normalized": 0.45,
+        "stop_speed_fraction": 0.15,
+        "restart_forward_H": 1.5,
+        "stop_go_final_speed_fraction": 0.5,
+        "push_max_tilt_rad": 0.8,
+        "push_lateral_H": 1.0,
+        "push_final_speed_fraction": 0.5
+      }
+    },
+    "stop_go": {
+      "terrain": "flat",
+      "duration_s": 20.0,
+      "goal_H": 2.0,
+      "difficulty": 1.0,
+      "description": "Command schedule 1.0 (0-5 s), 0.0 (5-9 s), 1.0 (9-20 s); a whole-episode pass requires stopping, restarting and finishing without falling.",
+      "schedule_s": [
+        [
+          0.0,
+          5.0,
+          1.0
+        ],
+        [
+          5.0,
+          9.0,
+          0.0
+        ],
+        [
+          9.0,
+          20.0,
+          1.0
+        ]
+      ],
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "flat_rmse_normalized": 0.45,
+        "stop_speed_fraction": 0.15,
+        "restart_forward_H": 1.5,
+        "stop_go_final_speed_fraction": 0.5,
+        "push_max_tilt_rad": 0.8,
+        "push_lateral_H": 1.0,
+        "push_final_speed_fraction": 0.5
+      }
+    },
+    "push_recovery": {
+      "terrain": "flat",
+      "duration_s": 20.0,
+      "goal_H": 2.0,
+      "difficulty": 1.0,
+      "description": "Three lateral impulses at 4 s, 8 s and 12 s with alternating sign; pass requires recovery and resumed tracking.",
+      "pushes_s": [
+        [
+          4.0,
+          0.12,
+          1,
+          0.15
+        ],
+        [
+          8.0,
+          0.12,
+          1,
+          -0.15
+        ],
+        [
+          12.0,
+          0.12,
+          1,
+          0.15
+        ]
+      ],
+      "gates": {
+        "max_tilt_rad": 0.8,
+        "max_lateral_H": 1.0,
+        "flat_rmse_normalized": 0.45,
+        "stop_speed_fraction": 0.15,
+        "restart_forward_H": 1.5,
+        "stop_go_final_speed_fraction": 0.5,
+        "push_max_tilt_rad": 0.8,
+        "push_lateral_H": 1.0,
+        "push_final_speed_fraction": 0.5
+      }
+    }
+  },
+  "families": [
+    "template_feedback",
+    "model_optimization",
+    "reward_driven_rl"
+  ],
+  "family_common_bodies": [
+    "unitree_g1",
+    "microduck"
+  ],
+  "bodies": [
+    "unitree_g1",
+    "microduck",
+    "unitree_go1",
+    "booster_t1",
+    "unitree_h1",
+    "unitree_h1_2",
+    "fourier_n1",
+    "pnd_adam_lite",
+    "toddlerbot_2xc",
+    "unitree_a1",
+    "unitree_go2",
+    "apptronik_apollo",
+    "berkeley_humanoid"
+  ],
+  "body_target": 10,
+  "candidate_policy": "all methods that pass identity and interface preflight on each body; family representatives require at least two eligible algorithms on the common body set",
+  "seeds": {
+    "development": [
+      34001,
+      34002,
+      34003
+    ],
+    "validation": [
+      35001,
+      35002,
+      35003,
+      35004,
+      35005
+    ],
+    "test": [
+      36001,
+      36002,
+      36003,
+      36004,
+      36005,
+      36006,
+      36007,
+      36008,
+      36009,
+      36010,
+      36011,
+      36012,
+      36013,
+      36014,
+      36015,
+      36016,
+      36017,
+      36018,
+      36019,
+      36020
+    ]
+  },
+  "selection": {
+    "input_split": "validation",
+    "evaluation_split": "test",
+    "select_before_test": true,
+    "family_rule": "equal task weight within body, then equal body weight across the frozen common-body set; at least two eligible candidates to print best",
+    "body_rule": "equal task weight within body; single candidate labelled available representative",
+    "tie_rule": "report ties; deterministic canonical deployment id decides the plotted representative",
+    "test_seed_reserved": true
+  },
+  "normalization": {
+    "primary": "100 * task_success_rate",
+    "gravity": 9.81,
+    "length": "characteristic body length from the robot profile standing height H",
+    "time_scale": "sqrt(H/g)",
+    "velocity_scale": "sqrt(g*H)",
+    "impulse_scale": "m_total * sqrt(g*H)",
+    "sample_min_max": false,
+    "missing_value": null
+  },
+  "dev_iterations": [],
+  "frozen_utc": "2026-11-26T07:10:00Z",
+  "family_common_support_note": "Both G1 and MicroDuck now have two candidate slots in every family. The step/foot families use the same controller implementation on both bodies; reward-driven slots are declared body-specific official checkpoints (playground/agile on G1, velstand/alpha_walking on MicroDuck), which the protocol allows when body-specific weights are disclosed. Selection is at the slot level (equal tasks within body, equal bodies), and a chosen slot keeps its body-specific checkpoint on every test task. No test seed was used for this definition.",
+  "dev_evidence": {
+    "seeds": [
+      34001,
+      34002,
+      34003
+    ],
+    "episodes": 252,
+    "completed": 252,
+    "family_task_success": {
+      "template_feedback": {
+        "flat_tracking": "0/18",
+        "slope_traversal": "0/18",
+        "step_traversal": "0/18",
+        "rough_traversal": "0/18",
+        "stop_go": "0/18",
+        "push_recovery": "0/18"
+      },
+      "model_optimization": {
+        "flat_tracking": "0/12",
+        "slope_traversal": "0/12",
+        "step_traversal": "0/12",
+        "rough_traversal": "0/12",
+        "stop_go": "0/12",
+        "push_recovery": "0/12"
+      },
+      "reward_driven_rl": {
+        "flat_tracking": "6/12",
+        "slope_traversal": "3/12",
+        "step_traversal": "0/12",
+        "rough_traversal": "1/12",
+        "stop_go": "3/12",
+        "push_recovery": "3/12"
+      }
+    },
+    "notes": [
+      "Template and optimization controllers fall within 0.5-0.9 s on G1 and MicroDuck at Froude 0.12; zero completion is a measured outcome, not missing data.",
+      "Flat tracking gate flat_rmse_normalized=0.45 admits 6/12 RL validation-style episodes; terrain gates stay at the native progress thresholds.",
+      "No test seed was used before this freeze."
+    ],
+    "asset_probe": "probe: /tmp/body_probe, 21 candidate bodies, stand 2 s, seed 34001",
+    "asset_probe_v1_2": "/tmp/body_probe2: stand 2 s, seed 34001; apollo, berkeley and h1_2 completed; cassie missing model",
+    "slot_definition": "Slot mapping uses only published/local checkpoints that passed interface preflight; no validation or test outcome was used to form the slots. Validation scores then choose one slot per family."
+  },
+  "asset_preflight_notes": {
+    "date": "2026-11-26",
+    "excluded_bodies": {
+      "agility_cassie": "Menagerie model not present in the local 2026-9-1 asset snapshot after restore; recorded as missing, not zero"
+    },
+    "excluded_candidates": {
+      "unitree_go1": "playground go1_policy.onnx absent locally (g1/t1/apollo/bh policies only)"
+    },
+    "replacement_bodies": [
+      "pnd_adam_lite",
+      "toddlerbot_2xc",
+      "unitree_a1",
+      "unitree_go2"
+    ],
+    "basis": "stand-only asset resolution probe at development seed 34001; no task outcome used",
+    "included_after_restore": {
+      "apptronik_apollo": "Menagerie scene restored to platform assets; stand probe and playground apollo policy available",
+      "berkeley_humanoid": "Menagerie scene restored; playground bh policy available",
+      "unitree_h1_2": "unitree_rl_gym scene restored to platform external tree"
+    },
+    "candidate_availability": {
+      "apptronik_apollo": "template 3 + optimization 2 + playground 1",
+      "berkeley_humanoid": "template 3 + optimization 2 + playground 1",
+      "unitree_h1_2": "template 3 + optimization 2"
+    }
+  },
+  "family_slots": {
+    "template_feedback": [
+      {
+        "slot": 1,
+        "deployments": {
+          "unitree_g1": "unitree_g1__cpg",
+          "microduck": "microduck__cpg"
+        }
+      },
+      {
+        "slot": 2,
+        "deployments": {
+          "unitree_g1": "unitree_g1__raibert",
+          "microduck": "microduck__raibert"
+        }
+      }
+    ],
+    "model_optimization": [
+      {
+        "slot": 1,
+        "deployments": {
+          "unitree_g1": "unitree_g1__shooting_mpc",
+          "microduck": "microduck__shooting_mpc"
+        }
+      },
+      {
+        "slot": 2,
+        "deployments": {
+          "unitree_g1": "unitree_g1__kinematic_qp",
+          "microduck": "microduck__kinematic_qp"
+        }
+      }
+    ],
+    "reward_driven_rl": [
+      {
+        "slot": 1,
+        "deployments": {
+          "unitree_g1": "unitree_g1__playground",
+          "microduck": "microduck__velstand"
+        }
+      },
+      {
+        "slot": 2,
+        "deployments": {
+          "unitree_g1": "unitree_g1__agile",
+          "microduck": "microduck__alpha_walking"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "openmotion.community_challenge.v0.4",
+  "release": "v0.4-protocol-preview",
+  "tracks": [
+    {"id":"A","name":"capability_matrix","state":"benchmark","required_evidence":["manifest","runs","traces","terminal_reasons"]},
+    {"id":"B","name":"matched_controller","state":"benchmark","required_evidence":["same_body","same_task","same_seed_set","same_budget","privilege_profile"]},
+    {"id":"C","name":"transfer_adaptation","state":"benchmark","required_evidence":["adaptation_budget","calibration_log","body_or_domain_delta"]},
+    {"id":"D","name":"difficult_contact","state":"pending_verification","task_ladder":["L01","L02","L03","L04","L05","L06","L07","L08","L09","L10"]},
+    {"id":"E","name":"hardware_bridge","state":"pending_verification","required_evidence":["latency","actuation_limits","estimator","intervention_log"]}
+  ],
+  "generation_labels":["G0","G1","G2","G3","G4","G5"],
+  "canonical_state_enum":"openmotion/catalog/state_enums.json",
+  "release_gates":["schema_validated","geometry_audited","evaluator_replayed","all_requested_trials_accounted","hashes_linked"],
+  "current_boundary": {
+    "reference_body":"unitree_g1_mjlab",
+    "diagnostic_run":"g1_progressive_flat70_8000",
+    "evidence_state":"training_telemetry",
+    "benchmark_claim":false
+  }
+}

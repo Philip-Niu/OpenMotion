@@ -1,0 +1,298 @@
+{
+  "schema_version": 2,
+  "derived_utc": "2026-09-25T19:41:10.390872+00:00",
+  "provenance": "Derived from actual list_controllers() and three audited production manifests; metadata update only, no runtime change.",
+  "controllers": [
+    {
+      "key": "stand",
+      "description": "Nominal joint hold with shared ankle/hip balance feedback",
+      "implementation": "legacy_adapter",
+      "factory_registered": true,
+      "lazy_import": true,
+      "compatibility": "Standing reference; cannot receive locomotion success.",
+      "benchmark_method_keys": [
+        "stand"
+      ],
+      "current_evidence": "current_matrix_evidence.json",
+      "counts": {
+        "records": 325,
+        "completed": 300,
+        "completed_success": 0,
+        "completed_failure": 300,
+        "adapter_invalid": 25,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "cpg",
+      "description": "Sinusoidal joint oscillator with shared balance feedback",
+      "implementation": "legacy_adapter",
+      "factory_registered": true,
+      "lazy_import": true,
+      "compatibility": "Declared body adapter and position-command contract; untuned oscillator reference.",
+      "benchmark_method_keys": [
+        "cpg"
+      ],
+      "current_evidence": "current_matrix_evidence.json",
+      "counts": {
+        "records": 325,
+        "completed": 300,
+        "completed_success": 0,
+        "completed_failure": 300,
+        "adapter_invalid": 25,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "raibert",
+      "description": "Raibert-inspired foot-placement baseline with leg IK",
+      "implementation": "legacy_adapter",
+      "factory_registered": true,
+      "lazy_import": true,
+      "compatibility": "Raibert-inspired IK foot placement; not a reproduction of a published control stack.",
+      "benchmark_method_keys": [
+        "raibert"
+      ],
+      "current_evidence": "current_matrix_evidence.json",
+      "counts": {
+        "records": 325,
+        "completed": 295,
+        "completed_success": 0,
+        "completed_failure": 295,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "dcm",
+      "description": "Capture-point-inspired foot-placement baseline with leg IK",
+      "implementation": "legacy_adapter",
+      "factory_registered": true,
+      "lazy_import": true,
+      "compatibility": "Capture-point-inspired IK reference; not a reproduction of a published DCM stack.",
+      "benchmark_method_keys": [
+        "dcm"
+      ],
+      "current_evidence": "current_matrix_evidence.json",
+      "counts": {
+        "records": 325,
+        "completed": 295,
+        "completed_success": 0,
+        "completed_failure": 295,
+        "adapter_invalid": 30,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "onnx",
+      "description": "Learned ONNX policy with a declared observation and action contract",
+      "implementation": "onnxruntime",
+      "factory_registered": true,
+      "lazy_import": true,
+      "compatibility": "Requires checkpoint-specific OnnxPolicySpec, observation/action order and cadence.",
+      "benchmark_method_keys": [
+        "velstand",
+        "alpha_walking"
+      ],
+      "current_evidence": "current_matrix_evidence.json",
+      "counts": {
+        "records": 70,
+        "completed": 70,
+        "completed_success": 3,
+        "completed_failure": 67,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "kinematic_qp",
+      "description": "Bounded kinematic QP with a Raibert-inspired foot reference; requires SciPy",
+      "implementation": "bounded_kinematic_qp",
+      "factory_registered": true,
+      "lazy_import": true,
+      "compatibility": "Bounded kinematic tracking with SciPy and Raibert-inspired reference; no contact-force WBC claim.",
+      "benchmark_method_keys": [
+        "kinematic_qp"
+      ],
+      "current_evidence": "current_matrix_evidence.json",
+      "counts": {
+        "records": 325,
+        "completed": 290,
+        "completed_success": 0,
+        "completed_failure": 290,
+        "adapter_invalid": 35,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "playground",
+      "description": "Robot-specific packaged Playground ONNX; requires its declared native XML deployment profile",
+      "implementation": "mujoco_playground_onnxruntime",
+      "factory_registered": true,
+      "lazy_import": true,
+      "compatibility": "Go1, G1, T1, Apollo, Berkeley only; native Playground XML with resolved local asset paths; upstream asset revision equality unverified.",
+      "benchmark_method_keys": [
+        "playground"
+      ],
+      "current_evidence": "current_matrix_evidence.json",
+      "counts": {
+        "records": 175,
+        "completed": 175,
+        "completed_success": 40,
+        "completed_failure": 135,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "agile",
+      "description": "G1 AGILE LEAPP checkpoint; native gain execution requires AgileRobotSession, not a generic session",
+      "implementation": "agile_leapp_onnxruntime",
+      "factory_registered": true,
+      "lazy_import": true,
+      "compatibility": "G1 only; AgileRobotSession and 2 ms native motor bridge required. Compatible local unitree_rl_mjlab XML adaptation; native AGILE XML absent.",
+      "benchmark_method_keys": [
+        "agile"
+      ],
+      "current_evidence": "current_matrix_evidence.json",
+      "counts": {
+        "records": 35,
+        "completed": 35,
+        "completed_success": 17,
+        "completed_failure": 18,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      }
+    }
+  ],
+  "benchmark_presets": [
+    {
+      "key": "shooting_mpc",
+      "registered_runtime_key": null,
+      "entrypoint": "openmotion.bench.terrain_matrix.ShootingMPC",
+      "description": "Benchmark-scoped short-horizon MuJoCo shooting search over bounded joint-target residuals; not CEM, MPPI, SRBD/force MPC or WBC.",
+      "counts": {
+        "records": 325,
+        "completed": 300,
+        "completed_success": 0,
+        "completed_failure": 300,
+        "adapter_invalid": 25,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "velstand",
+      "registered_runtime_key": "onnx",
+      "entrypoint": "openmotion.bench.terrain_matrix.controller_for",
+      "description": "MicroDuck velstand checkpoint with its declared ONNX observation/action specification; catalog body profile only.",
+      "counts": {
+        "records": 35,
+        "completed": 35,
+        "completed_success": 3,
+        "completed_failure": 32,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      }
+    },
+    {
+      "key": "alpha_walking",
+      "registered_runtime_key": "onnx",
+      "entrypoint": "openmotion.bench.terrain_matrix.controller_for",
+      "description": "MicroDuck alpha_walking checkpoint with its declared ONNX observation/action specification; catalog body profile only.",
+      "counts": {
+        "records": 35,
+        "completed": 35,
+        "completed_success": 0,
+        "completed_failure": 35,
+        "adapter_invalid": 0,
+        "not_checked": 0,
+        "error": 0
+      }
+    }
+  ],
+  "counts": {
+    "registered_runtime_factories": 8,
+    "benchmark_reference_families": 6,
+    "executed_pretrained_instances": 8,
+    "executed_artifacts": 14
+  },
+  "count_semantics": "Registry factories, benchmark method keys, checkpoint instances and research references are distinct counts.",
+  "capability_links": "capability_links.json",
+  "current_matrix_evidence": "current_matrix_evidence.json",
+  "source_sha256": {
+    "openmotion/runtime.py": "3382f0fc59bd6043b1f77ec11aebee4c3ff1596fb20c2fb260cf96d224d2a645",
+    "openmotion/bench/terrain_matrix.py": "481a3142f9f1d1e425bf02b3078092f62940460b6d6831359ada659427a5465b"
+  },
+  "current_controller_mechanisms": {
+    "scope": "Current mechanism descriptions; legacy command IDs are stable. Existing counts/source_sha256 above describe the historical evidence snapshot and are not recomputed here.",
+    "mpc": {
+      "algorithm_id": "mpc_dcm_algebraic",
+      "family": "template_feedback",
+      "entrypoint": "openmotion.control.walkers.MPCWalker",
+      "mechanism": "DCM-derived algebraic lookahead foot placement",
+      "predictive_optimization_executed": false,
+      "distinct_from": [
+        "openmotion.control.gen2_opt.convex_mpc.ConvexMPC",
+        "external native G1 centroidal MPC"
+      ]
+    },
+    "cmaes": {
+      "algorithm_id": "cmaes_dcm_params",
+      "family": "template_feedback",
+      "entrypoint": "openmotion.control.walkers.CMAESWalker",
+      "mechanism": "DCM gait with supplied parameters; no covariance-adapting search",
+      "cma_es_executed": false,
+      "parameter_search_note": "openmotion.bench.tune implements a separate (1+lambda) evolution strategy; parameter provenance must be supplied independently."
+    },
+    "legacy_ppo_walker": {
+      "algorithm_id": "phase_pd_placeholder",
+      "family": "educational_placeholder",
+      "entrypoint": "openmotion.control.walkers.PPOWalker",
+      "mechanism": "Sinusoidal joint targets plus balance feedback; policy_path is not loaded",
+      "runtime_controller_registered": false,
+      "policy_inference_executed": false,
+      "distinct_from": [
+        "openmotion.training.mjlab_biped PPO training",
+        "Playground/AGILE/native learned-policy adapters"
+      ]
+    },
+    "legacy_wbc_walker": {
+      "algorithm_id": "dcm_posture_feedback",
+      "family": "template_feedback",
+      "entrypoint": "openmotion.control.walkers.WBCWalker",
+      "mechanism": "DCM gait plus tilt-dependent hip correction; no QP solve",
+      "runtime_controller_registered": false,
+      "distinct_from": [
+        "openmotion.control.gen2_opt.wbc.WholeBodyQP"
+      ]
+    },
+    "scope_boundaries": "Do not transfer these legacy alias classifications to real ConvexMPC, WholeBodyQP, benchmark ShootingMPC or external native MPC. KinematicQP and ShootingMPC execute their stated bounded optimization/search components; walking and command qualification are separate.",
+    "legacy_zmp_walker": {
+      "algorithm_id": "lipm_algebraic_foot_placement",
+      "family": "template_feedback",
+      "entrypoint": "openmotion.control.walkers.ZMPWalker",
+      "mechanism": "Instantaneous LIPM-scale foot placement plus shared gait/IK; no finite-horizon CoM trajectory or ZMP preview solve",
+      "runtime_controller_registered": false,
+      "preview_solver_executed": false,
+      "distinct_from": [
+        "openmotion.control.gen1_classic.zmp_preview.PreviewController"
+      ]
+    }
+  },
+  "current_mechanism_source_sha256": {
+    "openmotion/runtime.py": "3649a617992bae52ccd1b4ba98a4debf6f28276812786ec5be96987804dc05e0",
+    "openmotion/control/walkers/base.py": "327103874da94d07c2c440b283191c91a073b70f9015c581eaaa808a774bb37d",
+    "openmotion/control/walkers/__init__.py": "4ecf78d93871a14615c75bf3a9226afdad3a70504778b41c619db1aba7c4faf9"
+  }
+
+}

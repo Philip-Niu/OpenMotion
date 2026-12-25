@@ -1,0 +1,25 @@
+# Self-contained motor-actuator example: declared outer-loop PD gains.
+schema: openmotion-body-v1
+id: motor_hinge_example
+model:
+  path: assets/motor_hinge_body.xml
+units:
+  length: m
+  angle: rad
+  angular_velocity: rad/s
+  time: s
+action:
+  type: joint-position-offset
+  transmission: motor-pd
+  base: floating
+  joints:
+    - left_knee
+    - right_knee
+  gains:
+    kp: [12.0, 20.0]
+    kd: [0.8, 1.2]
+reset:
+  keyframe: home
+expected:
+  root_body: base
+  timestep: 0.002

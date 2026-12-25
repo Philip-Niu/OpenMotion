@@ -1,0 +1,6 @@
+<mujoco model="typed_torque_fixture">
+  <compiler angle="radian"/>
+  <option timestep=".002" gravity="0 0 0"/>
+  <include file="shared_body.xml"/>
+  <actuator><motor name="hinge_motor" joint="hinge" gear="2" ctrllimited="true" ctrlrange="-.1 .1" forcelimited="true" forcerange="-.05 .05"/></actuator>
+</mujoco>

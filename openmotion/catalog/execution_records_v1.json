@@ -1,0 +1,1297 @@
+{
+  "schema": "openmotion.execution_records.v1",
+  "as_of": "2026-12-02",
+  "semantics": "Reviewed execution summaries by method, body, configuration and protocol. Optional hash checking verifies local anchors; it does not rerun physics or probe current runtime availability.",
+  "collections_must_not_be_added": true,
+  "methods": [
+    {
+      "id": "wb_humanoid_mpc_centroidal",
+      "name": "Centroidal MPC",
+      "primary_family": "model_optimization",
+      "role": "execution_controller",
+      "official_repository": "https://github.com/manumerous/wb_humanoid_mpc",
+      "implementation_relation": "Native formulations in the same upstream controller stack.",
+      "entry_points": [
+        {
+          "kind": "native_record_replay",
+          "path": "integrations/wb_humanoid_mpc/pair_probe/qualify_common.py"
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "common_20261202",
+          "body": "unitree_g1",
+          "profile": "native_wb_humanoid_mpc",
+          "initial_states": 1,
+          "trial_count": 3,
+          "outcomes": [
+            {
+              "task": "flat_tracking",
+              "success": false,
+              "failure_gates": [
+                "mean_speed",
+                "speed_error"
+              ],
+              "duration_s": 20.000999999998736,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v3",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "642cd5ba2b8efd00379e9e3d9f5b0bbc87afddd30fb2b62c22fd7c980637d339",
+              "source_journal_sha256": "5b7c38a43b08248d17e982298cf3b8d41db26ac425b7d2354d401bbd98b13022"
+            },
+            {
+              "task": "push_recovery",
+              "success": false,
+              "failure_gates": [
+                "final_speed"
+              ],
+              "duration_s": 20.000499999998738,
+              "validator_id": "openmotion.native_mujoco_push_evidence.v1",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "f14c41ab64c2d36ce8b558f265b9e9400f5b49ceb60bee12b8507fd62280e05d",
+              "source_journal_sha256": "212713ed7de54b4cb862b5cd8eeccdefe5540c1346c0060348680e35395cc377"
+            },
+            {
+              "task": "stop_go",
+              "success": true,
+              "failure_gates": [],
+              "duration_s": 20.000999999998736,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v3",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "3689cbbaf3d1668856342af02f8e1987a974e96eb406968c0445179959ea00b5",
+              "source_journal_sha256": "dbfa6e030540ca01d086e7c8f5afadefc60d55863895eb3104db4a10cd6f9dc0"
+            }
+          ],
+          "task_scope": "One fixed initial state; three tasks; asynchronous execution.",
+          "startup": "task_command_preparation",
+          "engine": "3.3.4",
+          "scorer_id": "openmotion.common_task_score.v3",
+          "contract_sha256": "90a368aed822e106fd3fc2ccfe9f866e6e5c36680679b2a58389866b07ef3b17",
+          "evidence": [
+            {
+              "path": "quality/mpc_common_adapter_20261202/qualification/release044/RELEASE044_RESULTS.json",
+              "sha256": "02c87d0650742883f1847199ca634781f1a2fa307da31f820c76c5bf8476f80f"
+            }
+          ]
+        },
+        {
+          "id": "common_zero_20261202",
+          "body": "unitree_g1",
+          "profile": "native_wb_humanoid_mpc",
+          "initial_states": 1,
+          "trial_count": 3,
+          "outcomes": [
+            {
+              "task": "flat_tracking",
+              "success": false,
+              "failure_gates": [
+                "mean_speed",
+                "speed_error"
+              ],
+              "duration_s": 20.00399999999873,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v3",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "7ea05c9494cd58ad87e6437fcd0e7bee2f1051f6a545529b6292e852a46b0a2d",
+              "source_journal_sha256": "30ae8223adef65a853ee371d9fae2f81cf50e7320bfecb0c60d25a544142f041"
+            },
+            {
+              "task": "push_recovery",
+              "success": false,
+              "failure_gates": [
+                "final_speed"
+              ],
+              "duration_s": 20.000499999998738,
+              "validator_id": "openmotion.native_mujoco_push_evidence.v1",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "f9cc0617bddbdc35bbe1e692c2fe217aaf6ee22327e1a05e50ecb32eba4d4062",
+              "source_journal_sha256": "f7fe8664810921c62913d2d00ffba9d6f33183102019e8c37e6a5c50300b3268"
+            },
+            {
+              "task": "stop_go",
+              "success": true,
+              "failure_gates": [],
+              "duration_s": 20.000499999998738,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v3",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "d8ce9f4812601914fd6fef8bc796c7303129faab4df622c002618c79f3545634",
+              "source_journal_sha256": "f2773ef6bc7d1cf75c33236a2502a941593d6898e4450b117796241f35db40e3"
+            }
+          ],
+          "task_scope": "One fixed initial state; three tasks; asynchronous execution.",
+          "startup": "zero_command_preparation",
+          "engine": "3.3.4",
+          "scorer_id": "openmotion.common_task_score.v3",
+          "contract_sha256": "90a368aed822e106fd3fc2ccfe9f866e6e5c36680679b2a58389866b07ef3b17",
+          "evidence": [
+            {
+              "path": "quality/mpc_common_adapter_20261202/qualification/release044/RELEASE044_RESULTS.json",
+              "sha256": "02c87d0650742883f1847199ca634781f1a2fa307da31f820c76c5bf8476f80f"
+            }
+          ]
+        },
+        {
+          "id": "terrain_development_93510_zero_preparation",
+          "body": "unitree_g1",
+          "profile": "native_wb_humanoid_mpc",
+          "initial_states": 1,
+          "trial_count": 3,
+          "task_scope": "Frozen body-scaled terrains; one initial state; native ground-plane controller information retained.",
+          "startup": "zero_command_preparation",
+          "controller_terrain_perception": false,
+          "outcomes": [
+            {
+              "task": "rough_traversal",
+              "success": false,
+              "failure_gates": [
+                "horizon_incomplete",
+                "tilt",
+                "goal_progress"
+              ],
+              "duration_s": 5.983999999999403,
+              "forward_H": 0.4543343542831505,
+              "terrain_contact_observed": true
+            },
+            {
+              "task": "slope_traversal",
+              "success": false,
+              "failure_gates": [
+                "goal_progress"
+              ],
+              "duration_s": 20.001999999998734,
+              "forward_H": 0.43089046685616056,
+              "terrain_contact_observed": true
+            },
+            {
+              "task": "step_traversal",
+              "success": false,
+              "failure_gates": [
+                "horizon_incomplete",
+                "tilt",
+                "goal_progress"
+              ],
+              "duration_s": 5.519499999999661,
+              "forward_H": 0.43334951968494084,
+              "terrain_contact_observed": true
+            }
+          ],
+          "evidence": [
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/PAPER_EVIDENCE.json",
+              "sha256": "a0953d5022e4677f35b8b05f3080aed21435e19cd7f298bbd0b2079cc16f191f"
+            },
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/qualification/centroidal_rough_traversal_s93510.qualification.json",
+              "sha256": "57fadebb3722a13d32ea5c5220123db70622a0f5e0c4d51737ebdce8639e2203"
+            },
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/qualification/centroidal_slope_traversal_s93510.qualification.json",
+              "sha256": "d138a78b595f81f19d2ac4d52fa069c72c9dbc743925de37254a0b80871b9049"
+            },
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/qualification/centroidal_step_traversal_s93510.qualification.json",
+              "sha256": "289940f08f7fde4dddb99b5d1204c7da32816aba8076ea72a92f2aab7301086e"
+            },
+            {
+              "path": "quality/execution_catalog_update_20261202/packaged_execution_records_before.json",
+              "sha256": "55024598260bf2cdb5a8258058676862d2259adcb6bb75b1997bc117d2d48a1a"
+            },
+            {
+              "path": "quality/execution_catalog_update_20261202/ROOT_SOURCE_REFRESH_ACCEPTANCE.json",
+              "sha256": "b7cd5ae2f21de8961674428be4ef5020213b0ea99941664701142224158b3572"
+            }
+          ],
+          "source_identity_status": "accepted_source_refresh",
+          "source_identity_drift": [
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/PAPER_EVIDENCE.json",
+              "packaged_sha256": "6adddd8a36ab8504cf80d4c74abb20f9f325e8122385a23acdcba8a1e1136402",
+              "current_sha256": "a0953d5022e4677f35b8b05f3080aed21435e19cd7f298bbd0b2079cc16f191f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wb_humanoid_mpc_wb",
+      "name": "Whole-body acceleration MPC",
+      "primary_family": "model_optimization",
+      "role": "execution_controller",
+      "official_repository": "https://github.com/manumerous/wb_humanoid_mpc",
+      "implementation_relation": "Native formulations in the same upstream controller stack.",
+      "entry_points": [
+        {
+          "kind": "native_record_replay",
+          "path": "integrations/wb_humanoid_mpc/pair_probe/qualify_common.py"
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "common_20261202",
+          "body": "unitree_g1",
+          "profile": "native_wb_humanoid_mpc",
+          "initial_states": 1,
+          "trial_count": 3,
+          "outcomes": [
+            {
+              "task": "flat_tracking",
+              "success": false,
+              "failure_gates": [
+                "horizon_incomplete",
+                "tilt",
+                "goal_progress",
+                "mean_speed",
+                "speed_error"
+              ],
+              "duration_s": 3.5555000000003547,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v3",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "8ddbed6c59954eea07c19b7783b12ac25ec00d364338fed25489be7028fcf0a3",
+              "source_journal_sha256": "cc493407eb9fae346a03f4562d21154b194f3b9aab0cb692c2348ecc2b02e7d8"
+            },
+            {
+              "task": "push_recovery",
+              "success": true,
+              "failure_gates": [],
+              "duration_s": 20.000999999998736,
+              "validator_id": "openmotion.native_mujoco_push_evidence.v1",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "810236ac52858b39ac32443e8808fca57f398196bd2ebb7947fb0c484f3a51d6",
+              "source_journal_sha256": "a37d0b5bcdadcf56330fc704d6e51244fecce10f82f610a168653e2aadb44e24"
+            },
+            {
+              "task": "stop_go",
+              "success": false,
+              "failure_gates": [
+                "stop_speed",
+                "final_speed"
+              ],
+              "duration_s": 20.00349999999873,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v3",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "12661926d35fd673c484acb3829e591abf68ec8b9d18fb1579bf0a713102057e",
+              "source_journal_sha256": "14460fcf0363ed8c20e5cfbbae510cba292610b16af0cb407d09a52f44999b5a"
+            }
+          ],
+          "task_scope": "One fixed initial state; three tasks; asynchronous execution.",
+          "startup": "task_command_preparation",
+          "engine": "3.3.4",
+          "scorer_id": "openmotion.common_task_score.v3",
+          "contract_sha256": "90a368aed822e106fd3fc2ccfe9f866e6e5c36680679b2a58389866b07ef3b17",
+          "evidence": [
+            {
+              "path": "quality/mpc_common_adapter_20261202/qualification/release044/RELEASE044_RESULTS.json",
+              "sha256": "02c87d0650742883f1847199ca634781f1a2fa307da31f820c76c5bf8476f80f"
+            }
+          ]
+        },
+        {
+          "id": "common_zero_20261202",
+          "body": "unitree_g1",
+          "profile": "native_wb_humanoid_mpc",
+          "initial_states": 1,
+          "trial_count": 3,
+          "outcomes": [
+            {
+              "task": "flat_tracking",
+              "success": false,
+              "failure_gates": [
+                "speed_error"
+              ],
+              "duration_s": 20.000499999998738,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v3",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "f46ec1897cbfc4fe451bbefdabaabf6fb3fd94ac3888ce8220fd7e06442f671d",
+              "source_journal_sha256": "ad7b92f92452a8fa46251fcddb654d0d83a44f3d25afe41fd4d8cb2c04e46c7c"
+            },
+            {
+              "task": "push_recovery",
+              "success": false,
+              "failure_gates": [
+                "final_speed"
+              ],
+              "duration_s": 20.000499999998738,
+              "validator_id": "openmotion.native_mujoco_push_evidence.v1",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "6ea8cf1a798215898cd5dbcec4e061e4ff187d915eac85f59b832312abde3e1d",
+              "source_journal_sha256": "7ecff3520dcea36a3c165a2dd6c0d4541ce9d4105e82671492ace8df5698680d"
+            },
+            {
+              "task": "stop_go",
+              "success": true,
+              "failure_gates": [],
+              "duration_s": 20.001999999998734,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v3",
+              "model_sha256": "4c87fd3638e009f68a19a407dc527b3d5470cae947c8e30e62f9302f39d54c23",
+              "raw_native_steps_sha256": "b68ffa61063b35418c60259b931776983f7250baa6bb2349f3a6027a0d10428a",
+              "source_journal_sha256": "009725702c44bba7a667fa12405b70a19854a9653f0956966182682419eef8ab"
+            }
+          ],
+          "task_scope": "One fixed initial state; three tasks; asynchronous execution.",
+          "startup": "zero_command_preparation",
+          "engine": "3.3.4",
+          "scorer_id": "openmotion.common_task_score.v3",
+          "contract_sha256": "90a368aed822e106fd3fc2ccfe9f866e6e5c36680679b2a58389866b07ef3b17",
+          "evidence": [
+            {
+              "path": "quality/mpc_common_adapter_20261202/qualification/release044/RELEASE044_RESULTS.json",
+              "sha256": "02c87d0650742883f1847199ca634781f1a2fa307da31f820c76c5bf8476f80f"
+            }
+          ]
+        },
+        {
+          "id": "terrain_development_93510_zero_preparation",
+          "body": "unitree_g1",
+          "profile": "native_wb_humanoid_mpc",
+          "initial_states": 1,
+          "trial_count": 3,
+          "task_scope": "Frozen body-scaled terrains; one initial state; native ground-plane controller information retained.",
+          "startup": "zero_command_preparation",
+          "controller_terrain_perception": false,
+          "outcomes": [
+            {
+              "task": "rough_traversal",
+              "success": false,
+              "failure_gates": [
+                "goal_progress"
+              ],
+              "duration_s": 20.001499999998735,
+              "forward_H": 3.9583663604166697,
+              "terrain_contact_observed": true
+            },
+            {
+              "task": "slope_traversal",
+              "success": false,
+              "failure_gates": [
+                "horizon_incomplete",
+                "tilt",
+                "goal_progress"
+              ],
+              "duration_s": 2.442499999999983,
+              "forward_H": 0.07726198044952116,
+              "terrain_contact_observed": false
+            },
+            {
+              "task": "step_traversal",
+              "success": false,
+              "failure_gates": [
+                "horizon_incomplete",
+                "goal_progress"
+              ],
+              "duration_s": 5.937999999999429,
+              "forward_H": -0.09900105493439222,
+              "terrain_contact_observed": true
+            }
+          ],
+          "evidence": [
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/PAPER_EVIDENCE.json",
+              "sha256": "a0953d5022e4677f35b8b05f3080aed21435e19cd7f298bbd0b2079cc16f191f"
+            },
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/qualification/wb_rough_traversal_s93510.qualification.json",
+              "sha256": "8e420a678c95d6949e873f28e5cb5bc94129c04250a3cf59cbed31f3b969077f"
+            },
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/qualification/wb_slope_traversal_s93510.qualification.json",
+              "sha256": "d39fd4eddd02d08c0af9de45adbe45d25489c34ee26c59d144897be6dfb9d436"
+            },
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/qualification/wb_step_traversal_s93510.qualification.json",
+              "sha256": "b9550afc8d6f041186a606919565f2df2f33148a720273da988f81dfda4f2b11"
+            },
+            {
+              "path": "quality/execution_catalog_update_20261202/packaged_execution_records_before.json",
+              "sha256": "55024598260bf2cdb5a8258058676862d2259adcb6bb75b1997bc117d2d48a1a"
+            },
+            {
+              "path": "quality/execution_catalog_update_20261202/ROOT_SOURCE_REFRESH_ACCEPTANCE.json",
+              "sha256": "b7cd5ae2f21de8961674428be4ef5020213b0ea99941664701142224158b3572"
+            }
+          ],
+          "source_identity_status": "accepted_source_refresh",
+          "source_identity_drift": [
+            {
+              "path": "quality/mpc_terrain_adapter_20261202/PAPER_EVIDENCE.json",
+              "packaged_sha256": "6adddd8a36ab8504cf80d4c74abb20f9f325e8122385a23acdcba8a1e1136402",
+              "current_sha256": "a0953d5022e4677f35b8b05f3080aed21435e19cd7f298bbd0b2079cc16f191f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supermimic",
+      "name": "SuperMimic",
+      "role": "learned_dynamics_and_policy_training",
+      "entry_points": [
+        {
+          "kind": "parameterized_native_training",
+          "path": "tools/train_supermimic_recipe.py"
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "g1_motion_multiseed_20261202",
+          "body": "unitree_g1",
+          "task_scope": "One measured 14-second G1 motion reference; native training and termination rules.",
+          "training_seeds": [
+            61000,
+            61010,
+            61020
+          ],
+          "collection_steps_per_seed": [
+            20000,
+            20000,
+            20000
+          ],
+          "evaluation_count": 15,
+          "completion_count": 14,
+          "independent_unit": "training_seed",
+          "protocol_sha256": "fec052f89591a330f398d65236376dcc408abd0940a4139407f53a5307f64aea",
+          "evaluation_design": "Five paired development initial states per policy on the training reference.",
+          "evidence": [
+            {
+              "path": "quality/algorithm_execution_20261201/supermimic_convergence/multiseed_20261202/multiseed_results.json",
+              "sha256": "6d366f6f7ef124d900bac645e351ca3081a7c35e6e2616c7ba531579e31bb044"
+            },
+            {
+              "path": "quality/algorithm_execution_20261201/supermimic_convergence/multiseed_20261202/ROOT_RECOMPUTE.json",
+              "sha256": "225f6e5ade2302e4e06f0d18ffacd546705c2b4bf5003887fc891162db3faa29"
+            },
+            {
+              "path": "quality/algorithm_execution_20261201/supermimic_convergence/multiseed_20261202/immutable_protocol.json",
+              "sha256": "fec052f89591a330f398d65236376dcc408abd0940a4139407f53a5307f64aea"
+            }
+          ]
+        },
+        {
+          "id": "g1_motion_horizon_paired_20261202",
+          "body": "unitree_g1",
+          "task_scope": "Training-reference native motion tracking; 3 paired training seeds x 2 horizons x 5 nested development resets; H8 completion 13/15, H32 15/15. Not common-task qualification.",
+          "task": "native_motion_tracking",
+          "common_task_qualification": false,
+          "training_seeds": [
+            61000,
+            61010,
+            61020
+          ],
+          "independent_unit": "paired_training_seed",
+          "nested_resets": {
+            "labels": [
+              61001,
+              61002,
+              61003,
+              61004,
+              61005
+            ],
+            "per_policy": 5,
+            "paired_across_horizons": true,
+            "independent_training_units": false
+          },
+          "evaluation_count": 30,
+          "completion_count": 28,
+          "arms": [
+            {
+              "horizon": 8,
+              "evaluation_count": 15,
+              "completion_count": 13,
+              "training_seed_summaries": [
+                {
+                  "training_seed": 61000,
+                  "completion_count": 3,
+                  "common_prefix_five_reset_means": {
+                    "joint_mean_step_rmse_rad": 0.2317835770824251,
+                    "horizontal_mean_error_m": 0.6327857683868432
+                  }
+                },
+                {
+                  "training_seed": 61010,
+                  "completion_count": 5,
+                  "common_prefix_five_reset_means": {
+                    "joint_mean_step_rmse_rad": 0.12348400545870118,
+                    "horizontal_mean_error_m": 0.9812540057560937
+                  }
+                },
+                {
+                  "training_seed": 61020,
+                  "completion_count": 5,
+                  "common_prefix_five_reset_means": {
+                    "joint_mean_step_rmse_rad": 0.13688164289824944,
+                    "horizontal_mean_error_m": 0.1799014644952708
+                  }
+                }
+              ]
+            },
+            {
+              "horizon": 32,
+              "evaluation_count": 15,
+              "completion_count": 15,
+              "training_seed_summaries": [
+                {
+                  "training_seed": 61000,
+                  "completion_count": 5,
+                  "common_prefix_five_reset_means": {
+                    "joint_mean_step_rmse_rad": 0.03174368444487499,
+                    "horizontal_mean_error_m": 0.07134655298257125
+                  }
+                },
+                {
+                  "training_seed": 61010,
+                  "completion_count": 5,
+                  "common_prefix_five_reset_means": {
+                    "joint_mean_step_rmse_rad": 0.03730203586645225,
+                    "horizontal_mean_error_m": 0.19100740349154272
+                  }
+                },
+                {
+                  "training_seed": 61020,
+                  "completion_count": 5,
+                  "common_prefix_five_reset_means": {
+                    "joint_mean_step_rmse_rad": 0.04733222521680914,
+                    "horizontal_mean_error_m": 0.23060681909206762
+                  }
+                }
+              ]
+            }
+          ],
+          "budget_per_policy": {
+            "collections": 20000,
+            "real_transitions": 2560000,
+            "world_model_updates": 19997,
+            "policy_updates": 19997,
+            "policy_imagined_positions_H8": 20476928,
+            "policy_imagined_positions_H32": 81907712,
+            "H32_to_H8_exposure_ratio": 4,
+            "exposure_scope": "Scheduled imagined rollout positions, not FLOPs, elapsed time or independent samples"
+          },
+          "metric_scope": "All paired resets retained; errors use common observed prefixes; completion uses actual native duration. Not matched FLOPs or elapsed time.",
+          "source_scope": "Fresh six-policy cohort, separate from the historical 14/15 budget cohort; accepted archive/config/log identities, not a new physics replay.",
+          "evidence": [
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_pair_61000_20261202/COMMON_PREFIX_RECOMPUTED.json",
+              "sha256": "4187fcce5b9ab7c3e284b4c29b554022261a5a36d2b2fff859ca08a420edabe7"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_pair_61000_20261202/FROZEN_PAIR_EVIDENCE_NO_WEIGHTS.tar.gz",
+              "sha256": "6c853a6cb642702dcdf8ed3e420ce0d4e5dfd148081f2d6072c60561443ad325"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/ALL_SIX_ALGORITHM_CONFIG_EQUIVALENCE.json",
+              "sha256": "733ca8903f085881e84b6634bab7914441d984249d5e97272ab70b099ec7ad8c"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/FINAL_COHORT_ACCEPTANCE.json",
+              "sha256": "c08338b50170db146ad5de170f01a3f2181c2b50086354306bc7668c0b1d3382"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/THREE_SEED_EXECUTION_SUMMARY.json",
+              "sha256": "c4af483a88f415d56d09172984dadaf9b8256492d809573e403eb1cbe5b6bf52"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/TRAINING_SEED_INDEPENDENCE_VERIFIED.json",
+              "sha256": "bfea2ec49d790af4ae98f2ea447dfe4adc0fd361eb5ca84e0bb74b8c6a0e90ae"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61000_H32_final_checkpoint_manifest.json",
+              "sha256": "ae69cd5347298ce8e40d17a59b51ca92a014267081fe394b25af833867a69283"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61000_H8_final_checkpoint_manifest.json",
+              "sha256": "1ff801415c8dde5e2edd840a9f2ac7cf1271b26d4b5ccb07845dec1bd80edc7a"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61000_ROOT_RAW_REVIEW.json",
+              "sha256": "0d058106c0db939238a86bf3c5f59bd4b4b24bd0a7b680f5b2a302f3da718194"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61010_COMMON_PREFIX_RECOMPUTED.json",
+              "sha256": "cee457bd5a9810152719777dfd0bc120591024545ef0259e5a99e4218966247c"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61010_EVIDENCE_NO_WEIGHTS.tar.gz",
+              "sha256": "a02860b6140cc3bfeea2f2743cb76602c4cd5e5a2efb9d84803a9fa3af7b89be"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61010_H32_final_checkpoint_manifest.json",
+              "sha256": "34fa58b7f3a2e41b3c8cdd041d521ec06cb965715b75e5ab7721fadfc39d0fa3"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61010_H8_final_checkpoint_manifest.json",
+              "sha256": "c0251450392d152433ab0002e35596cbd3811157dd55fdd4b88caa39312305ee"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61010_ROOT_RAW_REVIEW.json",
+              "sha256": "bd8a0de06f42b249e159ab6b45e2aac0b51ac0c251ec4bf869a568274fe403a7"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61020_COMMON_PREFIX_RECOMPUTED.json",
+              "sha256": "0d9d482fbc3a2a43610fe3b25c2b047197e7eeb843ef5d61e6d19d479b273269"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61020_EVIDENCE_NO_WEIGHTS.tar.gz",
+              "sha256": "53e288bb76aa77bd060baddf2e5666905f382f660f59717fe9592da797cf755c"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61020_H32_final_checkpoint_manifest.json",
+              "sha256": "a186206dfe16e2ef840c7c4ef7a75bd0c3f097c68e1c3fe0ba0a2e178a906329"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61020_H8_final_checkpoint_manifest.json",
+              "sha256": "cc00d43c2da861a90a9322f264f3a97e4174aef0a9f2472c1058d3ad2d91b46c"
+            },
+            {
+              "path": "quality/supermimic_recipe_design_20261202/horizon_replication_20261202/seed61020_ROOT_RAW_REVIEW.json",
+              "sha256": "20c363ad1ae704391ea05dc541e264260e2cdf68eb2e3c05460514cf9c11bc85"
+            }
+          ]
+        }
+      ],
+      "official_repository": "https://github.com/HybridRobotics/supermimic",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "model_based_learning",
+        "differentiable_world_model"
+      ]
+    },
+    {
+      "id": "playground_t1",
+      "name": "MuJoCo Playground T1 frozen policy",
+      "primary_family": "reward_rl",
+      "role": "frozen_policy_execution_controller",
+      "implementation_relation": "Released T1 policy on an explicitly shared motor-PD plant; not a claim of native actuator equivalence or framework-wide qualification.",
+      "entry_points": [
+        {
+          "kind": "explicit_shared_plant_protocol",
+          "path": "integrations/agile_t1/run_common.py"
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "common_flat_development_shared_motor_pd_v1_20261202",
+          "body": "booster_t1",
+          "profile": "shared_motor_pd_v1",
+          "task_scope": "One common flat_tracking task, three paired development initial states; no training-seed or six-task qualification.",
+          "initial_states": 3,
+          "trial_count": 3,
+          "independent_unit": "development_initial_state",
+          "development_initials": [
+            71001,
+            71002,
+            71003
+          ],
+          "common_tasks_qualified": [
+            "flat_tracking"
+          ],
+          "six_task_qualification": false,
+          "execution_protocol_id": "openmotion.t1.shared_motor_pd_v1.flat.v1",
+          "execution_protocol_sha256_by_initial": {
+            "71001": "051e4e56615defb55d41ba41ac63ac961a033dcb832443c2465890f648d73ce8",
+            "71002": "051e4e56615defb55d41ba41ac63ac961a033dcb832443c2465890f648d73ce8",
+            "71003": "26fc294d7a49334f3cac36bf73331015728718746413b0ed61465e0ce7a3bc65"
+          },
+          "engine": "3.13.0",
+          "core_version": "0.4.7",
+          "wheel_sha256": "a695e1c72c95a76d741d9b3936326b5efbf25b2ba481e718ac4ba2329282bc64",
+          "scorer_id": "openmotion.common_task_score.v3",
+          "contract_sha256": "90a368aed822e106fd3fc2ccfe9f866e6e5c36680679b2a58389866b07ef3b17",
+          "source_scope": "Accepted 0.4.7 requalification of retained original raw traces; no new controller rollouts.",
+          "outcomes": [
+            {
+              "task": "flat_tracking",
+              "initial_state": 71001,
+              "success": true,
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "fc9802d517514bdec46f199b039b0e5199e8f0529f029452ce309cafdf177fab",
+              "raw_trace_sha256": "a12274639b24ec931ce7bb8d57254f30d4c4278143e10770c0ceeaae001682e7",
+              "execution_protocol_sha256": "051e4e56615defb55d41ba41ac63ac961a033dcb832443c2465890f648d73ce8",
+              "prior_task_success": null,
+              "prior_missing_evidence": [
+                "ValueError: frictionless_contact_dimension_unsupported"
+              ],
+              "metrics": {
+                "height_m": 0.72,
+                "forward_heights": 8.056733234289734,
+                "max_tilt_rad": 0.09296444257513276,
+                "max_lateral_H": 0.44967256990230997,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.29004239643443336,
+                "tracking_rmse_mps": 0.07389124686252256,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.1277094090626607
+              }
+            },
+            {
+              "task": "flat_tracking",
+              "initial_state": 71002,
+              "success": true,
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "fc9802d517514bdec46f199b039b0e5199e8f0529f029452ce309cafdf177fab",
+              "raw_trace_sha256": "c1ad1d101887308178957e17fda62cfeb170651536b061dbc02fe15dff7e931f",
+              "execution_protocol_sha256": "051e4e56615defb55d41ba41ac63ac961a033dcb832443c2465890f648d73ce8",
+              "prior_task_success": null,
+              "prior_missing_evidence": [
+                "ValueError: frictionless_contact_dimension_unsupported"
+              ],
+              "metrics": {
+                "height_m": 0.72,
+                "forward_heights": 8.062043532782834,
+                "max_tilt_rad": 0.09246128609326278,
+                "max_lateral_H": 0.44265505936873856,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.290233567180185,
+                "tracking_rmse_mps": 0.07354317047532966,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.12738802217000614
+              }
+            },
+            {
+              "task": "flat_tracking",
+              "initial_state": 71003,
+              "success": true,
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "fc9802d517514bdec46f199b039b0e5199e8f0529f029452ce309cafdf177fab",
+              "raw_trace_sha256": "8af72517db473b4843d6bd3e0a11682b5be11165b665f1cac74eeedad6113034",
+              "execution_protocol_sha256": "26fc294d7a49334f3cac36bf73331015728718746413b0ed61465e0ce7a3bc65",
+              "prior_task_success": null,
+              "prior_missing_evidence": [
+                "ValueError: frictionless_contact_dimension_unsupported"
+              ],
+              "metrics": {
+                "height_m": 0.72,
+                "forward_heights": 8.068442956755263,
+                "max_tilt_rad": 0.09448584980512999,
+                "max_lateral_H": 0.43770698876642106,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.2904639464431924,
+                "tracking_rmse_mps": 0.07304292485643385,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.13597450846532536
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/FINAL_COMPACT_RESULTS.json",
+              "sha256": "621270dc89e72fc719068b337e0f4ab06443f94fa30c4f10dcdd2e38b3c6e8df"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/ROOT_FINAL_ACCEPTANCE.json",
+              "sha256": "0c60d098e66ae115f0bbf28a5fb7fc02aad105ee95a9537f7b94cad15d5a82ae"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/SIX_TRIAL_SUMMARY.json",
+              "sha256": "9582c15ac6dd54c9a60e2bc9bba6c78addca689cfad4922a9be69d0c4551cb0c"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/qualification047/MODULE_IDENTITY.json",
+              "sha256": "4fd2775b499993084598cb8fc009eee5db1a58c3a9e4aa41596509a527b98c4d"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/qualification047/PROTECTED_IDENTITIES.json",
+              "sha256": "0830dd6417cf814cd78e82620f374e050d4a2e3205e6d76e59f40f5f581cd9b0"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/qualification047/SUMMARY.json",
+              "sha256": "f8c9924a26e37354f12a61640ec1400806facbdb26938e5b820d3f0c2fab9c55"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agile_t1",
+      "name": "AGILE T1 velocity policy",
+      "primary_family": "reward_rl",
+      "role": "frozen_policy_execution_controller",
+      "implementation_relation": "Released T1 policy on an explicitly shared motor-PD plant; not a claim of native actuator equivalence or framework-wide qualification.",
+      "entry_points": [
+        {
+          "kind": "explicit_shared_plant_protocol",
+          "path": "integrations/agile_t1/run_common.py"
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "common_flat_development_shared_motor_pd_v1_20261202",
+          "body": "booster_t1",
+          "profile": "shared_motor_pd_v1",
+          "task_scope": "One common flat_tracking task, three paired development initial states; no training-seed or six-task qualification.",
+          "initial_states": 3,
+          "trial_count": 3,
+          "independent_unit": "development_initial_state",
+          "development_initials": [
+            71001,
+            71002,
+            71003
+          ],
+          "common_tasks_qualified": [
+            "flat_tracking"
+          ],
+          "six_task_qualification": false,
+          "execution_protocol_id": "openmotion.t1.shared_motor_pd_v1.flat.v1",
+          "execution_protocol_sha256_by_initial": {
+            "71001": "051e4e56615defb55d41ba41ac63ac961a033dcb832443c2465890f648d73ce8",
+            "71002": "051e4e56615defb55d41ba41ac63ac961a033dcb832443c2465890f648d73ce8",
+            "71003": "26fc294d7a49334f3cac36bf73331015728718746413b0ed61465e0ce7a3bc65"
+          },
+          "engine": "3.13.0",
+          "core_version": "0.4.7",
+          "wheel_sha256": "a695e1c72c95a76d741d9b3936326b5efbf25b2ba481e718ac4ba2329282bc64",
+          "scorer_id": "openmotion.common_task_score.v3",
+          "contract_sha256": "90a368aed822e106fd3fc2ccfe9f866e6e5c36680679b2a58389866b07ef3b17",
+          "source_scope": "Accepted 0.4.7 requalification of retained original raw traces; no new controller rollouts.",
+          "outcomes": [
+            {
+              "task": "flat_tracking",
+              "initial_state": 71001,
+              "success": true,
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "fc9802d517514bdec46f199b039b0e5199e8f0529f029452ce309cafdf177fab",
+              "raw_trace_sha256": "1c034d484bc47c6f6ff793464d370eaff508be8d79c255a848b86132472532e4",
+              "execution_protocol_sha256": "051e4e56615defb55d41ba41ac63ac961a033dcb832443c2465890f648d73ce8",
+              "prior_task_success": null,
+              "prior_missing_evidence": [
+                "ValueError: frictionless_contact_dimension_unsupported"
+              ],
+              "metrics": {
+                "height_m": 0.72,
+                "forward_heights": 7.354059424677092,
+                "max_tilt_rad": 0.04140174885969496,
+                "max_lateral_H": 0.126213884688111,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.26474613928837804,
+                "tracking_rmse_mps": 0.05716547058065467,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.0608936253021804
+              }
+            },
+            {
+              "task": "flat_tracking",
+              "initial_state": 71002,
+              "success": true,
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "fc9802d517514bdec46f199b039b0e5199e8f0529f029452ce309cafdf177fab",
+              "raw_trace_sha256": "a5f0aaa4e4a68a0f805370e836d6ada8dfe45fe9cfa97e46653bce31ac26e9b3",
+              "execution_protocol_sha256": "051e4e56615defb55d41ba41ac63ac961a033dcb832443c2465890f648d73ce8",
+              "prior_task_success": null,
+              "prior_missing_evidence": [
+                "ValueError: frictionless_contact_dimension_unsupported"
+              ],
+              "metrics": {
+                "height_m": 0.72,
+                "forward_heights": 7.354390507991902,
+                "max_tilt_rad": 0.04506167731110336,
+                "max_lateral_H": 0.12360894229335287,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.2647580582877112,
+                "tracking_rmse_mps": 0.057270636313449225,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.06091270943556509
+              }
+            },
+            {
+              "task": "flat_tracking",
+              "initial_state": 71003,
+              "success": true,
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "fc9802d517514bdec46f199b039b0e5199e8f0529f029452ce309cafdf177fab",
+              "raw_trace_sha256": "f62e2be55bc3325d6781eaacc07039b41f5005eebf75566780b632d8e401dd53",
+              "execution_protocol_sha256": "26fc294d7a49334f3cac36bf73331015728718746413b0ed61465e0ce7a3bc65",
+              "prior_task_success": null,
+              "prior_missing_evidence": [
+                "ValueError: frictionless_contact_dimension_unsupported"
+              ],
+              "metrics": {
+                "height_m": 0.72,
+                "forward_heights": 7.353335989436917,
+                "max_tilt_rad": 0.04216123807742746,
+                "max_lateral_H": 0.12462037612257096,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.26472009561973175,
+                "tracking_rmse_mps": 0.05735837867364438,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.05637573257291684
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/FINAL_COMPACT_RESULTS.json",
+              "sha256": "621270dc89e72fc719068b337e0f4ab06443f94fa30c4f10dcdd2e38b3c6e8df"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/ROOT_FINAL_ACCEPTANCE.json",
+              "sha256": "0c60d098e66ae115f0bbf28a5fb7fc02aad105ee95a9537f7b94cad15d5a82ae"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/SIX_TRIAL_SUMMARY.json",
+              "sha256": "9582c15ac6dd54c9a60e2bc9bba6c78addca689cfad4922a9be69d0c4551cb0c"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/qualification047/MODULE_IDENTITY.json",
+              "sha256": "4fd2775b499993084598cb8fc009eee5db1a58c3a9e4aa41596509a527b98c4d"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/qualification047/PROTECTED_IDENTITIES.json",
+              "sha256": "0830dd6417cf814cd78e82620f374e050d4a2e3205e6d76e59f40f5f581cd9b0"
+            },
+            {
+              "path": "quality/agile_t1_20261202/shared_flat_development/qualification047/SUMMARY.json",
+              "sha256": "f8c9924a26e37354f12a61640ec1400806facbdb26938e5b820d3f0c2fab9c55"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "playground_g1",
+      "name": "MuJoCo Playground G1 frozen policy",
+      "primary_family": "reward_rl",
+      "role": "frozen_policy_execution_controller",
+      "implementation_relation": "Distinct released controller on the shared G1 motor-PD deployment; native callback startup trajectory equivalence is not claimed.",
+      "entry_points": [
+        {
+          "kind": "explicit_shared_plant_protocol",
+          "path": "integrations/agile_t1/run_common.py"
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "common_flat_development_shared_motor_pd_g1_20261202",
+          "body": "unitree_g1",
+          "profile": "shared_motor_pd_v1",
+          "development_only": true,
+          "six_task_qualification": false,
+          "task_scope": "One flat_tracking task, three development initial states; AGILE 3/3, Playground 0/3; no training-seed or six-task inference.",
+          "common_tasks_qualified": [
+            "flat_tracking"
+          ],
+          "development_initials": [
+            71001,
+            71002,
+            71003
+          ],
+          "initial_states": 3,
+          "trial_count": 3,
+          "independent_unit": "development_initial_state",
+          "engine": "3.13.0",
+          "core_version": "0.4.7",
+          "wheel_sha256": "a695e1c72c95a76d741d9b3936326b5efbf25b2ba481e718ac4ba2329282bc64",
+          "normalization_height_m": 0.755,
+          "requested_speed_mps": 0.32657972992823664,
+          "native_agile_height_condition_m": 0.74,
+          "native_height_is_common_requested_height": false,
+          "PG_clock_boundary": {
+            "common_first_event_s": 0.0,
+            "common_period_s": 0.02,
+            "native_callback_counter_initial": 0,
+            "native_inference_callback_indices": "10,20,30,...",
+            "native_first_physical_time": "Not established from source alone; callback may also run in forward/viewer operations",
+            "conditional_one_callback_per_physics_step_first_s": 0.018,
+            "audit_alignment": "Original unmodified get_obs/get_control inference branch, counter aligned to each recorded evaluation index; native viewer/startup sequence is not claimed equivalent"
+          },
+          "historical_zero_phase_scope": "The shared PG adapter includes a zero-command phase override absent from this native G1 callback. All flat commands have nonzero norm, so that branch was never used; native equivalence of zero-command tasks is not established.",
+          "public_phase_correction": {
+            "new_controller_rollouts": 0,
+            "historical_trials_unchanged": true,
+            "regression_sha256": "13bb2b9957b93fe791c9fb0de62bb642fb5287831ad5c9579ebb6f8f9f2698c1",
+            "current_source_sha256": "191e1a8d29927380b428706de6b5bd8b5e36a51f327170c8f17b81130fc3e854"
+          },
+          "source_scope": "Three fixed development resets per distinct public controller on one shared G1 physical deployment; no native viewer-startup trajectory equivalence, no training-seed inference, no six-task claim",
+          "outcomes": [
+            {
+              "task": "flat_tracking",
+              "initial_state": 71001,
+              "success": false,
+              "failure_gates": [
+                "lateral",
+                "speed_error"
+              ],
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "52870175e31215131280af875d4483b5bbbfbc5b04687fbae71df19a17fe7e59",
+              "raw_trace_sha256": "5723dc9ff343690659754e75195339f0f91d4fd5887079cda922ac21e4812403",
+              "execution_protocol_sha256": "aed79e908b77f6511d569d0e5cd41f4d3222909819c3f875699b88cbc48baf17",
+              "metrics": {
+                "height_m": 0.755,
+                "forward_heights": 8.689105406236354,
+                "max_tilt_rad": 0.12705222665548657,
+                "max_lateral_H": 3.1596556055983496,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.3280137290854258,
+                "tracking_rmse_mps": 0.13737455611050717,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.33027443960955094
+              }
+            },
+            {
+              "task": "flat_tracking",
+              "initial_state": 71002,
+              "success": false,
+              "failure_gates": [
+                "lateral",
+                "speed_error"
+              ],
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "52870175e31215131280af875d4483b5bbbfbc5b04687fbae71df19a17fe7e59",
+              "raw_trace_sha256": "c174e13822f085e3fab5109f4149c42a52b6418eff424ae6ca78654adb24032e",
+              "execution_protocol_sha256": "f5106dff78aa21c1ee684e34ec894b1e7b249a202ee271aa90a0f07c8a2d7b16",
+              "metrics": {
+                "height_m": 0.755,
+                "forward_heights": 8.668958557948,
+                "max_tilt_rad": 0.12977585166827849,
+                "max_lateral_H": 3.191233737175733,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.3272531855625404,
+                "tracking_rmse_mps": 0.1386926504863243,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.25599627018233206
+              }
+            },
+            {
+              "task": "flat_tracking",
+              "initial_state": 71003,
+              "success": false,
+              "failure_gates": [
+                "lateral",
+                "speed_error"
+              ],
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "52870175e31215131280af875d4483b5bbbfbc5b04687fbae71df19a17fe7e59",
+              "raw_trace_sha256": "a072e6bb6499f5e31373d28c2d630f5fd78c93c8988323418c3110e4b735f927",
+              "execution_protocol_sha256": "f5106dff78aa21c1ee684e34ec894b1e7b249a202ee271aa90a0f07c8a2d7b16",
+              "metrics": {
+                "height_m": 0.755,
+                "forward_heights": 8.733043883009433,
+                "max_tilt_rad": 0.13193192965009798,
+                "max_lateral_H": 3.205854756714334,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.32967240658360947,
+                "tracking_rmse_mps": 0.1368237434976877,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.2607439236318231
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/FINAL_COMPACT_RESULTS.json",
+              "sha256": "ef8995f7f69147aa26570c1ad7cddfd860f5b824bc5daaa3008393aad85a7441"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/FINAL_IDENTITIES.json",
+              "sha256": "37706066898fee57d2c7b8e1f988e38acaa00032a9c8b386faacfbc968eee3f3"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/INDEPENDENT_REPLAY.json",
+              "sha256": "663b1696f57e4334fd1d9b869e0944e60fc95352048279b3cc2d079091923b22"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/NATIVE_POLICY_EVENT_AUDIT.json",
+              "sha256": "4681a82c3526fcb1359d600347cdf0245dc1ac5403a09fc97c0913bc793b02e0"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/ROOT_FINAL_ACCEPTANCE.json",
+              "sha256": "4fc706613449430a983a39aa2787202f9a5f9cafbb00ab700961ff9042ab0081"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/root_remote_check.py",
+              "sha256": "c5016268a2c14cb69b4c1e3710a9fa267c6212bf94dc8ce0a31b25ba8fecc7a4"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/public_phase_regression/REGRESSION_RESULT.json",
+              "sha256": "13bb2b9957b93fe791c9fb0de62bb642fb5287831ad5c9579ebb6f8f9f2698c1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agile_g1",
+      "name": "AGILE G1 velocity policy",
+      "primary_family": "reward_rl",
+      "role": "frozen_policy_execution_controller",
+      "implementation_relation": "Distinct released controller on the shared G1 motor-PD deployment; native callback startup trajectory equivalence is not claimed.",
+      "entry_points": [
+        {
+          "kind": "explicit_shared_plant_protocol",
+          "path": "integrations/agile_t1/run_common.py"
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "common_flat_development_shared_motor_pd_g1_20261202",
+          "body": "unitree_g1",
+          "profile": "shared_motor_pd_v1",
+          "development_only": true,
+          "six_task_qualification": false,
+          "task_scope": "One flat_tracking task, three development initial states; AGILE 3/3, Playground 0/3; no training-seed or six-task inference.",
+          "common_tasks_qualified": [
+            "flat_tracking"
+          ],
+          "development_initials": [
+            71001,
+            71002,
+            71003
+          ],
+          "initial_states": 3,
+          "trial_count": 3,
+          "independent_unit": "development_initial_state",
+          "engine": "3.13.0",
+          "core_version": "0.4.7",
+          "wheel_sha256": "a695e1c72c95a76d741d9b3936326b5efbf25b2ba481e718ac4ba2329282bc64",
+          "normalization_height_m": 0.755,
+          "requested_speed_mps": 0.32657972992823664,
+          "native_agile_height_condition_m": 0.74,
+          "native_height_is_common_requested_height": false,
+          "PG_clock_boundary": {
+            "common_first_event_s": 0.0,
+            "common_period_s": 0.02,
+            "native_callback_counter_initial": 0,
+            "native_inference_callback_indices": "10,20,30,...",
+            "native_first_physical_time": "Not established from source alone; callback may also run in forward/viewer operations",
+            "conditional_one_callback_per_physics_step_first_s": 0.018,
+            "audit_alignment": "Original unmodified get_obs/get_control inference branch, counter aligned to each recorded evaluation index; native viewer/startup sequence is not claimed equivalent"
+          },
+          "historical_zero_phase_scope": "The shared PG adapter includes a zero-command phase override absent from this native G1 callback. All flat commands have nonzero norm, so that branch was never used; native equivalence of zero-command tasks is not established.",
+          "public_phase_correction": {
+            "new_controller_rollouts": 0,
+            "historical_trials_unchanged": true,
+            "regression_sha256": "13bb2b9957b93fe791c9fb0de62bb642fb5287831ad5c9579ebb6f8f9f2698c1",
+            "current_source_sha256": "191e1a8d29927380b428706de6b5bd8b5e36a51f327170c8f17b81130fc3e854"
+          },
+          "source_scope": "Three fixed development resets per distinct public controller on one shared G1 physical deployment; no native viewer-startup trajectory equivalence, no training-seed inference, no six-task claim",
+          "outcomes": [
+            {
+              "task": "flat_tracking",
+              "initial_state": 71001,
+              "success": true,
+              "failure_gates": [],
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "52870175e31215131280af875d4483b5bbbfbc5b04687fbae71df19a17fe7e59",
+              "raw_trace_sha256": "b9bb3a1c7478b6c24e9d8f332a4a741c06b1c0b436c1f6247a42bdcac585c03a",
+              "execution_protocol_sha256": "f5106dff78aa21c1ee684e34ec894b1e7b249a202ee271aa90a0f07c8a2d7b16",
+              "metrics": {
+                "height_m": 0.755,
+                "forward_heights": 8.014357198674952,
+                "max_tilt_rad": 0.1182928828743233,
+                "max_lateral_H": 0.06201087707331026,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.3025419842499825,
+                "tracking_rmse_mps": 0.061314379834712,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.0189779727938868
+              }
+            },
+            {
+              "task": "flat_tracking",
+              "initial_state": 71002,
+              "success": true,
+              "failure_gates": [],
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "52870175e31215131280af875d4483b5bbbfbc5b04687fbae71df19a17fe7e59",
+              "raw_trace_sha256": "5a1feda1a9e9cd7b0ca858c9f71fb3398043c4999fa3997d8bec775779dff767",
+              "execution_protocol_sha256": "f5106dff78aa21c1ee684e34ec894b1e7b249a202ee271aa90a0f07c8a2d7b16",
+              "metrics": {
+                "height_m": 0.755,
+                "forward_heights": 8.061939860902738,
+                "max_tilt_rad": 0.09821016275134947,
+                "max_lateral_H": 0.06897806451320682,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.30433822974908153,
+                "tracking_rmse_mps": 0.05594680236684656,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.021373698743621883
+              }
+            },
+            {
+              "task": "flat_tracking",
+              "initial_state": 71003,
+              "success": true,
+              "failure_gates": [],
+              "duration_s": 19.999999999999794,
+              "validator_id": "openmotion.native_mujoco_flat_evidence.v4",
+              "model_sha256": "52870175e31215131280af875d4483b5bbbfbc5b04687fbae71df19a17fe7e59",
+              "raw_trace_sha256": "f006e51b39622ba96d3d33a041261447117231bc8417a27a4045204806c420cc",
+              "execution_protocol_sha256": "f5106dff78aa21c1ee684e34ec894b1e7b249a202ee271aa90a0f07c8a2d7b16",
+              "metrics": {
+                "height_m": 0.755,
+                "forward_heights": 8.046016247183156,
+                "max_tilt_rad": 0.10163104664537256,
+                "max_lateral_H": 0.06451309143661904,
+                "horizon_completed": true,
+                "mean_forward_speed_mps": 0.30373711333116726,
+                "tracking_rmse_mps": 0.057123685824294355,
+                "command_delivery_verified": true,
+                "final_speed_error_mps": 0.0230570428160895
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/FINAL_COMPACT_RESULTS.json",
+              "sha256": "ef8995f7f69147aa26570c1ad7cddfd860f5b824bc5daaa3008393aad85a7441"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/FINAL_IDENTITIES.json",
+              "sha256": "37706066898fee57d2c7b8e1f988e38acaa00032a9c8b386faacfbc968eee3f3"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/INDEPENDENT_REPLAY.json",
+              "sha256": "663b1696f57e4334fd1d9b869e0944e60fc95352048279b3cc2d079091923b22"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/NATIVE_POLICY_EVENT_AUDIT.json",
+              "sha256": "4681a82c3526fcb1359d600347cdf0245dc1ac5403a09fc97c0913bc793b02e0"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/ROOT_FINAL_ACCEPTANCE.json",
+              "sha256": "4fc706613449430a983a39aa2787202f9a5f9cafbb00ab700961ff9042ab0081"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/actual_shared_flat/root_remote_check.py",
+              "sha256": "c5016268a2c14cb69b4c1e3710a9fa267c6212bf94dc8ce0a31b25ba8fecc7a4"
+            },
+            {
+              "path": "quality/agile_g1_common_20261202/public_phase_regression/REGRESSION_RESULT.json",
+              "sha256": "13bb2b9957b93fe791c9fb0de62bb642fb5287831ad5c9579ebb6f8f9f2698c1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed_extensions": [
+    "supermimic_paired_horizons",
+    "t1_common_flat_development",
+    "g1_common_flat_development"
+  ],
+  "source_snapshot": {
+    "baseline": {
+      "path": "quality/execution_catalog_update_20261202/packaged_execution_records_before.json",
+      "sha256": "55024598260bf2cdb5a8258058676862d2259adcb6bb75b1997bc117d2d48a1a"
+    },
+    "accepted_refreshes": [
+      {
+        "path": "quality/mpc_terrain_adapter_20261202/PAPER_EVIDENCE.json",
+        "packaged_sha256": "6adddd8a36ab8504cf80d4c74abb20f9f325e8122385a23acdcba8a1e1136402",
+        "current_sha256": "a0953d5022e4677f35b8b05f3080aed21435e19cd7f298bbd0b2079cc16f191f",
+        "acceptance": {
+          "path": "quality/execution_catalog_update_20261202/ROOT_SOURCE_REFRESH_ACCEPTANCE.json",
+          "sha256": "b7cd5ae2f21de8961674428be4ef5020213b0ea99941664701142224158b3572"
+        },
+        "original_summary_preimage_available": false
+      }
+    ]
+  },
+  "source_identity_drift_requires_review": []
+}

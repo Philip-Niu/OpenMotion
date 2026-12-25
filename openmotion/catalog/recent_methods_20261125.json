@@ -1,0 +1,1176 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-11-25",
+  "selection_policy": {
+    "en": "Purposeful coverage of influential locomotion/control mechanisms, recent cross-body trackers and reusable infrastructure; no popularity ranking or claim of completeness.",
+    "zh": "按有影响的运动／控制机制、近期跨本体跟踪与可复用基础设施择要覆盖；不按网页热度排名，也不声称穷尽。"
+  },
+  "evidence_policy": {
+    "en": "Remote official-source review only. code_checked means README/repository metadata inspected, not executed or integrated. Unknown license/weights fields are intentional. Paper/project URLs are distinguished by paper_status and notes.",
+    "zh": "仅远程检查官方来源。code_checked表示检查README／仓库元数据，不代表执行或集成。未知许可／权重字段是明确保留的不确定性。论文／项目链接通过状态与备注区分。"
+  },
+  "integration_contract": {
+    "en": "Before runtime acceptance: pin code and data revisions, robot model and actuator semantics; record observations/actions, scaling, cadence, reset and native initialization; verify one replayable rollout and full task criteria. Model-based training world models are not automatically online planners.",
+    "zh": "运行验收前：固定代码与数据版本、本体模型及执行器语义；记录观测／动作、缩放、频率、复位与原生初始化；验证可重放轨迹及完整任务判据。训练用世界模型不自动等于在线规划器。"
+  },
+  "items": [
+    {
+      "id": "supermimic",
+      "name": "SuperMimic",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "model_based_learning",
+        "differentiable_world_model"
+      ],
+      "official_repository": "https://github.com/HybridRobotics/supermimic",
+      "paper_url": "https://arxiv.org/abs/2610.28480",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/HybridRobotics/supermimic",
+        "https://arxiv.org/abs/2610.28480",
+        "https://raw.githubusercontent.com/HybridRobotics/supermimic/main/pyproject.toml",
+        "https://raw.githubusercontent.com/HybridRobotics/mjlab_research/main/pyproject.toml"
+      ],
+      "expected_robot": {
+        "en": "Unitree G1",
+        "zh": "本体：Unitree G1"
+      },
+      "expected_simulator": {
+        "en": "mjlab_research / MuJoCo Warp",
+        "zh": "仿真后端：mjlab_research / MuJoCo Warp"
+      },
+      "inputs": {
+        "en": "Robot state and motion reference; simulator transitions for training",
+        "zh": "输入：机器人状态、动作参考；训练期仿真转移"
+      },
+      "outputs": {
+        "en": "Motion-tracking actions and learned dynamics",
+        "zh": "输出：跟踪动作与学习动力学"
+      },
+      "source_license": "Apache-2.0",
+      "weights_status": "README playback uses W&B run; public pretrained download not verified",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Priority candidate. Official code released; use sibling HybridRobotics/mjlab_research. GenCoord and MaxCoord G1 tasks.",
+        "zh": "优先候选；官方代码已发布；依赖同级mjlab_research；存在G1广义坐标与最大坐标任务。"
+      },
+      "paper_version": "v3 2026-11-19",
+      "official_dependency_spec": {
+        "source_url": "https://raw.githubusercontent.com/HybridRobotics/supermimic/main/pyproject.toml",
+        "python": ">=3.13,<3.14",
+        "build": "uv_build>=0.8.19,<0.9.0",
+        "direct_dependencies": [
+          "mjlab",
+          "ruff>=0.14.10",
+          "viser>=1.0.24"
+        ],
+        "uv_source": {
+          "mjlab": {
+            "path": "../mjlab_research",
+            "editable": true
+          }
+        },
+        "required_task_ids": [
+          "SuperMimic-GenCoord-G1",
+          "SuperMimic-MaxCoord-G1"
+        ],
+        "companion_source": "https://raw.githubusercontent.com/HybridRobotics/mjlab_research/main/pyproject.toml",
+        "companion_observed_version": "1.6.0",
+        "companion_observed_selected_dependencies": [
+          "torch>=2.14.0",
+          "warp-lang>=1.15.0",
+          "mujoco-warp~=4.0.1",
+          "mujoco-core[rendering]~=4.0.1",
+          "rsl-rl-lib==5.5.2"
+        ],
+        "version_warning": {
+          "en": "These are mutable remote main declarations observed during review, not a commit-pinned historical dependency lock. Freeze both repository SHAs and uv.lock before acceptance; optional CPU torch does not prove CPU world-model training support.",
+          "zh": "这是审查时读取的可变远程main声明，不是固定提交的历史依赖锁。验收前须固定两个仓库SHA及uv.lock；可选CPU版torch并不证明支持CPU世界模型训练。"
+        }
+      }
+    },
+    {
+      "id": "morphmimic",
+      "name": "MorphMimic",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "model_based_learning",
+        "cross_body",
+        "morphology_conditioning"
+      ],
+      "official_repository": "https://github.com/lzyang2000/morphmimic",
+      "paper_url": "https://lzyang2000.github.io/morphmimic/static/morphmimic.pdf",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/lzyang2000/morphmimic",
+        "https://lzyang2000.github.io/morphmimic/static/morphmimic.pdf"
+      ],
+      "expected_robot": {
+        "en": "G1 / AgiBot X2 Ultra / Booster T2",
+        "zh": "本体：G1 / AgiBot X2 Ultra / Booster T2"
+      },
+      "expected_simulator": {
+        "en": "MuJoCo / mjlab lineage",
+        "zh": "仿真后端：MuJoCo / mjlab lineage"
+      },
+      "inputs": {
+        "en": "Proprioception, motion or human tracking, morphology descriptor",
+        "zh": "输入：本体感知、动作或人体追踪、形态描述"
+      },
+      "outputs": {
+        "en": "Shared motion-tracking policy actions",
+        "zh": "输出：共享策略动作"
+      },
+      "source_license": "Apache-2.0; vendored models retain own licenses",
+      "weights_status": "v0.1 pretrained policy linked",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Independent SuperMimic reimplementation lineage; do not identify it as official SuperMimic.",
+        "zh": "基于独立SuperMimic复现；不是SuperMimic官方实现。"
+      }
+    },
+    {
+      "id": "mimicall",
+      "name": "MimicAll",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "cross_body",
+        "structured_embodiment_conditioning"
+      ],
+      "official_repository": null,
+      "paper_url": "https://arxiv.org/abs/2610.33508",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://arxiv.org/abs/2610.33508"
+      ],
+      "expected_robot": {
+        "en": "16 humanoid families reported",
+        "zh": "本体：16 humanoid families reported"
+      },
+      "expected_simulator": {
+        "en": "not_verified",
+        "zh": "仿真后端：not_verified"
+      },
+      "inputs": {
+        "en": "Body structure/morphology/dynamics descriptor and tracking reference",
+        "zh": "输入：本体结构／形态／动力学描述与跟踪参考"
+      },
+      "outputs": {
+        "en": "Cross-humanoid tracking policy",
+        "zh": "输出：跨人形跟踪策略"
+      },
+      "source_license": "not_verified",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "research",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Paper verified; official repository and released weights not verified.",
+        "zh": "论文已核验；尚未核验官方代码及权重。"
+      }
+    },
+    {
+      "id": "sonic",
+      "name": "GEAR-SONIC",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "multi_motion",
+        "teleoperation"
+      ],
+      "official_repository": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+      "paper_url": "https://arxiv.org/abs/2511.07820",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/NVlabs/GR00T-WholeBodyControl",
+        "https://arxiv.org/abs/2511.07820"
+      ],
+      "expected_robot": {
+        "en": "Unitree G1",
+        "zh": "本体：Unitree G1"
+      },
+      "expected_simulator": {
+        "en": "Isaac Lab training; MuJoCo deployment",
+        "zh": "仿真后端：Isaac Lab training; MuJoCo deployment"
+      },
+      "inputs": {
+        "en": "Proprioception and motion/VR commands",
+        "zh": "输入：本体感知与动作／VR指令"
+      },
+      "outputs": {
+        "en": "Whole-body policy actions",
+        "zh": "输出：全身策略动作"
+      },
+      "source_license": "Apache-2.0",
+      "weights_status": "https://huggingface.co/nvidia/GEAR-SONIC",
+      "weight_license": "NVIDIA Open Model License",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Code and weights have separate licenses.",
+        "zh": "代码与模型权重许可证不同。"
+      }
+    },
+    {
+      "id": "twist2",
+      "name": "TWIST2",
+      "role": "research_system",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "teleoperation",
+        "data_collection"
+      ],
+      "official_repository": "https://github.com/amazon-far/TWIST2",
+      "paper_url": "https://arxiv.org/abs/2511.02832",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/amazon-far/TWIST2",
+        "https://arxiv.org/abs/2511.02832"
+      ],
+      "expected_robot": {
+        "en": "Unitree G1",
+        "zh": "本体：Unitree G1"
+      },
+      "expected_simulator": {
+        "en": "Native G1 MuJoCo model; qualified CPU runtime with 1 ms physics, 100 Hz policy and 50 Hz reference updates",
+        "zh": "原生 G1 MuJoCo 模型；已验证 CPU 运行环境，物理步长 1 ms、策略更新 100 Hz、参考更新 50 Hz"
+      },
+      "inputs": {
+        "en": "Human tracking or offline motion and robot observations",
+        "zh": "输入：人体追踪或离线动作与机器人观测"
+      },
+      "outputs": {
+        "en": "Whole-body control and recorded robot data",
+        "zh": "输出：全身控制及机器人采集数据"
+      },
+      "source_license": "MIT at repository root; external NVIDIA-noticed tensor helpers and separate model terms retained",
+      "weights_status": "Pinned official ONNX hash verified; CPU inference and native-model 15s replay executed",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "qualified_cpu_deterministic_deployment_smoke",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "A deterministic CPU port passed complete reference/observation/action checks and one 15 s physical replay on the released walking example. The replay is deployment qualification, separate from the fixed native velocity-control benchmark.",
+        "zh": "确定性 CPU 移植通过完整参考、观测与动作核对，并在发布的行走示例上完成一次 15 s 物理回放。该回放属于部署验证，与固定原生速度控制基准分别记录。"
+      },
+      "runtime_manifest": "twist2_release_v1.json",
+      "runtime_evidence": "experiments/twist2_native_smoke_v1"
+    },
+    {
+      "id": "phc",
+      "name": "PHC",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "motion_tracking"
+      ],
+      "official_repository": "https://github.com/ZhengyiLuo/PHC",
+      "paper_url": "https://arxiv.org/abs/2305.06456",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/ZhengyiLuo/PHC",
+        "https://arxiv.org/abs/2305.06456"
+      ],
+      "expected_robot": {
+        "en": "SMPL simulated avatar",
+        "zh": "本体：SMPL simulated avatar"
+      },
+      "expected_simulator": {
+        "en": "Isaac Gym",
+        "zh": "仿真后端：Isaac Gym"
+      },
+      "inputs": {
+        "en": "Reference/state or velocity command according to method",
+        "zh": "输入：SMPL/参考动作、当前人形状态"
+      },
+      "outputs": {
+        "en": "Policy actions",
+        "zh": "输出：通用动作跟踪与恢复"
+      },
+      "source_license": "not_verified",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "asap",
+      "name": "ASAP",
+      "role": "method",
+      "primary_family": "reward_rl",
+      "cross_labels": [
+        "dynamics_alignment"
+      ],
+      "official_repository": "https://github.com/LeCAR-Lab/ASAP",
+      "paper_url": "https://arxiv.org/abs/2502.01143",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/LeCAR-Lab/ASAP",
+        "https://arxiv.org/abs/2502.01143"
+      ],
+      "expected_robot": {
+        "en": "Unitree G1",
+        "zh": "本体：Unitree G1"
+      },
+      "expected_simulator": {
+        "en": "Isaac Gym / Isaac Sim / Genesis transfer studies",
+        "zh": "仿真后端：Isaac Gym / Isaac Sim / Genesis transfer studies"
+      },
+      "inputs": {
+        "en": "Reference/state or velocity command according to method",
+        "zh": "输入：仿真策略、真机轨迹误差"
+      },
+      "outputs": {
+        "en": "Policy actions",
+        "zh": "输出：delta-action 模型及对齐后策略"
+      },
+      "source_license": "MIT",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "extreme_parkour",
+      "name": "Extreme Parkour",
+      "role": "method",
+      "primary_family": "reward_rl",
+      "cross_labels": [
+        "perception"
+      ],
+      "official_repository": "https://github.com/chengxuxin/extreme-parkour",
+      "paper_url": "https://arxiv.org/abs/2309.14341",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/chengxuxin/extreme-parkour",
+        "https://arxiv.org/abs/2309.14341"
+      ],
+      "expected_robot": {
+        "en": "Quadruped",
+        "zh": "本体：Quadruped"
+      },
+      "expected_simulator": {
+        "en": "Isaac Gym",
+        "zh": "仿真后端：Isaac Gym"
+      },
+      "inputs": {
+        "en": "Reference/state or velocity command according to method",
+        "zh": "输入：深度/地形感知、本体状态、目标"
+      },
+      "outputs": {
+        "en": "Policy actions",
+        "zh": "输出：复杂障碍运动动作"
+      },
+      "source_license": "not_verified",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "walk_these_ways",
+      "name": "Walk These Ways",
+      "role": "method",
+      "primary_family": "reward_rl",
+      "cross_labels": [
+        "gait_conditioning"
+      ],
+      "official_repository": "https://github.com/Improbable-AI/walk-these-ways",
+      "paper_url": "https://arxiv.org/abs/2212.03238",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/Improbable-AI/walk-these-ways",
+        "https://arxiv.org/abs/2212.03238"
+      ],
+      "expected_robot": {
+        "en": "Unitree Go1",
+        "zh": "本体：Unitree Go1"
+      },
+      "expected_simulator": {
+        "en": "Isaac Gym",
+        "zh": "仿真后端：Isaac Gym"
+      },
+      "inputs": {
+        "en": "Reference/state or velocity command according to method",
+        "zh": "输入：速度与可解释步态参数"
+      },
+      "outputs": {
+        "en": "Policy actions",
+        "zh": "输出：条件化四足动作"
+      },
+      "source_license": "not_verified",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "rma",
+      "name": "RMA",
+      "role": "method",
+      "primary_family": "reward_rl",
+      "cross_labels": [
+        "history_adaptation",
+        "privileged_training"
+      ],
+      "official_repository": null,
+      "paper_url": "https://arxiv.org/abs/2107.04034",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://arxiv.org/abs/2107.04034",
+        "https://www.roboticsproceedings.org/rss17/p011.html"
+      ],
+      "expected_robot": {
+        "en": "Unitree A1",
+        "zh": "本体：Unitree A1"
+      },
+      "expected_simulator": {
+        "en": "Simulation training; A1 deployment",
+        "zh": "仿真后端：Simulation training; A1 deployment"
+      },
+      "inputs": {
+        "en": "Reference/state or velocity command according to method",
+        "zh": "输入：本体观测历史、命令；训练期特权环境参数"
+      },
+      "outputs": {
+        "en": "Policy actions",
+        "zh": "输出：在线适应潜变量与动作"
+      },
+      "source_license": "not_verified",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "research",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Existing primary citation reused; repository inspected when linked. RMA official RSS proceedings checked.",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "maskedmimic",
+      "name": "MaskedMimic",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "masked_conditioning",
+        "motion_inpainting"
+      ],
+      "official_repository": "https://github.com/NVlabs/ProtoMotions",
+      "paper_url": "https://arxiv.org/abs/2409.14393",
+      "paper_status": "primary_paper_verified",
+      "source_urls": [
+        "https://github.com/NVlabs/ProtoMotions",
+        "https://research.nvidia.com/labs/par/projects/maskedmimic/",
+        "https://arxiv.org/abs/2409.14393"
+      ],
+      "expected_robot": {
+        "en": "Simulated humanoid",
+        "zh": "本体：Simulated humanoid"
+      },
+      "expected_simulator": {
+        "en": "ProtoMotions backend must match method version",
+        "zh": "仿真后端：ProtoMotions backend must match method version"
+      },
+      "inputs": {
+        "en": "Partial motion goals and proprioception",
+        "zh": "输入：部分动作目标与本体感知"
+      },
+      "outputs": {
+        "en": "Physics-based character actions",
+        "zh": "输出：物理角色动作"
+      },
+      "source_license": "Apache-2.0 current framework; historical version must be pinned",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Current ProtoMotions is framework host, not a guarantee all historical MaskedMimic assets match current API.",
+        "zh": "当前框架并不保证历史MaskedMimic资产兼容。"
+      },
+      "project_url": "https://research.nvidia.com/labs/par/projects/maskedmimic/"
+    },
+    {
+      "id": "beyondmimic",
+      "name": "BeyondMimic",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "motion_tracking",
+        "guided_diffusion"
+      ],
+      "official_repository": "https://github.com/HybridRobotics/whole_body_tracking",
+      "paper_url": "https://arxiv.org/abs/2508.08241",
+      "paper_status": "primary_paper_verified",
+      "source_urls": [
+        "https://github.com/HybridRobotics/whole_body_tracking",
+        "https://beyondmimic.github.io/",
+        "https://arxiv.org/abs/2508.08241"
+      ],
+      "expected_robot": {
+        "en": "Unitree G1",
+        "zh": "本体：Unitree G1"
+      },
+      "expected_simulator": {
+        "en": "Historical Isaac Lab; maintained tracking in mjlab",
+        "zh": "仿真后端：Historical Isaac Lab; maintained tracking in mjlab"
+      },
+      "inputs": {
+        "en": "Motion reference and robot state; task cost for diffusion stage",
+        "zh": "输入：动作参考与机器人状态；扩散阶段任务代价"
+      },
+      "outputs": {
+        "en": "Tracking actions or guided synthesis",
+        "zh": "输出：跟踪动作或引导合成"
+      },
+      "source_license": "MIT historical tracker",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Official tracking repo is retired; README redirects maintained tracking to mjlab. Tracker repository is not entire guided-diffusion system.",
+        "zh": "官方旧跟踪仓库已退役，转至mjlab；跟踪代码不等于完整扩散系统。"
+      },
+      "project_url": "https://beyondmimic.github.io/"
+    },
+    {
+      "id": "falcon",
+      "name": "FALCON",
+      "role": "method",
+      "primary_family": "reward_rl",
+      "cross_labels": [
+        "dual_agent",
+        "force_adaptation",
+        "loco_manipulation"
+      ],
+      "official_repository": "https://github.com/LeCAR-Lab/FALCON",
+      "paper_url": "https://arxiv.org/abs/2505.06776",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/LeCAR-Lab/FALCON",
+        "https://arxiv.org/abs/2505.06776"
+      ],
+      "expected_robot": {
+        "en": "Humanoid; exact config to verify",
+        "zh": "本体：Humanoid; exact config to verify"
+      },
+      "expected_simulator": {
+        "en": "Isaac Gym",
+        "zh": "仿真后端：Isaac Gym"
+      },
+      "inputs": {
+        "en": "Locomotion command, end-effector goals and robot state",
+        "zh": "输入：运动指令、末端目标与机器人状态"
+      },
+      "outputs": {
+        "en": "Lower/upper-body agent actions",
+        "zh": "输出：上下肢双智能体动作"
+      },
+      "source_license": "MIT",
+      "weights_status": "not_verified",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "README includes release TODO boxes; file presence alone does not establish complete runnable release.",
+        "zh": "README仍有发布TODO；文件存在不能证明完整可运行。"
+      }
+    },
+    {
+      "id": "hover",
+      "name": "HOVER",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "teacher_student",
+        "multi_mode"
+      ],
+      "official_repository": "https://github.com/NVlabs/HOVER",
+      "paper_url": "https://arxiv.org/abs/2410.21229",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/NVlabs/HOVER",
+        "https://github.com/NVlabs/HOVER#generalist-vs-specialist-policy",
+        "https://arxiv.org/abs/2410.21229"
+      ],
+      "expected_robot": {
+        "en": "Unitree H1",
+        "zh": "本体：Unitree H1"
+      },
+      "expected_simulator": {
+        "en": "Isaac Lab 2.0 / Isaac Sim 4.5; MuJoCo sim2sim",
+        "zh": "仿真后端：Isaac Lab 2.0 / Isaac Sim 4.5; MuJoCo sim2sim"
+      },
+      "inputs": {
+        "en": "Masked body targets and proprioception",
+        "zh": "输入：掩码本体目标与本体感知"
+      },
+      "outputs": {
+        "en": "Neural whole-body actions",
+        "zh": "输出：神经全身动作"
+      },
+      "source_license": "Apache-2.0",
+      "weights_status": "README explicitly says no provided teacher policy",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Official repository paper link resolved to arXiv:2410.21229. README explicitly says no supplied teacher policy.",
+        "zh": "官方论文链接已解析至arXiv:2410.21229；README明确无提供的教师策略。"
+      }
+    },
+    {
+      "id": "metatron",
+      "name": "Metatron",
+      "role": "method",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "generative_policy",
+        "multi_motion",
+        "sparse_goals"
+      ],
+      "official_repository": "https://github.com/NVlabs/ProtoMotions",
+      "paper_url": "https://arxiv.org/abs/2610.38027",
+      "paper_status": "primary_paper_verified",
+      "source_urls": [
+        "https://github.com/NVlabs/ProtoMotions",
+        "https://research.nvidia.com/labs/par/projects/metatron/",
+        "https://arxiv.org/abs/2610.38027"
+      ],
+      "expected_robot": {
+        "en": "Unitree G1",
+        "zh": "本体：Unitree G1"
+      },
+      "expected_simulator": {
+        "en": "ProtoMotions native package",
+        "zh": "仿真后端：ProtoMotions native package"
+      },
+      "inputs": {
+        "en": "Motion, steering, path or sparse body goals and robot state",
+        "zh": "输入：动作、转向、路径或稀疏本体目标与状态"
+      },
+      "outputs": {
+        "en": "Whole-body actions",
+        "zh": "输出：全身动作"
+      },
+      "source_license": "Apache-2.0 framework",
+      "weights_status": "https://huggingface.co/nvidia/Metatron-v1",
+      "weight_license": "NVIDIA Open Model License",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "checkpoint_controller_adapter",
+      "notes": {
+        "en": "Official Oct28 2026 release; PDF fetch exceeded web limit; catalog uses official project/repo/model card.",
+        "zh": "官方2026年10月28日发布；PDF超网页工具大小限制，依据官方项目、仓库与模型卡登记。"
+      },
+      "project_url": "https://research.nvidia.com/labs/par/projects/metatron/"
+    },
+    {
+      "id": "legged_gym",
+      "name": "legged_gym",
+      "role": "framework",
+      "primary_family": null,
+      "cross_labels": [
+        "training_framework"
+      ],
+      "official_repository": "https://github.com/leggedrobotics/legged_gym",
+      "paper_url": "https://arxiv.org/abs/2109.11978",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/leggedrobotics/legged_gym",
+        "https://arxiv.org/abs/2109.11978"
+      ],
+      "expected_robot": {
+        "en": "Task-specific robots/characters",
+        "zh": "本体：Task-specific robots/characters"
+      },
+      "expected_simulator": {
+        "en": "Isaac Gym",
+        "zh": "仿真后端：Isaac Gym"
+      },
+      "inputs": {
+        "en": "Environment, algorithm and data configuration",
+        "zh": "输入：环境、算法与数据配置"
+      },
+      "outputs": {
+        "en": "Training/evaluation workflows and checkpoints",
+        "zh": "输出：训练／评测流程与权重"
+      },
+      "source_license": "not_verified",
+      "weights_status": "not_applicable_framework; individual checkpoints require separate review",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "training_entrypoint",
+      "notes": {
+        "en": "legged_gym recommends migration to Isaac Lab; LocoMuJoCo current README v1.2 includes SuperMimic; all framework compatibility is version-specific.",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "isaaclab",
+      "name": "Isaac Lab",
+      "role": "framework",
+      "primary_family": null,
+      "cross_labels": [
+        "training_framework"
+      ],
+      "official_repository": "https://github.com/isaac-sim/IsaacLab",
+      "paper_url": null,
+      "paper_status": "no_separate_paper_verified",
+      "source_urls": [
+        "https://github.com/isaac-sim/IsaacLab"
+      ],
+      "expected_robot": {
+        "en": "Task-specific robots/characters",
+        "zh": "本体：Task-specific robots/characters"
+      },
+      "expected_simulator": {
+        "en": "Multiple backends; pin version",
+        "zh": "仿真后端：Multiple backends; pin version"
+      },
+      "inputs": {
+        "en": "Environment, algorithm and data configuration",
+        "zh": "输入：环境、算法与数据配置"
+      },
+      "outputs": {
+        "en": "Training/evaluation workflows and checkpoints",
+        "zh": "输出：训练／评测流程与权重"
+      },
+      "source_license": "BSD-3 core; Apache-2.0 mimic; dependency-specific licenses",
+      "weights_status": "not_applicable_framework; individual checkpoints require separate review",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "training_entrypoint",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "mjlab",
+      "name": "mjlab",
+      "role": "framework",
+      "primary_family": null,
+      "cross_labels": [
+        "training_framework"
+      ],
+      "official_repository": "https://github.com/mujocolab/mjlab",
+      "paper_url": "https://arxiv.org/abs/2601.22074",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/mujocolab/mjlab",
+        "https://arxiv.org/abs/2601.22074"
+      ],
+      "expected_robot": {
+        "en": "Task-specific robots/characters",
+        "zh": "本体：Task-specific robots/characters"
+      },
+      "expected_simulator": {
+        "en": "MuJoCo Warp",
+        "zh": "仿真后端：MuJoCo Warp"
+      },
+      "inputs": {
+        "en": "Environment, algorithm and data configuration",
+        "zh": "输入：环境、算法与数据配置"
+      },
+      "outputs": {
+        "en": "Training/evaluation workflows and checkpoints",
+        "zh": "输出：训练／评测流程与权重"
+      },
+      "source_license": "Apache-2.0; inherited code notices",
+      "weights_status": "not_applicable_framework; individual checkpoints require separate review",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "training_entrypoint",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "mjlab_research",
+      "name": "mjlab_research",
+      "role": "framework",
+      "primary_family": null,
+      "cross_labels": [
+        "training_framework"
+      ],
+      "official_repository": "https://github.com/HybridRobotics/mjlab_research",
+      "paper_url": null,
+      "paper_status": "no_separate_paper_verified",
+      "source_urls": [
+        "https://github.com/HybridRobotics/mjlab_research"
+      ],
+      "expected_robot": {
+        "en": "Task-specific robots/characters",
+        "zh": "本体：Task-specific robots/characters"
+      },
+      "expected_simulator": {
+        "en": "MuJoCo Warp",
+        "zh": "仿真后端：MuJoCo Warp"
+      },
+      "inputs": {
+        "en": "Environment, algorithm and data configuration",
+        "zh": "输入：环境、算法与数据配置"
+      },
+      "outputs": {
+        "en": "Training/evaluation workflows and checkpoints",
+        "zh": "输出：训练／评测流程与权重"
+      },
+      "source_license": "not_verified",
+      "weights_status": "not_applicable_framework; individual checkpoints require separate review",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "training_entrypoint",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "locomujoco",
+      "name": "LocoMuJoCo",
+      "role": "benchmark_framework",
+      "primary_family": null,
+      "cross_labels": [
+        "training_framework"
+      ],
+      "official_repository": "https://github.com/robfiras/loco-mujoco",
+      "paper_url": "https://arxiv.org/abs/2311.02496",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/robfiras/loco-mujoco",
+        "https://arxiv.org/abs/2311.02496"
+      ],
+      "expected_robot": {
+        "en": "Task-specific robots/characters",
+        "zh": "本体：Task-specific robots/characters"
+      },
+      "expected_simulator": {
+        "en": "MuJoCo / MJX / MJWarp",
+        "zh": "仿真后端：MuJoCo / MJX / MJWarp"
+      },
+      "inputs": {
+        "en": "Environment, algorithm and data configuration",
+        "zh": "输入：环境、算法与数据配置"
+      },
+      "outputs": {
+        "en": "Training/evaluation workflows and checkpoints",
+        "zh": "输出：训练／评测流程与权重"
+      },
+      "source_license": "MIT; dataset/model terms separate",
+      "weights_status": "not_applicable_framework; individual checkpoints require separate review",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "task_protocol_and_training",
+      "notes": {
+        "en": "legged_gym recommends migration to Isaac Lab; LocoMuJoCo current README v1.2 includes SuperMimic; all framework compatibility is version-specific.",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "protomotions",
+      "name": "ProtoMotions3",
+      "role": "framework",
+      "primary_family": null,
+      "cross_labels": [
+        "training_framework"
+      ],
+      "official_repository": "https://github.com/NVlabs/ProtoMotions",
+      "paper_url": null,
+      "paper_status": "no_separate_paper_verified",
+      "source_urls": [
+        "https://github.com/NVlabs/ProtoMotions"
+      ],
+      "expected_robot": {
+        "en": "Task-specific robots/characters",
+        "zh": "本体：Task-specific robots/characters"
+      },
+      "expected_simulator": {
+        "en": "Multiple configured backends",
+        "zh": "仿真后端：Multiple configured backends"
+      },
+      "inputs": {
+        "en": "Environment, algorithm and data configuration",
+        "zh": "输入：环境、算法与数据配置"
+      },
+      "outputs": {
+        "en": "Training/evaluation workflows and checkpoints",
+        "zh": "输出：训练／评测流程与权重"
+      },
+      "source_license": "Apache-2.0 code; model licenses separate",
+      "weights_status": "not_applicable_framework; individual checkpoints require separate review",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "training_entrypoint",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "mimickit",
+      "name": "MimicKit",
+      "role": "framework",
+      "primary_family": null,
+      "cross_labels": [
+        "training_framework"
+      ],
+      "official_repository": "https://github.com/xbpeng/MimicKit",
+      "paper_url": null,
+      "paper_status": "no_separate_paper_verified",
+      "source_urls": [
+        "https://github.com/xbpeng/MimicKit"
+      ],
+      "expected_robot": {
+        "en": "Task-specific robots/characters",
+        "zh": "本体：Task-specific robots/characters"
+      },
+      "expected_simulator": {
+        "en": "Isaac Gym / Isaac Lab and configured engines",
+        "zh": "仿真后端：Isaac Gym / Isaac Lab and configured engines"
+      },
+      "inputs": {
+        "en": "Environment, algorithm and data configuration",
+        "zh": "输入：环境、算法与数据配置"
+      },
+      "outputs": {
+        "en": "Training/evaluation workflows and checkpoints",
+        "zh": "输出：训练／评测流程与权重"
+      },
+      "source_license": "Apache-2.0",
+      "weights_status": "not_applicable_framework; individual checkpoints require separate review",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "training_entrypoint",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "gmr",
+      "name": "GMR",
+      "role": "reference_provider",
+      "primary_family": "imitation_motion_prior",
+      "cross_labels": [
+        "cross_body_retargeting"
+      ],
+      "official_repository": "https://github.com/YanjieZe/GMR",
+      "paper_url": "https://arxiv.org/abs/2510.02252",
+      "paper_status": "primary_link_verified",
+      "source_urls": [
+        "https://github.com/YanjieZe/GMR",
+        "https://arxiv.org/abs/2510.02252"
+      ],
+      "expected_robot": {
+        "en": "Multiple humanoids",
+        "zh": "本体：Multiple humanoids"
+      },
+      "expected_simulator": {
+        "en": "MuJoCo robot model visualization; not dynamics policy",
+        "zh": "仿真后端：MuJoCo robot model visualization; not dynamics policy"
+      },
+      "inputs": {
+        "en": "Human motion and target robot model",
+        "zh": "输入：人体动作与目标机器人模型"
+      },
+      "outputs": {
+        "en": "Retargeted robot references",
+        "zh": "输出：重定向机器人参考"
+      },
+      "source_license": "MIT; robot assets retain own terms",
+      "weights_status": "not_applicable_geometric_reference_provider",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "reference_provider",
+      "notes": {
+        "en": "",
+        "zh": "仅登记研究与接入候选；不声称本地实现。"
+      }
+    },
+    {
+      "id": "bones_seed",
+      "name": "BONES-SEED",
+      "role": "dataset",
+      "primary_family": null,
+      "cross_labels": [
+        "motion_dataset"
+      ],
+      "official_repository": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+      "paper_url": null,
+      "paper_status": "no_separate_paper_verified",
+      "source_urls": [
+        "https://github.com/NVlabs/GR00T-WholeBodyControl"
+      ],
+      "expected_robot": {
+        "en": "G1 retargeted trajectories",
+        "zh": "本体：G1 retargeted trajectories"
+      },
+      "expected_simulator": {
+        "en": "MuJoCo trajectory representation",
+        "zh": "仿真后端：MuJoCo trajectory representation"
+      },
+      "inputs": {
+        "en": "Human motion collection",
+        "zh": "输入：人体动作集合"
+      },
+      "outputs": {
+        "en": "Training reference motion dataset",
+        "zh": "输出：训练动作参考数据"
+      },
+      "source_license": "not_verified_dataset_license",
+      "weights_status": "not_applicable_dataset",
+      "weight_license": "not_verified",
+      "review_stage": "code_checked",
+      "review_meaning": {
+        "en": "Official README/repository listing inspected remotely; no installation, execution or checkpoint compatibility accepted.",
+        "zh": "远程检查官方README／仓库目录；未安装、执行或验收权重兼容性。"
+      },
+      "openmotion_status": "not_implemented_by_this_catalog",
+      "candidate_layer": "reference_provider",
+      "notes": {
+        "en": "Official SONIC docs report dataset release; data license must be checked separately from code and model license.",
+        "zh": "数据许可须独立于代码和权重核验。"
+      }
+    }
+  ],
+  "count": 24
+}

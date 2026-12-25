@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="486pt" viewBox="0 0 864 486" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T17:26:31.257279</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 486 
+L 864 486 
+L 864 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 25.92 186.48 
+L 236.88 186.48 
+Q 242.64 186.48 242.64 180.72 
+L 242.64 108.72 
+Q 242.64 102.96 236.88 102.96 
+L 25.92 102.96 
+Q 20.16 102.96 20.16 108.72 
+L 20.16 180.72 
+Q 20.16 186.48 25.92 186.48 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #eaf4f3; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 25.92 282.96 
+L 236.88 282.96 
+Q 242.64 282.96 242.64 277.2 
+L 242.64 205.2 
+Q 242.64 199.44 236.88 199.44 
+L 25.92 199.44 
+Q 20.16 199.44 20.16 205.2 
+L 20.16 277.2 
+Q 20.16 282.96 25.92 282.96 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #eaf4f3; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 25.92 379.44 
+L 236.88 379.44 
+Q 242.64 379.44 242.64 373.68 
+L 242.64 301.68 
+Q 242.64 295.92 236.88 295.92 
+L 25.92 295.92 
+Q 20.16 295.92 20.16 301.68 
+L 20.16 373.68 
+Q 20.16 379.44 25.92 379.44 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #eaf4f3; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 280.08 155.52 
+L 568.8 155.52 
+Q 574.56 155.52 574.56 149.76 
+L 574.56 100.8 
+Q 574.56 95.04 568.8 95.04 
+L 280.08 95.04 
+Q 274.32 95.04 274.32 100.8 
+L 274.32 149.76 
+Q 274.32 155.52 280.08 155.52 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #f7f3eb; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 280.08 236.88 
+L 568.8 236.88 
+Q 574.56 236.88 574.56 231.12 
+L 574.56 180.72 
+Q 574.56 174.96 568.8 174.96 
+L 280.08 174.96 
+Q 274.32 174.96 274.32 180.72 
+L 274.32 231.12 
+Q 274.32 236.88 280.08 236.88 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #eaf4f3; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 280.08 323.28 
+L 408.96 323.28 
+Q 414.72 323.28 414.72 317.52 
+L 414.72 262.8 
+Q 414.72 257.04 408.96 257.04 
+L 280.08 257.04 
+Q 274.32 257.04 274.32 262.8 
+L 274.32 317.52 
+Q 274.32 323.28 280.08 323.28 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #eaf4f3; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 442.08 323.28 
+L 568.8 323.28 
+Q 574.56 323.28 574.56 317.52 
+L 574.56 262.8 
+Q 574.56 257.04 568.8 257.04 
+L 442.08 257.04 
+Q 436.32 257.04 436.32 262.8 
+L 436.32 317.52 
+Q 436.32 323.28 442.08 323.28 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #f7f3eb; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 280.08 414 
+L 568.8 414 
+Q 574.56 414 574.56 408.24 
+L 574.56 349.92 
+Q 574.56 344.16 568.8 344.16 
+L 280.08 344.16 
+Q 274.32 344.16 274.32 349.92 
+L 274.32 408.24 
+Q 274.32 414 280.08 414 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #eaf4f3; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 616.32 197.28 
+L 838.08 197.28 
+Q 843.84 197.28 843.84 191.52 
+L 843.84 108 
+Q 843.84 102.24 838.08 102.24 
+L 616.32 102.24 
+Q 610.56 102.24 610.56 108 
+L 610.56 191.52 
+Q 610.56 197.28 616.32 197.28 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #f7f3eb; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 616.32 308.88 
+L 838.08 308.88 
+Q 843.84 308.88 843.84 303.12 
+L 843.84 219.6 
+Q 843.84 213.84 838.08 213.84 
+L 616.32 213.84 
+Q 610.56 213.84 610.56 219.6 
+L 610.56 303.12 
+Q 610.56 308.88 616.32 308.88 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #eaf4f3; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 616.32 419.76 
+L 838.08 419.76 
+Q 843.84 419.76 843.84 414 
+L 843.84 330.48 
+Q 843.84 324.72 838.08 324.72 
+L 616.32 324.72 
+Q 610.56 324.72 610.56 330.48 
+L 610.56 414 
+Q 610.56 419.76 616.32 419.76 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #f7f3eb; stroke: #bfd4d6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 24.48 478.08 
+L 839.52 478.08 
+Q 843.84 478.08 843.84 473.76 
+L 843.84 450.72 
+Q 843.84 446.4 839.52 446.4 
+L 24.48 446.4 
+Q 20.16 446.4 20.16 450.72 
+L 20.16 473.76 
+Q 20.16 478.08 24.48 478.08 
+z
+" clip-path="url(#paf37a437a5)" style="fill: #eaf4f3"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 18 74.16 
+L 846 74.16 
+" clip-path="url(#paf37a437a5)" style="fill: none; stroke: #bfd4d6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 257.76 434.16 
+L 257.76 86.4 
+" clip-path="url(#paf37a437a5)" style="fill: none; stroke: #bfd4d6; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 591.84 434.16 
+L 591.84 86.4 
+" clip-path="url(#paf37a437a5)" style="fill: none; stroke: #bfd4d6; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 573.12 380.88 
+L 584.64 380.88 
+L 584.64 205.92 
+" clip-path="url(#paf37a437a5)" style="fill: none; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c3b" x="432" y="24.059922" transform="rotate(-0 432 24.059922)">OpenMotion: compose, execute and reproduce</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 13.6px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c3b" x="128.88" y="58.581547" transform="rotate(-0 128.88 58.581547)">Contribute a component</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 13.6px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c3b" x="426.96" y="58.581547" transform="rotate(-0 426.96 58.581547)">Run a physical experiment</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 13.6px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c3b" x="721.44" y="58.581547" transform="rotate(-0 721.44 58.581547)">Share a reproducible artifact</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="31.68" y="125.248219" transform="rotate(-0 31.68 125.248219)">Body descriptor</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="31.68" y="148.857922" transform="rotate(-0 31.68 148.857922)">Model · named joints · actuators</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="31.68" y="169.013188" transform="rotate(-0 31.68 169.013188)">Neutral pose · reset policy</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="31.68" y="221.721025" transform="rotate(-0 31.68 221.721025)">Controller adapter</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="31.68" y="245.333187" transform="rotate(-0 31.68 245.333187)">reset(robot) · act(observation)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="31.68" y="265.493187" transform="rotate(-0 31.68 265.493187)">Resources · observation history</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="31.68" y="318.208219" transform="rotate(-0 31.68 318.208219)">Task specification</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="31.68" y="341.813187" transform="rotate(-0 31.68 341.813187)">Terrain · command · disturbance</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="31.68" y="361.973187" transform="rotate(-0 31.68 361.973187)">Horizon · termination · success</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11.3px; font-family: 'Times New Roman'; text-anchor: middle; fill: #087c7c" x="131.04" y="405.36" transform="rotate(-0 131.04 405.36)">Registry + plugin loading</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c3b" x="131.04" y="425.52" transform="rotate(-0 131.04 425.52)">Resolve body, controller and task</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="285.84" y="117.328219" transform="rotate(-0 285.84 117.328219)">Experiment configuration</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="285.84" y="140.933187" transform="rotate(-0 285.84 140.933187)">Body + controller + task + seed</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="285.84" y="197.248219" transform="rotate(-0 285.84 197.248219)">Physical observation</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="285.84" y="220.853188" transform="rotate(-0 285.84 220.853188)">State · commands · controller history</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="285.84" y="279.321025" transform="rotate(-0 285.84 279.321025)">Controller</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="285.84" y="302.933188" transform="rotate(-0 285.84 302.933188)">reset / act</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="447.84" y="279.328219" transform="rotate(-0 447.84 279.328219)">JointCommand</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="447.84" y="302.937922" transform="rotate(-0 447.84 302.937922)">Named joint offsets</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="285.84" y="366.448219" transform="rotate(-0 285.84 366.448219)">Body runtime</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="285.84" y="390.053187" transform="rotate(-0 285.84 390.053187)">MuJoCo · native actuation · contact</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 424.8 156.082588 
+Q 424.8 165.241792 424.8 173.059356 
+" style="fill: none; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 427.2 168.259356 
+L 424.8 173.059356 
+L 422.4 168.259356 
+z
+" style="fill: #087c7c; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 344.16 237.442588 
+Q 344.16 246.601792 344.16 254.419356 
+" style="fill: none; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 346.56 249.619356 
+L 344.16 254.419356 
+L 341.76 249.619356 
+z
+" style="fill: #087c7c; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 415.27916 289.44 
+Q 425.519303 289.44 434.417806 289.44 
+" style="fill: none; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 429.617806 287.04 
+L 434.417806 289.44 
+L 429.617806 291.84 
+z
+" style="fill: #087c7c; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 505.44 323.839687 
+Q 505.44 333.359453 505.44 341.537578 
+" style="fill: none; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 507.84 336.737578 
+L 505.44 341.537578 
+L 503.04 336.737578 
+z
+" style="fill: #087c7c; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 582.640313 205.92 
+Q 578.881927 205.92 576.465183 205.92 
+" style="fill: none; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 581.265183 208.32 
+L 576.465183 205.92 
+L 581.265183 203.52 
+z
+" style="fill: #087c7c; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.3px; font-family: 'Times New Roman'; fill: #087c7c" transform="translate(580.146002 342) rotate(-90)">next observation</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c3b" x="424.8" y="430.56" transform="rotate(-0 424.8 430.56)">Physics step · controller tick · reset</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="622.08" y="124.521025" transform="rotate(-0 622.08 124.521025)">Bound resources</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="622.08" y="148.133187" transform="rotate(-0 622.08 148.133187)">Model · policy · configuration</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="622.08" y="168.293187" transform="rotate(-0 622.08 168.293187)">Asset paths + SHA-256 identity</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="622.08" y="236.121025" transform="rotate(-0 622.08 236.121025)">Trajectory and outcome</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="622.08" y="259.733187" transform="rotate(-0 622.08 259.733187)">Requested / applied / consumed commands</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="622.08" y="279.893187" transform="rotate(-0 622.08 279.893187)">Physical time · state · terminal event</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 12.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #087c7c" x="622.08" y="347.001025" transform="rotate(-0 622.08 347.001025)">Export · relocate · replay</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="622.08" y="370.613188" transform="rotate(-0 622.08 370.613188)">Assets + bindings + plugin sources</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c3b" x="622.08" y="390.777922" transform="rotate(-0 622.08 390.777922)">Compare paired trajectories</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 727.2 198.559512 
+Q 727.2 205.561679 727.2 211.222205 
+" style="fill: none; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 729.6 206.422205 
+L 727.2 211.222205 
+L 724.8 206.422205 
+z
+" style="fill: #087c7c; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 727.2 310.163906 
+Q 727.2 316.800578 727.2 322.09561 
+" style="fill: none; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 729.6 317.29561 
+L 727.2 322.09561 
+L 724.8 317.29561 
+z
+" style="fill: #087c7c; stroke: #087c7c; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 11.4px; font-family: 'Times New Roman'; text-anchor: middle; fill: #087c7c" x="432" y="464.967762" transform="rotate(-0 432 464.967762)">Contribution path: register → plugin-check → run → bundle export / check → replay</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="paf37a437a5">
+   <rect x="0" y="0" width="864" height="486"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "schema": "openmotion.forward_command_tracking.v1",
+  "study_role": "development",
+  "gravity_m_s2": 9.81,
+  "segment_end_tau": [10, 20, 30, 40, 50],
+  "forward_command_sqrt_gH": [0.04, 0.08, 0.12, 0.08, 0.04],
+  "max_forward_rmse_sqrt_gH": 0.10,
+  "max_lateral_rmse_sqrt_gH": 0.10,
+  "min_relative_improvement_over_zero_velocity": 0.10,
+  "max_tilt_rad": 0.8,
+  "velocity_frame": "trunk_COM_in_body_axes",
+  "quadrature": "post_physics_step_duration_weighted",
+  "conditions": ["tracking", "zero_command"],
+  "deployments": ["pg_unitree_g1", "pg_booster_t1", "microduck_velocity_v1"],
+  "seeds": [6101, 6102, 6103, 6104, 6105]
+}

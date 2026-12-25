@@ -1,0 +1,223 @@
+{
+  "schema": "openmotion.coverage_audit.v1",
+  "generated": "2026-11-25",
+  "purpose": "Count only executed, hash-bound evidence; make P2 gaps explicit instead of inflating coverage.",
+  "targets": {
+    "body_configurations": 10,
+    "benchmark_qualified_deployments": 12,
+    "executable_method_classes": 3
+  },
+  "bodies": {
+    "catalog_entries": 34,
+    "model_load_verified": 22,
+    "catalog_only": 12,
+    "with_real_physics_rollout": 22,
+    "rollout_evidence": "catalog_standing_survey_final: stand controller, 2.0 s, 3 attempts per body; 22 bodies with completed==3 and errors==0",
+    "evaluated_under_frozen_native_protocol": 7,
+    "frozen_protocol_bodies": [
+      "unitree_g1",
+      "booster_t1",
+      "apptronik_apollo",
+      "berkeley_humanoid",
+      "unitree_h1",
+      "unitree_h1_2",
+      "microduck"
+    ],
+    "target_gap": 0,
+    "notes": "The 10-body target is met by the catalog survey for executable template control, but only 7 bodies have frozen four-terrain evaluation. The report must keep these two counts separate."
+  },
+  "deployments": {
+    "frozen_native_cohort": {
+      "deployments": 8,
+      "names": [
+        "legacy_unitree_h1",
+        "legacy_unitree_h1_2",
+        "microduck_velocity_v1",
+        "microduck_velstand",
+        "pg_apptronik_apollo",
+        "pg_berkeley_humanoid",
+        "pg_booster_t1",
+        "pg_unitree_g1"
+      ],
+      "terrains": 4,
+      "seeds_per_cell": 20,
+      "valid_trials": 640,
+      "horizon_trials": 532,
+      "success_trials": 92,
+      "ramp_success": "0/160",
+      "evidence": "<external>/experiments/native_benchmark_v1_heldout + native_benchmark_v1_analysis"
+    },
+    "benchmark_qualified_total": 12,
+    "deployment_smoke_only": [
+      {
+        "name": "TWIST2",
+        "status": "qualified_cpu_deterministic_deployment_smoke",
+        "steps": 150,
+        "replay": {
+          "duration_s": 15.0,
+          "physics_steps": 15000,
+          "clips": 1,
+          "initial_states": 1
+        },
+        "stop_windows": null,
+        "evidence": "experiments/twist2_cpu_qualification_v1, experiments/twist2_native_smoke_v1"
+      },
+      {
+        "name": "humanoidbench.h1hand-walk-v0",
+        "status": "api_smoke",
+        "runs": 4,
+        "policy": "zero/random action only",
+        "evidence": "experiments/external_benchmark_smoke_v1_revision1"
+      }
+    ],
+    "structured_not_executable": [
+      {
+        "name": "SuperMimic",
+        "status": "structure_only",
+        "evidence": "docs/supermimic_integration.md"
+      },
+      {
+        "name": "LocoMuJoCo",
+        "status": "readiness_blocked",
+        "reason": "installed 1.0.0 affected by axis bug; dataset files absent"
+      },
+      {
+        "name": "Berkeley Humanoid Lite",
+        "status": "blocked_version_mismatch",
+        "reason": "pinned assets fc90fed now use torque motors, but the released policy falls under every tested observation/action convention; neutral action norm 2.25 at best",
+        "evidence": "Source/docs/bhl_integration_dossier.md"
+      }
+    ],
+    "target_gap": 0,
+    "next_candidates": [
+      "Qualify TWIST2 under a frozen protocol (currently smoke only)",
+      "Add two more published MuJoCo Playground/Unitree checkpoints with the same four-terrain protocol",
+      "Add one external benchmark policy-level deployment only when a matching checkpoint exists"
+    ],
+    "trained_recipe_policies": {
+      "count": 4,
+      "training": "12 policies trained at a fixed 20,054,016 env-step budget (4 cells x 3 seeds)",
+      "test_evaluation": "4 selected policies x 20 held-out seeds x 2 terrains = 160 episodes",
+      "test_survival": 0.0,
+      "wilson_upper_95": 0.0876,
+      "status": "evaluated_not_deployable",
+      "counting": "not added to benchmark_qualified_total; failure records retained",
+      "evidence": "Source/docs/recipe_study_results.md; Paper/data/recipe_study_v1/"
+    },
+    "recipe_1000_iteration": {
+      "selected_policies": 4,
+      "test_episodes_per_policy": 40,
+      "survival_by_cell": {
+        "flat__blind": 0.925,
+        "flat__height_aware": 0.975,
+        "mixed__blind": 0.925,
+        "mixed__height_aware": 0.875
+      },
+      "deployable_survivors": 4,
+      "counted_as_benchmark_qualified": 4,
+      "evidence": "Source/docs/recipe_study_results_1000.md; Paper/data/recipe_study_v5/"
+    },
+    "corrections": [
+      {
+        "date": "2026-11-26",
+        "item": "TWIST2 replay description",
+        "old": "150 steps and 75/75 stop windows",
+        "new": "15 s / 15,000 physics steps, single clip and single initial state; stop-window figures withdrawn",
+        "reason": "trace evidence in experiments/twist2_native_smoke_v1 does not support the copied units",
+        "source": "experiments/twist2_native_smoke_v1/manifest.json"
+      }
+    ]
+  },
+  "method_classes": {
+    "template_feedback": {
+      "status": "executed",
+      "evidence": "catalog_standing_survey_final stand controller on 22 bodies",
+      "level": "catalog survey, not a benchmark score"
+    },
+    "reward_driven_rl": {
+      "status": "executed",
+      "evidence": "8 frozen native deployments; command_response_v2_heldout 120 trials",
+      "level": "frozen benchmark and controlled command study",
+      "note": "8 published deployments plus 12 newly trained policies; the trained policies do not survive the frozen evaluation protocol at the 20M-step budget and are not counted as deployments"
+    },
+    "demonstration_motion_tracking": {
+      "status": "deployment_smoke",
+      "evidence": "TWIST2 native smoke: 15 s / 15,000 physics steps, single clip and single initial state; the earlier stop-window numbers came from a different study and are withdrawn here; no benchmark score",
+      "level": "native deployment smoke"
+    },
+    "explicit_model_optimization": {
+      "status": "not_executed",
+      "evidence": "OCS2/MuJoCo MPC references only; no deployed MPC/WBC rollout in this project",
+      "level": "reference only"
+    },
+    "target_gap": 0,
+    "note": "Three classes have executed rollouts, but only the RL class has frozen-protocol evidence. A fourth class (explicit optimization) requires a real deployment."
+  },
+  "external_benchmarks": {
+    "humanoidbench": {
+      "level": "api_smoke",
+      "task": "h1hand-walk-v0",
+      "pinned_commit": "cb1189039151c8aadaaa987b442da54383c87fab",
+      "public_result_check": "4/4 valid"
+    },
+    "locomujoco": {
+      "level": "readiness_probe",
+      "executable_ready": false,
+      "blockers": [
+        "version <=1.2.0 affected",
+        "dataset files absent"
+      ]
+    },
+    "supermimic": {
+      "level": "structure_only",
+      "blockers": [
+        "official environment not installed",
+        "weights and motion data not provisioned"
+      ]
+    }
+  },
+  "frozen_evidence_untouched": [
+    "experiments/native_benchmark_v1_heldout (640)",
+    "experiments/command_response_v2_heldout (120)",
+    "experiments/native_benchmark_v1_analysis"
+  ],
+  "next_actions": [
+    "P1: freeze task/metric/baseline definitions in task_metric_baselines_v1.json",
+    "P2: close deployment gap 8 -> 12 with hash-bound manifests; do not merge smoke into benchmark totals",
+    "P2: qualify one explicit-optimization deployment (MPC/WBC) before claiming a fourth method class",
+    "P4: use only these executed counts in the report; smoke and structure-only items stay in separate tables"
+  ],
+  "bhl_probe": {
+    "code_repo": "HybridRobotics/berkeley-humanoid-lite",
+    "assets_pinned_commit": "fc90fedd008b1e56a22e3c5221548d6b24f49707",
+    "lowlevel_pinned_commit": "652777cc7c49884e7cd7ddfada758dc1979bf627",
+    "model": {
+      "nq": 19,
+      "nv": 18,
+      "nu": 12,
+      "actuator": "torque motor",
+      "forcerange": [
+        -20,
+        20
+      ]
+    },
+    "policy": {
+      "file": "policy_biped_50hz.onnx",
+      "sha256": "f8f0ea631fcc539062f7afc68fe6e3827fbd4f0c21f965488b24282258967993"
+    },
+    "observed": {
+      "neutral_action_norm_best": 2.25,
+      "best_permutation": [
+        "ang",
+        "grav",
+        "jp",
+        "cmd",
+        "jv",
+        "pa"
+      ],
+      "standing_tilt_deg_after_2s": "84-108 across reset heights 0.20-0.42 and sign conventions",
+      "stable_standing": false
+    },
+    "conclusion": "Released artifacts do not reproduce a standing response; deployment not counted."
+  }
+}

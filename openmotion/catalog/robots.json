@@ -1,0 +1,1291 @@
+[
+  {
+    "id": "microduck",
+    "name": "MicroDuck",
+    "vendor": "Pollen Robotics",
+    "kind": "biped",
+    "year": null,
+    "source_urls": [
+      "https://github.com/pollen-robotics/microduck",
+      "https://huggingface.co/pollen-robotics/microduck-rl"
+    ],
+    "model_source": "pollen-robotics microduck_rl scene_walk.xml at f261825cd047bfe2b591c2ec0c21c0b9a714d71b",
+    "license": {
+      "code": "Apache-2.0; external/microduck/LICENSE",
+      "model": "Apache-2.0; external/microduck_rl/LICENSE. Hardware and RL repositories recorded separately."
+    },
+    "availability": "model_load_verified",
+    "notes": "MuJoCo load verified; 14 actuators, free base. This supersedes conflicting legacy registry metadata.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/external/microduck_rl/src/mjlab_microduck/robot/microduck/scene_walk.xml",
+      "${ASSET_ROOT}/robots/microduck/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "microduck",
+      "ok": true,
+      "nq": 21,
+      "nv": 20,
+      "nu": 14,
+      "freejoint_count": 1,
+      "total_mass": 0.73724318,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 0,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/01_microduck.png",
+    "year_basis": "Official MicroDuck repository and model pages do not state a public release or first-demonstration year; 2024 may conflate MicroDuck with OpenDuck and is not retained.",
+    "year_source": "https://github.com/pollen-robotics/microduck"
+  },
+  {
+    "id": "booster_t1",
+    "name": "Booster T1",
+    "vendor": "Booster Robotics",
+    "kind": "humanoid",
+    "year": 2024,
+    "source_urls": [
+      "https://www.boosterobotics.com/",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "Apache-2.0 (Menagerie)",
+      "model": "Apache-2.0 (local model LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "23 actuators; 31.61 kg model mass.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/booster_t1-c0462e68226cd673/scene.xml",
+      "${ASSET_ROOT}/robots/booster_t1/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "booster_t1",
+      "ok": true,
+      "nq": 30,
+      "nv": 29,
+      "nu": 23,
+      "freejoint_count": 1,
+      "total_mass": 31.614357,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/02_booster_t1.png",
+    "year_basis": "Booster Robotics' official company history explicitly says the Booster T1 debuted at WRC 2024 in August 2024.",
+    "year_source": "https://www.boosterobotics.com/about-us/"
+  },
+  {
+    "id": "fourier_n1",
+    "name": "Fourier N1",
+    "vendor": "Fourier Intelligence",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://www.fftai.com/",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "Apache-2.0 (Menagerie)",
+      "model": "Apache-2.0 (local model LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "23 actuators; 39.73 kg model mass.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/fourier_n1-28ffaee512aa2df6/scene.xml",
+      "${ASSET_ROOT}/robots/fourier_n1/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "fourier_n1",
+      "ok": true,
+      "nq": 30,
+      "nv": 29,
+      "nu": 23,
+      "freejoint_count": 1,
+      "total_mass": 39.727,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/03_fourier_n1.png",
+    "year_basis": "The currently cited official company landing page does not provide an explicit N1 release or first-demonstration year.",
+    "year_source": "https://www.fftai.com/"
+  },
+  {
+    "id": "pnd_adam_lite",
+    "name": "Adam Lite",
+    "vendor": "PNDbotics",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pndbotics_adam_lite"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "MIT (Menagerie)",
+      "model": "MIT (local model LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "25 actuators; 58.19 kg model mass.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/pndbotics_adam_lite-fd6d43a296b05247/scene.xml",
+      "${ASSET_ROOT}/robots/pnd_adam_lite/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "pnd_adam_lite",
+      "ok": true,
+      "nq": 32,
+      "nv": 31,
+      "nu": 25,
+      "freejoint_count": 1,
+      "total_mass": 58.18825,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 0,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/04_pnd_adam_lite.png",
+    "year_basis": "Only a model-library source is cited; no PNDbotics primary release announcement with a date is recorded.",
+    "year_source": null
+  },
+  {
+    "id": "robotis_op3",
+    "name": "ROBOTIS OP3",
+    "vendor": "ROBOTIS",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://emanual.robotis.com/docs/en/platform/op3/introduction/",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "Apache-2.0 (Menagerie)",
+      "model": "Apache-2.0 (local model LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "20 actuators; 3.15 kg model mass.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/robotis_op3-c0b2a52ecc849d86/scene.xml",
+      "${ASSET_ROOT}/robots/robotis_op3/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "robotis_op3",
+      "ok": true,
+      "nq": 27,
+      "nv": 26,
+      "nu": 20,
+      "freejoint_count": 1,
+      "total_mass": 3.14747,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/05_robotis_op3.png",
+    "year_basis": "The cited product manual identifies OP3 but the catalog evidence does not establish an explicit public release or first-demonstration year.",
+    "year_source": "https://emanual.robotis.com/docs/en/platform/op3/introduction/"
+  },
+  {
+    "id": "toddlerbot_2xc",
+    "name": "ToddlerBot 2XC",
+    "vendor": "Stanford Robotics",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://github.com/hshi74/toddlerbot",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xc"
+    ],
+    "model_source": "MuJoCo Menagerie position-actuated scene",
+    "license": {
+      "code": "MIT",
+      "model": "MIT (local model LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "30 actuators, 44 articulated DoFs; not counting 2XM as another platform.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/toddlerbot_2xc-cf152e3533e35c62/scene_pos.xml",
+      "${ASSET_ROOT}/robots/toddlerbot_2xc/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "toddlerbot_2xc",
+      "ok": true,
+      "nq": 51,
+      "nv": 50,
+      "nu": 30,
+      "freejoint_count": 1,
+      "total_mass": 3.45362988,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/06_toddlerbot_2xc.png",
+    "year_basis": "The cited source is a research code repository; repository chronology is not accepted as the robot's official release year.",
+    "year_source": "https://github.com/hshi74/toddlerbot"
+  },
+  {
+    "id": "unitree_g1",
+    "name": "Unitree G1",
+    "vendor": "Unitree Robotics",
+    "kind": "humanoid",
+    "year": 2024,
+    "source_urls": [
+      "https://www.unitree.com/g1",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "BSD-3-Clause (Menagerie metadata)",
+      "model": "Unitree copyright/restricted local LICENSE; review before redistribution"
+    },
+    "availability": "model_load_verified",
+    "notes": "29 actuators; 33.34 kg model mass.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/unitree_g1-57c00d310bfd8ae7/scene.xml",
+      "${ASSET_ROOT}/robots/unitree_g1/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_g1",
+      "ok": true,
+      "nq": 36,
+      "nv": 35,
+      "nu": 29,
+      "freejoint_count": 1,
+      "total_mass": 33.341142,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 0,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/07_unitree_g1.png",
+    "year_basis": "Unitree's official company history states that G1 was introduced on May 13, 2024.",
+    "year_source": "https://www.unitree.com/about/"
+  },
+  {
+    "id": "unitree_h1",
+    "name": "Unitree H1",
+    "vendor": "Unitree Robotics",
+    "kind": "humanoid",
+    "year": 2023,
+    "source_urls": [
+      "https://www.unitree.com/h1",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "BSD-3-Clause (Menagerie)",
+      "model": "BSD-3-Clause stated in model README; local LICENSE is Unitree copyright text"
+    },
+    "availability": "model_load_verified",
+    "notes": "19 actuators; 51.44 kg model mass.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/unitree_h1-4deafb41d0fdb8fb/scene.xml",
+      "${ASSET_ROOT}/robots/unitree_h1/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_h1",
+      "ok": true,
+      "nq": 26,
+      "nv": 25,
+      "nu": 19,
+      "freejoint_count": 1,
+      "total_mass": 51.437,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 0,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/08_unitree_h1.png",
+    "year_basis": "Unitree's official company history states that H1 was officially released on August 15, 2023.",
+    "year_source": "https://www.unitree.com/about/"
+  },
+  {
+    "id": "unitree_h1_2",
+    "name": "Unitree H1-2",
+    "vendor": "Unitree Robotics",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://github.com/unitreerobotics/unitree_ros",
+      "https://github.com/unitreerobotics/unitree_rl_gym"
+    ],
+    "model_source": "unitree_rl_gym scene.xml",
+    "license": {
+      "code": "BSD-3-Clause (local repository LICENSE)",
+      "model": "unknown; verify asset-specific Unitree terms"
+    },
+    "availability": "model_load_verified",
+    "notes": "H1-family variant, not counted as an independent platform; reduced 12-actuator configuration.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/external/unitree_rl_gym/resources/robots/h1_2/scene.xml",
+      "${ASSET_ROOT}/robots/unitree_h1_2/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_h1_2",
+      "ok": true,
+      "nq": 19,
+      "nv": 18,
+      "nu": 12,
+      "freejoint_count": 1,
+      "total_mass": 67.3675873,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/09_unitree_h1_2.png",
+    "year_basis": "The cited ROS and RL repositories do not establish H1-2 as a separately announced platform or give an official release year.",
+    "year_source": null
+  },
+  {
+    "id": "unitree_h2",
+    "name": "Unitree H2",
+    "vendor": "Unitree Robotics",
+    "kind": "humanoid",
+    "year": 2025,
+    "source_urls": [
+      "https://github.com/unitreerobotics/unitree_ros",
+      "https://github.com/unitreerobotics/xr_teleoperate"
+    ],
+    "model_source": "unitree_rl_mjlab robot MJCF",
+    "license": {
+      "code": "unknown",
+      "model": "unknown; inspect unitree_rl_mjlab asset terms"
+    },
+    "availability": "model_load_verified",
+    "notes": "Robot-only MJCF loads (nq 36, nu 0); actuators must be supplied by a scene/controller layer.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/external/unitree_rl_mjlab/src/assets/robots/unitree_h2/xmls/h2.xml",
+      "${ASSET_ROOT}/robots/unitree_h2/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_h2",
+      "ok": true,
+      "nq": 36,
+      "nv": 35,
+      "nu": 0,
+      "freejoint_count": 1,
+      "total_mass": 72.0845804,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 0,
+      "successes": 0,
+      "errors": 3
+    },
+    "preview_image": "assets/robots/10_unitree_h2.png",
+    "year_basis": "Unitree's official company history states that H2 was unveiled on October 20, 2025; the catalog's 2026 value is incorrect.",
+    "year_source": "https://www.unitree.com/about/"
+  },
+  {
+    "id": "unitree_r1",
+    "name": "Unitree R1",
+    "vendor": "Unitree Robotics",
+    "kind": "humanoid",
+    "year": 2025,
+    "source_urls": [
+      "https://github.com/unitreerobotics/unitree_ros",
+      "https://github.com/unitreerobotics/xr_teleoperate"
+    ],
+    "model_source": "unitree_rl_mjlab 1425b15f73bd4095f0df53709d7c389c3eb9e790; documented A5 contact-exclude compatibility patch",
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "model_load_verified",
+    "notes": "Replaced excludes naming absent wrist_pitch bodies with actual adjacent wrist_roll bodies; nq31, nu0.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/assets/robots/new/unitree_r1_a5_compat/xmls/r1.xml",
+      "${ASSET_ROOT}/robots/unitree_r1/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_r1",
+      "ok": true,
+      "nq": 31,
+      "nv": 30,
+      "nu": 0,
+      "freejoint_count": 1,
+      "total_mass": 28.931924,
+      "timestep": 0.002,
+      "compatibility_patch": "contact excludes retargeted from absent wrist_pitch to actual adjacent wrist_roll bodies"
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 0,
+      "successes": 0,
+      "errors": 3
+    },
+    "preview_image": "assets/robots/11_unitree_r1.png",
+    "year_basis": "Unitree's official company history states that R1 was released on July 25, 2025.",
+    "year_source": "https://www.unitree.com/about/"
+  },
+  {
+    "id": "agibot_x1",
+    "name": "AgiBot X1",
+    "vendor": "AgiBot",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://www.agibot.com/products/X1",
+      "https://github.com/AGIBOTTech/AGIBOT_x1_train"
+    ],
+    "model_source": "Official AGIBOT_x1_train MJCF",
+    "license": {
+      "code": "unknown (no local top-level LICENSE found)",
+      "model": "unknown"
+    },
+    "availability": "model_load_verified",
+    "notes": "12-actuator locomotion model; 36.06 kg.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/external/agibot_x1_train/resources/robots/x1/mjcf/xyber_x1_flat.xml",
+      "${ASSET_ROOT}/robots/agibot_x1/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "agibot_x1",
+      "ok": true,
+      "nq": 19,
+      "nv": 18,
+      "nu": 12,
+      "freejoint_count": 1,
+      "total_mass": 36.06448846,
+      "timestep": 0.001
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 0,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/12_agibot_x1.png",
+    "year_basis": "The cited product page was not accompanied by an explicit official release or first-demonstration date in the catalog evidence.",
+    "year_source": "https://www.agibot.com/products/X1"
+  },
+  {
+    "id": "openloong_xbot_l",
+    "name": "XBot-L / OpenLoong",
+    "vendor": "RobotEra / Beijing Humanoid Robot Innovation Center",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://github.com/roboterax/humanoid-gym",
+      "https://github.com/loongOpen/Openloong-hardware"
+    ],
+    "model_source": "humanoid-gym ae46e201c85a2b17e7f2cea59a441dae7ea88a8f; MuJoCo 3 compatibility patch",
+    "license": {
+      "code": "BSD-3-Clause (humanoid-gym upstream)",
+      "model": "unknown"
+    },
+    "availability": "model_load_verified",
+    "notes": "Removed only obsolete global sensornoise flag; loads nq19/nu12. Fixed-base source model.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/assets/robots/new/xbot_l_mujoco3_compat/mjcf/XBot-L.xml",
+      "${ASSET_ROOT}/robots/openloong_xbot_l/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "openloong_xbot_l",
+      "ok": true,
+      "nq": 19,
+      "nv": 18,
+      "nu": 12,
+      "freejoint_count": 0,
+      "total_mass": 52.7058590053,
+      "timestep": 0.001,
+      "compatibility_patch": "removed obsolete MuJoCo sensornoise flag only"
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 0,
+      "successes": 0,
+      "errors": 3
+    },
+    "preview_image": "assets/robots/13_openloong_xbot_l.png",
+    "year_basis": "The cited code and hardware repositories do not establish a single official public release year for the XBot-L/OpenLoong platform identity.",
+    "year_source": null
+  },
+  {
+    "id": "agility_digit",
+    "name": "Digit",
+    "vendor": "Agility Robotics",
+    "kind": "biped",
+    "year": null,
+    "source_urls": [
+      "https://agilityrobotics.com/robots/digit",
+      "https://github.com/carlosferrazza/humanoid-bench"
+    ],
+    "model_source": "HumanoidBench Digit torque MJCF",
+    "license": {
+      "code": "MIT (HumanoidBench local LICENSE)",
+      "model": "unknown; HumanoidBench wrapper MIT does not prove all Digit meshes"
+    },
+    "availability": "model_load_verified",
+    "notes": "Composite task-ready model loads: nq 114, nu 65, 56.78 kg.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/external/humanoid-bench/humanoid_bench/assets/robots/digit_torque.xml",
+      "${ASSET_ROOT}/robots/agility_digit/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "agility_digit",
+      "ok": true,
+      "nq": 114,
+      "nv": 107,
+      "nu": 65,
+      "freejoint_count": 1,
+      "total_mass": 56.781884,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 0,
+      "successes": 0,
+      "errors": 3
+    },
+    "preview_image": "assets/robots/14_agility_digit.png",
+    "year_basis": "The current official product page does not state Digit's original release or first-demonstration year; no dated primary announcement is recorded here.",
+    "year_source": "https://agilityrobotics.com/robots/digit"
+  },
+  {
+    "id": "apptronik_apollo",
+    "name": "Apollo",
+    "vendor": "Apptronik",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://apptronik.com/apollo",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo"
+    ],
+    "model_source": "MuJoCo Menagerie 2026.9.1 oid 6241a82dfd76c8a2b922ed1d66cd29a9c425c450",
+    "license": {
+      "code": "Apache-2.0",
+      "model": "Apache-2.0 (bundled LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "Selective download; nq39, nu32, free base.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/assets/robots/new/menagerie_2026_9_1/apptronik_apollo-6241a82dfd76c8a2/scene.xml",
+      "${ASSET_ROOT}/robots/apptronik_apollo/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "apptronik_apollo",
+      "ok": true,
+      "nq": 39,
+      "nv": 38,
+      "nu": 32,
+      "freejoint_count": 1,
+      "total_mass": 80.8978159,
+      "timestep": 0.005
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 0,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/15_apptronik_apollo.png",
+    "year_basis": "The current official Apollo product page does not itself establish the original unveiling year; no dated primary announcement is recorded here.",
+    "year_source": "https://apptronik.com/apollo"
+  },
+  {
+    "id": "agility_cassie",
+    "name": "Cassie",
+    "vendor": "Agility Robotics",
+    "kind": "biped",
+    "year": null,
+    "source_urls": [
+      "https://agilityrobotics.com/robots",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/agility_cassie"
+    ],
+    "model_source": "MuJoCo Menagerie 2026.9.1 oid fcaa075b1d622a13a786e5475d154fac4dbb31c7",
+    "license": {
+      "code": "MIT",
+      "model": "MIT (bundled LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "Curated MJCF; nq35, nu10, free base.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/assets/robots/new/menagerie_2026_9_1/agility_cassie-fcaa075b1d622a13/scene.xml",
+      "${ASSET_ROOT}/robots/agility_cassie/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "agility_cassie",
+      "ok": true,
+      "nq": 35,
+      "nv": 32,
+      "nu": 10,
+      "freejoint_count": 1,
+      "total_mass": 33.312,
+      "timestep": 0.0005
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 0,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/16_agility_cassie.png",
+    "year_basis": "The cited official robots overview does not establish Cassie's original public release year; model-repository dates are not used.",
+    "year_source": "https://agilityrobotics.com/robots"
+  },
+  {
+    "id": "berkeley_humanoid",
+    "name": "Berkeley Humanoid",
+    "vendor": "UC Berkeley",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://github.com/HybridRobotics/berkeley_humanoid_description",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/berkeley_humanoid"
+    ],
+    "model_source": "MuJoCo Menagerie 2026.9.1 oid c29239060f5107160613a07ffe3bbda96fc9adf7",
+    "license": {
+      "code": "BSD-3-Clause",
+      "model": "BSD-3-Clause (bundled LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "Selective download; nq19, nu12, free base.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/assets/robots/new/menagerie_2026_9_1/berkeley_humanoid-c29239060f510716/scene.xml",
+      "${ASSET_ROOT}/robots/berkeley_humanoid/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "berkeley_humanoid",
+      "ok": true,
+      "nq": 19,
+      "nv": 18,
+      "nu": 12,
+      "freejoint_count": 1,
+      "total_mass": 16.0567651,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 0,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/17_berkeley_humanoid.png",
+    "year_basis": "The cited sources are model/code repositories; first commit or publication chronology is not treated as an official platform release year.",
+    "year_source": "https://github.com/HybridRobotics/berkeley_humanoid_description"
+  },
+  {
+    "id": "pal_talos",
+    "name": "TALOS",
+    "vendor": "PAL Robotics",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://pal-robotics.com/robot/talos/",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos"
+    ],
+    "model_source": "MuJoCo Menagerie 2026.9.1 oid 6ee47fcceea2765e965d0e92e3e9cf4b823c6d14",
+    "license": {
+      "code": "Apache-2.0",
+      "model": "Apache-2.0 (bundled LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "Selective download; nq51, nu32, free base.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/assets/robots/new/menagerie_2026_9_1/pal_talos-6ee47fcceea2765e/scene_position.xml",
+      "${ASSET_ROOT}/robots/pal_talos/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "pal_talos",
+      "ok": true,
+      "nq": 51,
+      "nv": 50,
+      "nu": 32,
+      "freejoint_count": 1,
+      "total_mass": 94.00319,
+      "timestep": 0.001
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/18_pal_talos.png",
+    "year_basis": "The current TALOS product page does not provide an explicit original release or first-demonstration year in the recorded evidence.",
+    "year_source": "https://pal-robotics.com/robot/talos/"
+  },
+  {
+    "id": "westwood_bruce",
+    "name": "BRUCE",
+    "vendor": "Westwood Robotics / RoMeLa",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://www.westwoodrobotics.io/bruce/",
+      "https://wiki.bruce-op.com/"
+    ],
+    "model_source": "BRUCE community repository (access-controlled)",
+    "license": {
+      "code": "GPL-3.0-or-later for open-source edition",
+      "model": "unknown; community access required"
+    },
+    "availability": "catalog_only",
+    "notes": "Do not automate download; repository access is supplied to BRUCE community members.",
+    "model_candidates": [
+      "${ASSET_ROOT}/robots/westwood_bruce/scene.xml"
+    ],
+    "year_basis": "The current product and documentation pages identify BRUCE but do not establish an explicit official release year in the recorded evidence.",
+    "year_source": "https://www.westwoodrobotics.io/bruce/"
+  },
+  {
+    "id": "iit_ergocub",
+    "name": "ergoCub",
+    "vendor": "IIT / INAIL",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://ergocub.eu/",
+      "https://github.com/icub-tech-iit/ergocub-software/tree/master/urdf/ergoCub"
+    ],
+    "model_source": "ergocub-software URDF",
+    "license": {
+      "code": "BSD-3-Clause",
+      "model": "BSD-3-Clause (upstream model evidence)"
+    },
+    "availability": "catalog_only",
+    "notes": "Selective clone/sparse checkout urdf/ergoCub and referenced meshes.",
+    "model_candidates": [
+      "${ASSET_ROOT}/robots/iit_ergocub/scene.xml"
+    ],
+    "year_basis": "The project landing page and software repository do not establish a single official robot release or first-demonstration year.",
+    "year_source": "https://ergocub.eu/"
+  },
+  {
+    "id": "aldebaran_nao",
+    "name": "NAO",
+    "vendor": "Aldebaran / United Robotics Group",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://www.aldebaran.com/en/nao",
+      "https://github.com/ros-naoqi/nao_robot"
+    ],
+    "model_source": "nao_robot ROS description",
+    "license": {
+      "code": "unknown",
+      "model": "unknown; verify package.xml and mesh redistribution terms"
+    },
+    "availability": "catalog_only",
+    "notes": "Use official ros-naoqi description; model conversion to MJCF required.",
+    "model_candidates": [
+      "${ASSET_ROOT}/robots/aldebaran_nao/scene.xml"
+    ],
+    "year_basis": "The current official NAO product page does not establish the platform's original public unveiling year; no dated primary announcement is recorded here.",
+    "year_source": "https://www.aldebaran.com/en/nao"
+  },
+  {
+    "id": "boston_atlas",
+    "name": "Atlas",
+    "vendor": "Boston Dynamics",
+    "kind": "humanoid",
+    "year": null,
+    "source_urls": [
+      "https://bostondynamics.com/atlas/",
+      "https://github.com/robot-descriptions/robot_descriptions.py"
+    ],
+    "model_source": "robot_descriptions loader / DRC Atlas descriptions",
+    "license": {
+      "code": "unknown",
+      "model": "unknown; verify exact selected Atlas description"
+    },
+    "availability": "catalog_only",
+    "notes": "Catalog entry only until a redistributable model and exact license are selected.",
+    "model_candidates": [
+      "${ASSET_ROOT}/robots/boston_atlas/scene.xml"
+    ],
+    "year_basis": "The current Atlas page does not establish which Atlas generation the catalog record denotes or its original official unveiling year.",
+    "year_source": "https://bostondynamics.com/atlas/"
+  },
+  {
+    "id": "unitree_a1",
+    "name": "Unitree A1",
+    "vendor": "Unitree Robotics",
+    "kind": "quadruped",
+    "year": null,
+    "source_urls": [
+      "https://github.com/unitreerobotics/unitree_ros",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_a1"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "BSD-3-Clause",
+      "model": "BSD-3-Clause (local LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "Cross-morphology control; 12 actuators, 12.45 kg.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/unitree_a1-94697b6b078c8781/scene.xml",
+      "${ASSET_ROOT}/robots/unitree_a1/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_a1",
+      "ok": true,
+      "nq": 19,
+      "nv": 18,
+      "nu": 12,
+      "freejoint_count": 1,
+      "total_mass": 12.453,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/19_unitree_a1.png",
+    "year_basis": "The cited Unitree ROS repository and model-library entry do not provide an official A1 release or first-demonstration date.",
+    "year_source": null
+  },
+  {
+    "id": "unitree_go1",
+    "name": "Unitree Go1",
+    "vendor": "Unitree Robotics",
+    "kind": "quadruped",
+    "year": null,
+    "source_urls": [
+      "https://www.unitree.com/go1",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go1"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "BSD-3-Clause",
+      "model": "BSD-3-Clause (local LICENSE)"
+    },
+    "availability": "model_load_verified",
+    "notes": "Cross-morphology control; 12 actuators, 12.74 kg.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/unitree_go1-4457a836cc377ad4/scene.xml",
+      "${ASSET_ROOT}/robots/unitree_go1/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_go1",
+      "ok": true,
+      "nq": 19,
+      "nv": 18,
+      "nu": 12,
+      "freejoint_count": 1,
+      "total_mass": 12.743448,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/20_unitree_go1.png",
+    "year_basis": "The current Go1 product page does not state its original official release date in the recorded evidence.",
+    "year_source": "https://www.unitree.com/go1"
+  },
+  {
+    "id": "unitree_go2",
+    "name": "Unitree Go2",
+    "vendor": "Unitree Robotics",
+    "kind": "quadruped",
+    "year": 2023,
+    "source_urls": [
+      "https://www.unitree.com/go2",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "BSD-3-Clause (Menagerie metadata)",
+      "model": "Unitree copyright/restricted local LICENSE; review before redistribution"
+    },
+    "availability": "model_load_verified",
+    "notes": "Cross-morphology control; 12 actuators, 15.21 kg.",
+    "model_candidates": [
+      "${HOME}/.cache/mujoco_menagerie/models/unitree_go2-98d14ab27a56c362/scene.xml",
+      "${ASSET_ROOT}/robots/unitree_go2/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_go2",
+      "ok": true,
+      "nq": 19,
+      "nv": 18,
+      "nu": 12,
+      "freejoint_count": 1,
+      "total_mass": 15.206408,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 3,
+      "successes": 3,
+      "errors": 0
+    },
+    "preview_image": "assets/robots/21_unitree_go2.png",
+    "year_basis": "Unitree's official company history states that Go2 was launched on July 12, 2023.",
+    "year_source": "https://www.unitree.com/about/"
+  },
+  {
+    "id": "unitree_as2",
+    "name": "Unitree AS2",
+    "vendor": "Unitree Robotics",
+    "kind": "quadruped",
+    "year": null,
+    "source_urls": [
+      "https://github.com/unitreerobotics/unitree_mujoco",
+      "https://github.com/unitreerobotics/unitree_ros"
+    ],
+    "model_source": "unitree_rl_mjlab robot MJCF",
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "model_load_verified",
+    "notes": "Robot-only MJCF loads (nq 19, nu 0); 17.64 kg.",
+    "model_candidates": [
+      "${PROJECT_ROOT}/external/unitree_rl_mjlab/src/assets/robots/unitree_as2/xmls/as2.xml",
+      "${ASSET_ROOT}/robots/unitree_as2/scene.xml"
+    ],
+    "model_metadata": {
+      "id": "unitree_as2",
+      "ok": true,
+      "nq": 19,
+      "nv": 18,
+      "nu": 0,
+      "freejoint_count": 1,
+      "total_mass": 17.64,
+      "timestep": 0.002
+    },
+    "runtime_evidence": {
+      "experiment": "catalog_standing_survey_final",
+      "duration_s": 2.0,
+      "controller": "stand",
+      "requested": 3,
+      "completed": 0,
+      "successes": 0,
+      "errors": 3
+    },
+    "preview_image": "assets/robots/22_unitree_as2.png",
+    "year_basis": "The cited source repositories do not establish an official release year for a platform named AS2; the identifier may also require a separate model-name audit.",
+    "year_source": null
+  },
+  {
+    "id": "boston_spot",
+    "name": "Spot",
+    "vendor": "Boston Dynamics",
+    "kind": "quadruped",
+    "year": null,
+    "source_urls": [
+      "https://bostondynamics.com/products/spot/",
+      "https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot"
+    ],
+    "model_source": "MuJoCo Menagerie",
+    "license": {
+      "code": "BSD-3-Clause",
+      "model": "BSD-3-Clause (Menagerie catalog)"
+    },
+    "availability": "catalog_only",
+    "notes": "Selective target: boston_dynamics_spot; useful non-Unitree quadruped control.",
+    "model_candidates": [
+      "${ASSET_ROOT}/robots/boston_spot/scene.xml"
+    ],
+    "year_basis": "The current Spot product page does not state the platform's original public unveiling year, and no dated primary announcement is recorded here.",
+    "year_source": "https://bostondynamics.com/products/spot/"
+  },
+  {
+    "id": "wabot_1",
+    "name": "WABOT-1",
+    "vendor": "Waseda University",
+    "kind": "humanoid",
+    "year": 1973,
+    "source_urls": [
+      "https://www.waseda.jp/top/en/news/13858"
+    ],
+    "model_source": null,
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "catalog_only",
+    "notes": "Completed in 1973 as a full-scale bipedal humanoid capable of simple conversation; a foundational early integrated humanoid platform. Historical catalog entry only and excluded from load-verified model counts.",
+    "source_check": [
+      {
+        "url": "https://www.waseda.jp/top/en/news/13858",
+        "title": "Waseda robotics research leading the world",
+        "publisher": "Waseda University",
+        "page_date": "2013-08-09",
+        "checked_at": "2026-09-26",
+        "evidence": "The university states that Ichiro Kato's team completed WABOT-1 in 1973 and identifies it as a bipedal humanoid able to conduct simple conversation."
+      }
+    ],
+    "model_candidates": []
+  },
+  {
+    "id": "honda_p2",
+    "name": "Honda P2",
+    "vendor": "Honda Motor Co., Ltd.",
+    "kind": "humanoid",
+    "year": 1996,
+    "source_urls": [
+      "https://global.honda/en/ASIMO/history/",
+      "https://global.honda/en/tech/robotics/P2/IEEE/"
+    ],
+    "model_source": null,
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "catalog_only",
+    "notes": "Honda's self-contained wireless bipedal humanoid placed its computer, drives, batteries, and radio in the torso and demonstrated walking, stairs, and cart pushing. Historical catalog entry only.",
+    "source_check": [
+      {
+        "url": "https://global.honda/en/ASIMO/history/",
+        "title": "History of robotics development",
+        "publisher": "Honda Motor Co., Ltd.",
+        "page_date": null,
+        "checked_at": "2026-09-26",
+        "evidence": "Honda dates P2's announcement to December 1996 and describes the 1.82 m, 210 kg self-contained humanoid's wireless walking, stair climbing, and cart pushing."
+      },
+      {
+        "url": "https://global.honda/en/tech/robotics/P2/IEEE/",
+        "title": "Honda’s P2 Humanoid Robot: Control Technologies Behind Technical Benchmark for Autonomous Bipedal Walking",
+        "publisher": "Honda Motor Co., Ltd.",
+        "page_date": "2026-04-28",
+        "checked_at": "2026-09-26",
+        "evidence": "Honda identifies P2 as a 1996 autonomous bipedal humanoid and explains its historical role in demonstrating untethered dynamic walking and inspiring later humanoid research."
+      }
+    ],
+    "model_candidates": []
+  },
+  {
+    "id": "asimo",
+    "name": "ASIMO",
+    "vendor": "Honda Motor Co., Ltd.",
+    "kind": "humanoid",
+    "year": 2000,
+    "source_urls": [
+      "https://global.honda/en/newsroom/news/2000/c001120b-eng.html"
+    ],
+    "model_source": null,
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "catalog_only",
+    "notes": "A smaller, lighter successor to Honda P3 designed for human living spaces, with predictive movement control for smoother and more flexible bipedal walking. Historical catalog entry only.",
+    "source_check": [
+      {
+        "url": "https://global.honda/en/newsroom/news/2000/c001120b-eng.html",
+        "title": "Honda Debuts New Humanoid Robot \"ASIMO\"",
+        "publisher": "Honda Motor Co., Ltd.",
+        "page_date": "2000-11-20",
+        "checked_at": "2026-09-26",
+        "evidence": "Honda's dated launch release names ASIMO a small, lightweight two-legged humanoid and documents predictive movement control, human-environment sizing, and its descent from P3."
+      }
+    ],
+    "model_candidates": []
+  },
+  {
+    "id": "hrp_2",
+    "name": "HRP-2 Promet",
+    "vendor": "AIST / Kawada Industries",
+    "kind": "humanoid",
+    "year": 2002,
+    "source_urls": [
+      "https://www.aist.go.jp/aist_e/list/latest_research/2002/20020919/20020919.html"
+    ],
+    "model_source": null,
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "catalog_only",
+    "notes": "The human-size HRP-2 prototype combined backpack-free hardware, powerful arms, and whole-body control to demonstrate lying down and recovering to stand, shifting research toward fall-tolerant working humanoids. Historical catalog entry only.",
+    "source_check": [
+      {
+        "url": "https://www.aist.go.jp/aist_e/list/latest_research/2002/20020919/20020919.html",
+        "title": "AIST successfully develops a laboring humanoid robot that can lie down and get up:",
+        "publisher": "National Institute of Advanced Industrial Science and Technology (AIST)",
+        "page_date": "2002-09-19",
+        "checked_at": "2026-09-26",
+        "evidence": "AIST reports its joint development with Kawada and describes HRP-2 as the first human-size humanoid demonstrated to lie down and get up, with 30 degrees of freedom."
+      }
+    ],
+    "model_candidates": []
+  },
+  {
+    "id": "hrp_4c",
+    "name": "HRP-4C",
+    "vendor": "AIST",
+    "kind": "humanoid",
+    "year": 2009,
+    "source_urls": [
+      "https://www.aist.go.jp/aist_e/list/latest_research/2009/20090513/20090513.html"
+    ],
+    "model_source": null,
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "catalog_only",
+    "notes": "AIST's life-size cybernetic human paired human-proportioned appearance with motion-captured walking and whole-body motion for entertainment and human-device evaluation. Historical catalog entry only.",
+    "source_check": [
+      {
+        "url": "https://www.aist.go.jp/aist_e/list/latest_research/2009/20090513/20090513.html",
+        "title": "Successful Development of a Robot with Appearance and Performance Similar to Humans",
+        "publisher": "National Institute of Advanced Industrial Science and Technology (AIST)",
+        "page_date": "2009-03-16",
+        "checked_at": "2026-09-26",
+        "evidence": "The translated AIST release dates the announcement to March 16, 2009 and documents HRP-4C's human proportions, bipedal walking, motion-capture-derived movement, and speech interaction."
+      }
+    ],
+    "model_candidates": []
+  },
+  {
+    "id": "hrp_4",
+    "name": "HRP-4",
+    "vendor": "AIST / Kawada Industries",
+    "kind": "humanoid",
+    "year": 2010,
+    "source_urls": [
+      "https://www.aist.go.jp/aist_e/list/latest_research/2010/20101108/20101108.html"
+    ],
+    "model_source": null,
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "catalog_only",
+    "notes": "A lighter, slimmer, lower-cost life-size working-humanoid research platform with 34 degrees of freedom, OpenRTM-aist, real-time Linux, and an OpenHRP3-compatible model. Historical catalog entry only.",
+    "source_check": [
+      {
+        "url": "https://www.aist.go.jp/aist_e/list/latest_research/2010/20101108/20101108.html",
+        "title": "Development of HRP-4, a Research and Development Platform for Working Humanoid Robots",
+        "publisher": "National Institute of Advanced Industrial Science and Technology (AIST)",
+        "page_date": "2010-09-15",
+        "checked_at": "2026-09-26",
+        "evidence": "AIST's release records the joint AIST/Kawada development in 2010 and presents HRP-4 as a lower-cost, interoperable research platform succeeding HRP-2, HRP-3, and HRP-4C."
+      }
+    ],
+    "model_candidates": []
+  },
+  {
+    "id": "drc_hubo",
+    "name": "DRC-HUBO",
+    "vendor": "KAIST",
+    "kind": "humanoid",
+    "year": 2015,
+    "source_urls": [
+      "https://www.darpa.mil/news/2015/robotics-challenge-workshop"
+    ],
+    "model_source": null,
+    "license": {
+      "code": "unknown",
+      "model": "unknown"
+    },
+    "availability": "catalog_only",
+    "notes": "Team KAIST's disaster-response humanoid was the top finisher in the 2015 DARPA Robotics Challenge Finals, a landmark demonstration of field-tested human-robot operation across disaster tasks. The year records this milestone configuration and result, not the first HUBO ancestor. Historical catalog entry only.",
+    "source_check": [
+      {
+        "url": "https://www.darpa.mil/news/2015/robotics-challenge-workshop",
+        "title": "Robotics Challenge Workshop: From Better Robots to Better Futures",
+        "publisher": "Defense Advanced Research Projects Agency (DARPA)",
+        "page_date": "2015-06-08",
+        "checked_at": "2026-09-26",
+        "evidence": "DARPA identifies Team KAIST, led by Jun Ho Oh, and explicitly calls its DRC-Hubo robot the top finisher in the 2015 Finals, noting extensive field tests under varied weather."
+      }
+    ],
+    "model_candidates": []
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "schema": "openmotion.twist2_motion_manifest.v1",
+  "repository": "https://github.com/amazon-far/TWIST2",
+  "commit": "b06178f19a22f2138cbd31f60c6d494bc263f67d",
+  "source": "official assets/example_motions at the pinned commit; README states these example motions are recorded by the authors and have no licence issue",
+  "downloaded_utc": "2026-11-26T07:05:00Z",
+  "motions": {
+    "0807_yanjie_walk_001.pkl": {
+      "size": 310717,
+      "git_blob_sha1": "d0e6c57ef6eecca622f104ce958a68f9e775e459",
+      "sha256": "ab264dea49acd42b0e90959e07b2c973183bb90ecc6b7303b8385ff112b7843f",
+      "path": "assets/example_motions/0807_yanjie_walk_001.pkl"
+    },
+    "0807_yanjie_walk_002.pkl": {
+      "size": 298069,
+      "git_blob_sha1": "71597b5788a2c44b68dccf313b4860cf1020fe9e",
+      "sha256": "bb564e04da601846e7bb89e9c01c1d0e2cfda87ba86c1c9d8f6141537e832f87",
+      "path": "assets/example_motions/0807_yanjie_walk_002.pkl"
+    },
+    "0807_yanjie_walk_003.pkl": {
+      "size": 365773,
+      "git_blob_sha1": "3905de55bf48eee593a521d3b561133665b5c3d5",
+      "sha256": "f43e05e7ff8f565d6445181924abe35d72ddd5a2758d5250eb53db8e9ad5d47e",
+      "path": "assets/example_motions/0807_yanjie_walk_003.pkl"
+    },
+    "0807_yanjie_walk_004.pkl": {
+      "size": 283933,
+      "git_blob_sha1": "fe6319329f5b9b2e7b5bee29849c1a288912b293",
+      "sha256": "5b8df478a28c34733526b6eba9adf7acc066f2ea10faad228183cd10ff877787",
+      "path": "assets/example_motions/0807_yanjie_walk_004.pkl"
+    },
+    "0807_yanjie_walk_005.pkl": {
+      "size": 385117,
+      "git_blob_sha1": "6c7905bac5290ab73cd2e6d4f3e2bd241ef73eeb",
+      "sha256": "c0c33b953cf78fc45238f369f85a6f5c7332a5a2d09619940dd78d18b765925d",
+      "path": "assets/example_motions/0807_yanjie_walk_005.pkl"
+    },
+    "0807_yanjie_walk_006.pkl": {
+      "size": 335269,
+      "git_blob_sha1": "d1dcb96b840c0e74ba4da00922ea60ecfaed9cc5",
+      "sha256": "feb513be7686e0397b54e6e033d331fe600e682c2b7b979ac3141338f9150723",
+      "path": "assets/example_motions/0807_yanjie_walk_006.pkl"
+    },
+    "0807_yanjie_walk_007.pkl": {
+      "size": 388093,
+      "git_blob_sha1": "ee9861e0f311bca44b87cff7482ca400a6398834",
+      "sha256": "ec208bbecef0612ecd38f2705fa6164ad3fd8dae05c132d638834fa3e86fb216",
+      "path": "assets/example_motions/0807_yanjie_walk_007.pkl"
+    },
+    "0807_yanjie_walk_008.pkl": {
+      "size": 163392,
+      "git_blob_sha1": "a1dd65ae10dc0f4abfc44eb7cf75fea8ed78e634",
+      "sha256": "0a088f63104f67bb48c58505c40c22c05fc4234a753a909cb1f8c9f75967a3ab",
+      "path": "assets/example_motions/0807_yanjie_walk_008.pkl"
+    },
+    "0807_yanjie_walk_009.pkl": {
+      "size": 199117,
+      "git_blob_sha1": "b8c8d8a443c5795c097c30e18f907ae6f520dc5a",
+      "sha256": "529e830bf7f8342bb5da482e2237386995c0abe8c5e0b7c218c547d8356e9940",
+      "path": "assets/example_motions/0807_yanjie_walk_009.pkl"
+    },
+    "0807_yanjie_walk_010.pkl": {
+      "size": 127680,
+      "git_blob_sha1": "c7f46c806b499ae1ae8816ecbea1934dcd30e6c6",
+      "sha256": "b2ff5023a27700251e81acdfa8e326e25644f74d82a3bd3d160d60e79e232bbf",
+      "path": "assets/example_motions/0807_yanjie_walk_010.pkl"
+    }
+  }
+}

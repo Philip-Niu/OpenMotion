@@ -1,0 +1,16 @@
+{
+  "schema": "openmotion.capability_tracks.v0.5",
+  "state": "planned",
+  "purpose": "planning contract for cross-body capability cohorts; contains no results",
+  "tracks": [
+    {"id": "stabilize", "question": "standing under the declared contract", "evidence": ["pose_trace", "support_margin", "terminal_reason"]},
+    {"id": "velocity_track", "question": "forward/lateral/yaw command tracking", "evidence": ["command_state_trace", "error_metrics", "seed_set"]},
+    {"id": "terrain_preview", "question": "tracking over ramps, steps and rough tiles", "evidence": ["scene_hash", "privilege_profile", "trace"]},
+    {"id": "contact_transition", "question": "steps, gaps and restricted footholds", "evidence": ["contact_trace", "geometry_audit", "failure_location"]},
+    {"id": "recovery", "question": "push, friction and load recovery", "evidence": ["disturbance_schedule", "intervention_log", "terminal_reason"]},
+    {"id": "transfer", "question": "adaptation budget across body or domain", "evidence": ["source_target_cards", "calibration_budget", "matched_seeds"]}
+  ],
+  "required_frozen_fields": ["body_profile", "controller_revision", "task_version", "seed_policy", "seed_set", "budget", "privilege_profile", "model_hash", "scene_hash"],
+  "accounting_fields": ["requested", "executed", "completed", "success", "failure", "timeout", "unsupported", "error"],
+  "first_matched_gate": ["g1_hardcourse_multiseed_v04", "t1_hardcourse_matched_v04"]
+}

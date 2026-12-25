@@ -1,0 +1,57 @@
+{
+  "schema": "openmotion.motion_domains.v1",
+  "purpose": "general-motion extension map; planning contract, not an execution result",
+  "domains": [
+    {
+      "id": "legged_locomotion",
+      "status": "active",
+      "question": "Can a declared body/controller sustain and control locomotion under a frozen contract?",
+      "task_tracks": ["stabilize", "velocity_track", "terrain_preview", "contact_transition", "recovery"],
+      "required_contracts": ["body", "controller", "task", "evidence"]
+    },
+    {
+      "id": "whole_body_contact",
+      "status": "planned",
+      "question": "Can a controller coordinate contacts, momentum and joint constraints across a whole body?",
+      "task_tracks": ["contact_transition", "recovery", "whole_body_tracking"],
+      "required_contracts": ["body", "controller", "contact", "evidence"]
+    },
+    {
+      "id": "quadruped_and_multi_legged",
+      "status": "planned",
+      "question": "Which locomotion mechanisms transfer across leg count, morphology and contact schedule?",
+      "task_tracks": ["velocity_track", "terrain_preview", "recovery", "transfer"],
+      "required_contracts": ["body", "controller", "task", "evidence"]
+    },
+    {
+      "id": "mobile_manipulation",
+      "status": "planned",
+      "question": "How do navigation, support contacts and manipulation goals interact in one closed loop?",
+      "task_tracks": ["navigation", "contact_transition", "task_completion", "transfer"],
+      "required_contracts": ["body", "controller", "task", "multimodal", "evidence"]
+    },
+    {
+      "id": "wheeled_and_hybrid_motion",
+      "status": "planned",
+      "question": "How should the same task and evidence contract cover rolling, stepping and hybrid locomotion?",
+      "task_tracks": ["velocity_track", "terrain_preview", "contact_transition", "recovery"],
+      "required_contracts": ["body", "controller", "task", "evidence"]
+    },
+    {
+      "id": "hardware_and_domain_transfer",
+      "status": "planned",
+      "question": "What calibration, latency and intervention budget is required to move a controller across domains?",
+      "task_tracks": ["transfer", "latency", "intervention", "sim_to_real"],
+      "required_contracts": ["body", "controller", "hardware", "evidence"]
+    },
+    {
+      "id": "multimodal_and_generative_control",
+      "status": "planned",
+      "question": "How can vision, language or demonstrations specify motion while low-level actions remain auditable?",
+      "task_tracks": ["goal_grounding", "long_horizon", "data_quality", "transfer"],
+      "required_contracts": ["body", "controller", "dataset", "multimodal", "evidence"]
+    }
+  ],
+  "promotion_rule": "A planned domain becomes active only after its adapter, task protocol and evidence manifest pass the same contract audit; catalog presence alone is never a result.",
+  "current_boundary": "The v0.5 runtime and evidence records primarily cover legged locomotion and terrain control. Other domains are extension points, not current benchmark claims."
+}

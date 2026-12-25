@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-10-03T06:30:00Z",
+  "purpose": "Canonical machine-readable result states for OpenMotion matrices, run records and reports.",
+  "states": [
+    {
+      "id": "benchmark",
+      "meaning": "Pre-registered evaluation with fixed body/controller/task/seed/budget; all attempts count in the denominator.",
+      "counts_as_benchmark_result": true
+    },
+    {
+      "id": "smoke",
+      "meaning": "Short wiring, import, geometry or deployment check; not a performance result.",
+      "counts_as_benchmark_result": false
+    },
+    {
+      "id": "curated_only",
+      "meaning": "Selected or adapted demonstration retained for presentation; selection conditions are recorded.",
+      "counts_as_benchmark_result": false
+    },
+    {
+      "id": "training_telemetry",
+      "meaning": "Training-process observations such as reward, episode length or fall rate; not closed-loop task success.",
+      "counts_as_benchmark_result": false
+    },
+    {
+      "id": "pending_verification",
+      "meaning": "Artifact or claim exists but its required audit, replay, geometry or source check is incomplete.",
+      "counts_as_benchmark_result": false
+    },
+    {
+      "id": "blocked",
+      "meaning": "The requested body/controller/task combination cannot run under the current adapter or contract, with a recorded reason.",
+      "counts_as_benchmark_result": false
+    }
+  ],
+  "rules": [
+    "Use exactly one state id per matrix cell or run cohort.",
+    "A curated_only or training_telemetry record must never be aggregated into benchmark success.",
+    "A benchmark result requires denominator, seed set, budget, task geometry and evidence paths.",
+    "When evidence conflicts, retain the raw record and downgrade the state to pending_verification."
+  ]
+}

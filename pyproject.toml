@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openmotion"
+version = "0.4.11"
+description = "OpenMotion: a source-backed framework for reproducible legged-robot motion control across bodies, controllers, tasks and evidence cohorts"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.2,<2.4",
+    "pyyaml>=6.0,<7",
+    "mujoco>=3.3.4,<4",
+    "gymnasium>=1.3,<1.4",
+    "onnxruntime>=1.24.4,<1.25",
+]
+
+[project.optional-dependencies]
+train = [
+    "mjlab==1.3.0",
+    "mujoco-warp==3.8.1",
+    "warp-lang==1.12.0",
+    "rsl-rl-lib==5.0.1",
+    "torchrunx==0.3.4",
+    "tensordict==0.10.0",
+    "onnxscript==0.5.7",
+]
+data = ["lerobot"]
+benchmark = ["scipy", "safetensors", "matplotlib", "imageio", "imageio-ffmpeg"]
+
+[project.scripts]
+openmotion = "openmotion.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["openmotion*"]
+
+[tool.setuptools.package-data]
+"openmotion.catalog" = ["*.json", "recipes/*.json"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
+testpaths = ["tests"]
+norecursedirs = ["external", ".git", ".cache", "outputs", "assets"]
+markers = [
+    "core: self-contained contract, schema, clock, bundle, CLI, and recipe unit tests (no external assets or GPU required)",
+    "optional: integration tests requiring external checkpoints, cached robot assets, GPU Warp/mjlab, or Docker solvers",
+]
+

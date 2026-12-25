@@ -1,0 +1,14 @@
+benchmark: humanoidbench
+version: cb1189039151c8aadaaa987b442da54383c87fab
+repo: external/humanoid-bench
+task_id: h1hand-walk-v0
+body: h1hand
+seed: 0
+steps: 50
+policy: zero
+python: python
+external_pythonpath:
+  - external/hb_extra
+mujoco_gl: egl
+output: outputs/humanoidbench/seed0_zero
+evidence_level: api_smoke

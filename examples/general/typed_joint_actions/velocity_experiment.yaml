@@ -1,0 +1,21 @@
+schema_version: 2
+name: typed_velocity_contribution
+plugins:
+- plugin.py
+robots:
+- id: typed_velocity_hinge
+  body: velocity_body.yaml
+controllers:
+- id: typed_velocity_demo
+tasks:
+- id: typed_joint_excursion
+simulation:
+  dt: 0.006
+  settle_time: 0
+evaluation:
+  duration_s: 0.12
+  seeds:
+  - 0
+  - 1
+  joint_noise_std: 0
+  stop_on_fall: false

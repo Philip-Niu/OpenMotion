@@ -1,0 +1,34 @@
+{
+  "schema": "openmotion.seed_policy.v1",
+  "purpose": "Reusable declarations for how reset seeds, randomization and trace provenance are interpreted across OpenMotion cohorts.",
+  "policies": [
+    {
+      "id": "deterministic_reset_v1",
+      "version": "v1",
+      "status": "frozen",
+      "mode": "deterministic_reset",
+      "semantics": "The integer seed identifies a deterministic reset and provenance label; joint noise is zero and no stochastic disturbance is injected.",
+      "joint_noise_std_rad": 0.0,
+      "disturbance": "none",
+      "terrain_randomization": "fixed geometry digest",
+      "required_trace_fields": ["seed"],
+      "claim_class": "replay_consistency",
+      "benchmark_eligible": false,
+      "minimum_distinct_seeds": 1
+    },
+    {
+      "id": "stochastic_reset_v1",
+      "version": "v1",
+      "status": "planned",
+      "mode": "stochastic_reset",
+      "semantics": "Reset and disturbance randomization are declared by the cohort and sampled from the registered seed set.",
+      "joint_noise_std_rad": "declared per cohort",
+      "disturbance": "declared per cohort",
+      "terrain_randomization": "declared per cohort",
+      "required_trace_fields": ["seed", "reset_state_hash"],
+      "claim_class": "stochastic_multi_seed",
+      "benchmark_eligible": true,
+      "minimum_distinct_seeds": 5
+    }
+  ]
+}
