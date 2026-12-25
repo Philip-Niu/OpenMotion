@@ -31,6 +31,16 @@ A walking policy can stay upright for an entire trial while still drifting off c
 
 ---
 
+## Highlight: Legged Control & Platform Research Map (`OpenMotion-Zoo`)
+
+<p align="center">
+  <img src="docs/assets/figures/research_map_en.webp" alt="OpenMotion-Zoo chronological research map of 55 legged control methods and 34 humanoid and biped platforms (1970–2026)" width="100%">
+</p>
+
+Built from **226 verified publications**, the map traces **(a) 55 legged control methods** across five technical lineages (analytical templates & feedback, model-based predictive optimization, reward-driven RL, motion imitation & tracking, and world-model / general-purpose policies) above **(b) 34 legged platforms** stratified by openness tier (open hardware designs, open software & simulation models, and commercial/closed platforms). Every entry in `openmotion/catalog/` records explicit observation, action, and interface contracts alongside its upstream source.
+
+---
+
 ## 1. Quickstart (CPU-Only, Zero Downloads)
 
 Use Python 3.12 in a clean virtual environment. The bundled example runs a motorized joint across two reset seeds with its own XML model, controller, and task, requiring no GPU or external downloads.
