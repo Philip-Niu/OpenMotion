@@ -9,6 +9,10 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-4A8B57.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-0.4.11-4E5F6B.svg)](pyproject.toml)
 
+Philip Niu &nbsp;·&nbsp; Xiaofeng Han &nbsp;·&nbsp; Sylvie Pan &nbsp;·&nbsp; Yang Wang
+
+**[arXiv:2612.47947](https://arxiv.org/abs/2612.47947)** &nbsp;·&nbsp; [PDF](https://arxiv.org/pdf/2612.47947) &nbsp;·&nbsp; [BibTeX](CITATION.bib)
+
 **Fortune AI** &nbsp;·&nbsp; [中文文档](README.zh-CN.md) &nbsp;·&nbsp; [Project Page](https://fortuneailab.com/blog/openmotion/) &nbsp;·&nbsp; [Quickstart](docs/quickstart.en.md) &nbsp;·&nbsp; [Architecture](docs/ARCHITECTURE.md) &nbsp;·&nbsp; [Benchmark Data](benchmarks/six_tasks/README.md) &nbsp;·&nbsp; [Tools Index](tools/README.md) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.md)
 
 <br>
@@ -151,7 +155,24 @@ python -m pytest -m core -q
 
 ### License & Citation
 
-Core OpenMotion code is licensed under [Apache-2.0](LICENSE) (see [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). No third-party policy weights, vendor robot meshes, or compiled external simulators are redistributed here. Citation metadata is provided in [CITATION.cff](CITATION.cff):
+Core OpenMotion code is licensed under [Apache-2.0](LICENSE) (see [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). No third-party policy weights, vendor robot meshes, or compiled external simulators are redistributed here.
+
+If you use OpenMotion or its benchmarks, please cite the [paper](https://arxiv.org/abs/2612.47947). Download the [BibTeX entry](CITATION.bib) or see [CITATION.cff](CITATION.cff).
+
+```bibtex
+@misc{niu2026openmotionopeninfrastructurebuilding,
+  title         = {{OpenMotion}: Open Infrastructure for Building and Benchmarking Legged Controllers},
+  author        = {Philip Niu and Xiaofeng Han and Sylvie Pan and Yang Wang},
+  year          = {2026},
+  eprint        = {2612.47947},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.47947}
+}
+```
+
+<details>
+<summary>Cite software version 0.4.11</summary>
 
 ```bibtex
 @software{openmotion2026,
@@ -159,6 +180,9 @@ Core OpenMotion code is licensed under [Apache-2.0](LICENSE) (see [NOTICE](NOTIC
   author  = {{Fortune AI Research Group}},
   year    = {2026},
   version = {0.4.11},
-  license = {Apache-2.0}
+  license = {Apache-2.0},
+  url     = {https://github.com/Philip-Niu/OpenMotion}
 }
 ```
+
+</details>

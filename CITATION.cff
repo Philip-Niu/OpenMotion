@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite OpenMotion when using this software or the accompanying benchmark summaries."
+message: "Please cite the OpenMotion paper when using the framework or its benchmarks."
 title: "OpenMotion: Open Infrastructure for Building and Benchmarking Legged Controllers"
 type: software
 version: "0.4.11"
@@ -11,3 +11,21 @@ keywords:
   - locomotion
   - benchmarking
   - MuJoCo
+repository-code: "https://github.com/Philip-Niu/OpenMotion"
+url: "https://fortuneailab.com/blog/openmotion/"
+preferred-citation:
+  type: article
+  title: "OpenMotion: Open Infrastructure for Building and Benchmarking Legged Controllers"
+  authors:
+    - given-names: Philip
+      family-names: Niu
+    - given-names: Xiaofeng
+      family-names: Han
+    - given-names: Sylvie
+      family-names: Pan
+    - given-names: Yang
+      family-names: Wang
+  journal: "arXiv:2612.47947 [cs.RO]"
+  year: 2026
+  month: 12
+  url: "https://arxiv.org/abs/2612.47947"

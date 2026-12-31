@@ -9,6 +9,10 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-4A8B57.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-0.4.11-4E5F6B.svg)](pyproject.toml)
 
+Philip Niu &nbsp;·&nbsp; Xiaofeng Han &nbsp;·&nbsp; Sylvie Pan &nbsp;·&nbsp; Yang Wang
+
+**[arXiv:2612.47947](https://arxiv.org/abs/2612.47947)** &nbsp;·&nbsp; [PDF](https://arxiv.org/pdf/2612.47947) &nbsp;·&nbsp; [BibTeX](CITATION.bib)
+
 **Fortune AI** &nbsp;·&nbsp; [English](README.md) &nbsp;·&nbsp; [项目主页](https://fortuneailab.com/zh/blog/openmotion/) &nbsp;·&nbsp; [快速上手](docs/quickstart.zh.md) &nbsp;·&nbsp; [系统架构](docs/ARCHITECTURE.md) &nbsp;·&nbsp; [基准数据](benchmarks/six_tasks/README.md) &nbsp;·&nbsp; [工具索引](tools/README.md) &nbsp;·&nbsp; [贡献指南](CONTRIBUTING.md)
 
 <br>
@@ -151,7 +155,24 @@ python -m pytest -m core -q
 
 ### 开源许可与引用
 
-OpenMotion 核心代码采用 [Apache-2.0](LICENSE) 许可（见 [NOTICE](NOTICE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)），不随包分发第三方策略权重、商业机器人网格模型或外部编译仿真器。引用元数据见 [CITATION.cff](CITATION.cff)：
+OpenMotion 核心代码采用 [Apache-2.0](LICENSE) 许可（见 [NOTICE](NOTICE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)），不随包分发第三方策略权重、商业机器人网格模型或外部编译仿真器。
+
+使用 OpenMotion 框架或基准数据时，请引用[论文](https://arxiv.org/abs/2612.47947)。可下载 [BibTeX](CITATION.bib) 或查看 [CITATION.cff](CITATION.cff)。
+
+```bibtex
+@misc{niu2026openmotionopeninfrastructurebuilding,
+  title         = {{OpenMotion}: Open Infrastructure for Building and Benchmarking Legged Controllers},
+  author        = {Philip Niu and Xiaofeng Han and Sylvie Pan and Yang Wang},
+  year          = {2026},
+  eprint        = {2612.47947},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.47947}
+}
+```
+
+<details>
+<summary>引用软件版本 0.4.11</summary>
 
 ```bibtex
 @software{openmotion2026,
@@ -159,6 +180,9 @@ OpenMotion 核心代码采用 [Apache-2.0](LICENSE) 许可（见 [NOTICE](NOTICE
   author  = {{Fortune AI Research Group}},
   year    = {2026},
   version = {0.4.11},
-  license = {Apache-2.0}
+  license = {Apache-2.0},
+  url     = {https://github.com/Philip-Niu/OpenMotion}
 }
 ```
+
+</details>
